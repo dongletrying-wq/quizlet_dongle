@@ -39,7 +39,7 @@
           <i data-lucide="book-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
           <div class="text-xs leading-tight">
             <span class="text-emerald-700 font-medium block">Tổng từ đã thuộc</span>
-            <span id="globalVocabCount" class="font-bold text-emerald-900 text-sm">0 / 100</span>
+            <span id="globalVocabCount" class="font-bold text-emerald-900 text-sm">0 / 200</span>
           </div>
         </div>
         <div class="flex items-center gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-1.5">
@@ -89,7 +89,7 @@
             <div id="tabVocabSub" class="text-xs truncate">Đếm &amp; test từ đã thuộc</div>
           </div>
         </div>
-        <span id="unitVocabPill" class="text-xs font-bold px-2.5 py-1 rounded-full shrink-0">0/10</span>
+        <span id="unitVocabPill" class="text-xs font-bold px-2.5 py-1 rounded-full shrink-0">0/20</span>
       </button>
 
       <button id="tabGrammarBtn" type="button"
@@ -139,7 +139,7 @@
         <div class="mt-4 pt-4 border-t border-slate-100">
           <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
             <span class="font-medium text-slate-600">Tiến độ thuộc từ của Unit này</span>
-            <span id="unitVocabStatsText" class="font-bold text-emerald-700">0 / 10 từ (0%)</span>
+            <span id="unitVocabStatsText" class="font-bold text-emerald-700">0 / 20 từ (0%)</span>
           </div>
           <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
             <div id="unitVocabProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -151,7 +151,7 @@
       <div id="vocabQuizView" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div class="flex items-center gap-2">
-            <span id="vocabQuizCounter" class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">Câu 1 / 10</span>
+            <span id="vocabQuizCounter" class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">Từ 1 / 20</span>
             <span id="vocabQuizFilterBadge" class="hidden text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">Đang ôn từ chưa thuộc</span>
           </div>
           <div class="flex items-center gap-2">
@@ -173,7 +173,7 @@
       <div id="vocabListenWriteView" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div class="flex items-center gap-2">
-            <span id="vocabLwCounter" class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">Từ 1 / 10</span>
+            <span id="vocabLwCounter" class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">Từ 1 / 20</span>
             <span id="vocabLwFilterBadge" class="hidden text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">Đang ôn từ chưa thuộc</span>
           </div>
           <div class="flex items-center gap-2">
@@ -302,16 +302,26 @@
         title: 'Introduction: Personal Info & Classroom',
         grammarFocus: 'be, have got, can/can\'t, a/an/the/some, this/that/these/those',
         vocab: [
-          { id: 'i1', word: 'pencil case', meaning: 'hộp bút', example: 'Put your pen in your ___.' },
-          { id: 'i2', word: 'ruler', meaning: 'thước kẻ', example: 'I need a ___ to draw a straight line.' },
-          { id: 'i3', word: 'rubber', meaning: 'cục tẩy (gôm)', example: 'Can I borrow your ___? I made a mistake.' },
-          { id: 'i4', word: 'notebook', meaning: 'quyển vở ghi chép', example: 'Write the new sentences in your ___.' },
-          { id: 'i5', word: 'whiteboard', meaning: 'bảng trắng', example: 'Look at the words on the ___.' },
-          { id: 'i6', word: 'dictionary', meaning: 'từ điển', example: 'Check the spelling in a ___.' },
-          { id: 'i7', word: 'guitar', meaning: 'đàn ghi-ta', example: 'She can play the ___ very well.' },
-          { id: 'i8', word: 'violin', meaning: 'đàn vi-ô-lông', example: 'He plays the ___ in the school orchestra.' },
-          { id: 'i9', word: 'ride a bike', meaning: 'đi xe đạp', example: 'I can ___ to school every morning.' },
-          { id: 'i10', word: 'swim', meaning: 'bơi lội', example: 'Can you ___ across the pool?' }
+          { id: 'i1', word: 'Argentina', meaning: 'Ác-hen-ti-na (quốc gia)', example: 'Buenos Aires is the capital city of ___.' },
+          { id: 'i2', word: 'Croatia', meaning: 'Crô-át-i-a (quốc gia)', example: 'Zagreb is in ___.' },
+          { id: 'i3', word: 'Hungary', meaning: 'Hung-ga-ri (quốc gia)', example: 'Budapest is the capital of ___.' },
+          { id: 'i4', word: 'the UK', meaning: 'Vương quốc Anh', example: 'London is a big city in ___.' },
+          { id: 'i5', word: 'calculator', meaning: 'máy tính bỏ túi', example: 'Use a ___ to check difficult numbers in maths.' },
+          { id: 'i6', word: 'cupboard', meaning: 'tủ đựng đồ', example: 'Keep the extra notebooks inside the ___.' },
+          { id: 'i7', word: 'eraser', meaning: 'cục tẩy (gôm)', example: 'Can I borrow your ___ to rub out this word?' },
+          { id: 'i8', word: 'exercise book', meaning: 'vở bài tập', example: 'Write your answers in your ___.' },
+          { id: 'i9', word: 'interactive whiteboard', meaning: 'bảng tương tác', example: 'The teacher shows the video on the ___.' },
+          { id: 'i10', word: 'pencil case', meaning: 'hộp bút', example: 'Put your pens and pencils in your ___.' },
+          { id: 'i11', word: 'pencil sharpener', meaning: 'gọt bút chì', example: 'My pencil is broken; do you have a ___?' },
+          { id: 'i12', word: 'ruler', meaning: 'thước kẻ', example: 'Use a ___ to draw a straight line.' },
+          { id: 'i13', word: 'schoolbag', meaning: 'cặp sách', example: 'Pack your books in your ___ before leaving.' },
+          { id: 'i14', word: 'shelf', meaning: 'giá / kệ', example: 'The dictionaries are on the top ___.' },
+          { id: 'i15', word: 'cello', meaning: 'đàn xen-lô', example: 'She plays the ___ in the school music group.' },
+          { id: 'i16', word: 'clarinet', meaning: 'kèn cla-ri-nét', example: 'He can play the ___ very well.' },
+          { id: 'i17', word: 'drums', meaning: 'trống (nhạc cụ)', example: 'My brother practices the ___ in the afternoon.' },
+          { id: 'i18', word: 'skateboard', meaning: 'trượt ván', example: 'Can you ___ in the park?' },
+          { id: 'i19', word: 'ski', meaning: 'trượt tuyết', example: 'They go to the mountains to ___ in winter.' },
+          { id: 'i20', word: 'swim', meaning: 'bơi lội', example: 'I can ___ across the pool.' }
         ],
         grammar: [
           {
@@ -362,16 +372,26 @@
         title: 'Unit 1: Family and friends',
         grammarFocus: 'Present simple (affirmative, negative, interrogative)',
         vocab: [
-          { id: 'u1_1', word: 'cousin', meaning: 'anh/chị/em họ', example: 'My uncle\'s son is my ___.' },
-          { id: 'u1_2', word: 'nephew', meaning: 'cháu trai (con của anh/chị/em)', example: 'My sister has a son, so he is my ___.' },
-          { id: 'u1_3', word: 'niece', meaning: 'cháu gái (con của anh/chị/em)', example: 'My brother\'s daughter is my ___.' },
-          { id: 'u1_4', word: 'husband', meaning: 'chồng', example: 'Anna is married. Her ___ is a doctor.' },
-          { id: 'u1_5', word: 'stepfather', meaning: 'cha dượng', example: 'My mum married Tom last year; Tom is my ___.' },
-          { id: 'u1_6', word: 'hard-working', meaning: 'chăm chỉ', example: 'She studies every evening. She is very ___.' },
-          { id: 'u1_7', word: 'friendly', meaning: 'thân thiện', example: 'Everyone likes him because he is kind and ___.' },
-          { id: 'u1_8', word: 'patient', meaning: 'kiên nhẫn', example: 'Good teachers are always ___ with students.' },
-          { id: 'u1_9', word: 'do the washing-up', meaning: 'rửa bát đĩa', example: 'After dinner, I usually ___.' },
-          { id: 'u1_10', word: 'tidy my bedroom', meaning: 'dọn phòng ngủ', example: 'On Saturdays, I have to ___.' }
+          { id: 'u1_1', word: 'aunt', meaning: 'cô / dì / bác gái', example: 'My mother\'s sister is my ___.' },
+          { id: 'u1_2', word: 'cousin', meaning: 'anh/chị/em họ', example: 'My uncle\'s son is my ___.' },
+          { id: 'u1_3', word: 'grandchild', meaning: 'cháu nội / cháu ngoại', example: 'Each grandparent has two ___.' },
+          { id: 'u1_4', word: 'grandparent', meaning: 'ông bà', example: 'We visit my ___ every Sunday.' },
+          { id: 'u1_5', word: 'husband', meaning: 'chồng', example: 'Anna is married. Her ___ is a doctor.' },
+          { id: 'u1_6', word: 'nephew', meaning: 'cháu trai (con của anh/chị/em)', example: 'My sister has a son, so he is my ___.' },
+          { id: 'u1_7', word: 'niece', meaning: 'cháu gái (con của anh/chị/em)', example: 'My brother\'s daughter is my ___.' },
+          { id: 'u1_8', word: 'stepfather', meaning: 'cha dượng', example: 'My mum married Tom last year; Tom is my ___.' },
+          { id: 'u1_9', word: 'wife', meaning: 'vợ', example: 'Mr Smith and his ___ live next door.' },
+          { id: 'u1_10', word: 'do the ironing', meaning: 'là / ủi quần áo', example: 'On Sunday evening, I ___ for the week.' },
+          { id: 'u1_11', word: 'load the dishwasher', meaning: 'xếp bát đĩa vào máy rửa bát', example: 'After dinner, I ___ and turn it on.' },
+          { id: 'u1_12', word: 'set the table', meaning: 'dọn bàn ăn', example: 'Please ___ with plates, forks and glasses.' },
+          { id: 'u1_13', word: 'tidy my bedroom', meaning: 'dọn phòng ngủ', example: 'On Saturdays, I have to ___.' },
+          { id: 'u1_14', word: 'wash the dishes', meaning: 'rửa bát đĩa', example: 'I usually ___ after lunch.' },
+          { id: 'u1_15', word: 'curly', meaning: 'xoăn (tóc)', example: 'She has got short ___ brown hair.' },
+          { id: 'u1_16', word: 'medium height', meaning: 'chiều cao trung bình', example: 'He is neither tall nor short — he is ___.' },
+          { id: 'u1_17', word: 'moustache', meaning: 'ria mép', example: 'My uncle has a thick grey ___.' },
+          { id: 'u1_18', word: 'hard-working', meaning: 'chăm chỉ', example: 'She studies every evening. She is very ___.' },
+          { id: 'u1_19', word: 'patient', meaning: 'kiên nhẫn', example: 'Good teachers are always ___ with students.' },
+          { id: 'u1_20', word: 'selfish', meaning: 'ích kỷ', example: 'Don\'t be ___ — share the snack with your friends.' }
         ],
         grammar: [
           {
@@ -422,16 +442,26 @@
         title: 'Unit 2: School days',
         grammarFocus: 'have to (all forms), Adverbs of frequency',
         vocab: [
-          { id: 'u2_1', word: 'geography', meaning: 'môn Địa lý', example: 'We learn about countries and maps in ___.' },
-          { id: 'u2_2', word: 'chemistry', meaning: 'môn Hóa học', example: 'We do experiments in the lab during ___.' },
-          { id: 'u2_3', word: 'history', meaning: 'môn Lịch sử', example: 'In ___, we study events from the past.' },
-          { id: 'u2_4', word: 'timetable', meaning: 'thời khóa biểu', example: 'Check your ___ to see what lesson is next.' },
-          { id: 'u2_5', word: 'uniform', meaning: 'đồng phục', example: 'Students at my school wear a blue ___.' },
-          { id: 'u2_6', word: 'canteen', meaning: 'căng-tin trường học', example: 'We eat lunch together in the school ___.' },
-          { id: 'u2_7', word: 'corridor', meaning: 'hành lang', example: 'Do not run in the ___ between classes.' },
-          { id: 'u2_8', word: 'library', meaning: 'thư viện', example: 'Be quiet when you read books in the ___.' },
-          { id: 'u2_9', word: 'arrive at school', meaning: 'đến trường', example: 'I usually ___ at 7:45 a.m.' },
-          { id: 'u2_10', word: 'have a break', meaning: 'giải lao / ra chơi', example: 'We ___ at 10:30 after the second lesson.' }
+          { id: 'u2_1', word: 'get dressed', meaning: 'mặc quần áo', example: 'I wake up at 6:30, ___ and have breakfast.' },
+          { id: 'u2_2', word: 'arrive at school', meaning: 'đến trường', example: 'I usually ___ at 7:45 a.m.' },
+          { id: 'u2_3', word: 'leave school', meaning: 'tan học / rời trường', example: 'We ___ at 4:15 p.m. on weekdays.' },
+          { id: 'u2_4', word: 'art and design', meaning: 'môn Mỹ thuật & Thiết kế', example: 'We draw and paint in ___.' },
+          { id: 'u2_5', word: 'biology', meaning: 'môn Sinh học', example: 'In ___, we learn about plants and animals.' },
+          { id: 'u2_6', word: 'chemistry', meaning: 'môn Hóa học', example: 'We do experiments in the lab during ___.' },
+          { id: 'u2_7', word: 'economics', meaning: 'môn Kinh tế học', example: '___ helps us understand money and markets.' },
+          { id: 'u2_8', word: 'geography', meaning: 'môn Địa lý', example: 'We learn about countries and maps in ___.' },
+          { id: 'u2_9', word: 'history', meaning: 'môn Lịch sử', example: 'In ___, we study events from the past.' },
+          { id: 'u2_10', word: 'I.C.T.', meaning: 'môn Tin học', example: 'We use computers in our ___ lesson.' },
+          { id: 'u2_11', word: 'P.E.', meaning: 'môn Thể dục', example: 'Wear trainers for ___ on the sports field.' },
+          { id: 'u2_12', word: 'physics', meaning: 'môn Vật lý', example: 'We study light, sound and energy in ___.' },
+          { id: 'u2_13', word: 'hardly ever', meaning: 'hầu như không bao giờ', example: 'He is late for class — he is ___ late.' },
+          { id: 'u2_14', word: 'embarrassed', meaning: 'xấu hổ / ngượng ngùng', example: 'I felt ___ when I forgot her name.' },
+          { id: 'u2_15', word: 'guilty', meaning: 'cảm thấy có lỗi', example: 'He felt ___ for breaking the window.' },
+          { id: 'u2_16', word: 'musical', meaning: 'vở nhạc kịch', example: 'The school drama group is putting on a ___.' },
+          { id: 'u2_17', word: 'school trip', meaning: 'chuyến đi dã ngoại của trường', example: 'We went to the museum on our ___.' },
+          { id: 'u2_18', word: 'sports day', meaning: 'ngày hội thể thao', example: 'Everyone runs and cheers at ___.' },
+          { id: 'u2_19', word: 'bridge', meaning: 'cây cầu', example: 'Students cross a wooden ___ over the river.' },
+          { id: 'u2_20', word: 'valley', meaning: 'thung lũng', example: 'Their village is in a quiet mountain ___.' }
         ],
         grammar: [
           {
@@ -482,16 +512,26 @@
         title: 'Unit 3: Style',
         grammarFocus: 'Present continuous, Present simple vs. Present continuous',
         vocab: [
-          { id: 'u3_1', word: 'hoodie', meaning: 'áo nỉ có mũ', example: 'He is wearing a warm grey ___ today.' },
-          { id: 'u3_2', word: 'tracksuit', meaning: 'bộ đồ thể thao', example: 'I wear a ___ when I go jogging.' },
-          { id: 'u3_3', word: 'trainers', meaning: 'giày thể thao', example: 'You need comfortable ___ for PE class.' },
-          { id: 'u3_4', word: 'cardigan', meaning: 'áo khoác len cài cúc', example: 'Put on a ___ if you feel cold.' },
-          { id: 'u3_5', word: 'scarf', meaning: 'khăn quàng cổ', example: 'She is wearing a red ___ around her neck.' },
-          { id: 'u3_6', word: 'leggings', meaning: 'quần bó (leggings)', example: 'She wears black ___ with a long T-shirt.' },
-          { id: 'u3_7', word: 'patterned', meaning: 'có họa tiết / hoa văn', example: 'I like your colourful ___ dress.' },
-          { id: 'u3_8', word: 'plain', meaning: 'trơn (không họa tiết)', example: 'He prefers wearing a ___ white shirt.' },
-          { id: 'u3_9', word: 'baggy', meaning: 'rộng thùng thình', example: 'Teenagers often wear ___ jeans.' },
-          { id: 'u3_10', word: 'smart', meaning: 'lịch sự / bảnh bao', example: 'You look very ___ in that suit!' }
+          { id: 'u3_1', word: 'cardigan', meaning: 'áo khoác len cài cúc', example: 'Put on a ___ if you feel cold.' },
+          { id: 'u3_2', word: 'earrings', meaning: 'khuyên tai / bông tai', example: 'She is wearing silver ___ today.' },
+          { id: 'u3_3', word: 'gloves', meaning: 'găng tay', example: 'Wear warm ___ when it snows.' },
+          { id: 'u3_4', word: 'hoodie', meaning: 'áo nỉ có mũ', example: 'He is wearing a warm grey ___ today.' },
+          { id: 'u3_5', word: 'leggings', meaning: 'quần bó (leggings)', example: 'She wears black ___ with a long T-shirt.' },
+          { id: 'u3_6', word: 'necklace', meaning: 'vòng cổ / dây chuyền', example: 'She has a small gold ___.' },
+          { id: 'u3_7', word: 'pyjamas', meaning: 'đồ ngủ (pijama)', example: 'I put on my ___ before going to bed.' },
+          { id: 'u3_8', word: 'scarf', meaning: 'khăn quàng cổ', example: 'She is wearing a red ___ around her neck.' },
+          { id: 'u3_9', word: 'sweatshirt', meaning: 'áo nỉ dài tay', example: 'He wears a blue ___ after training.' },
+          { id: 'u3_10', word: 'tracksuit', meaning: 'bộ đồ thể thao', example: 'I wear a ___ when I go jogging.' },
+          { id: 'u3_11', word: 'trainers', meaning: 'giày thể thao', example: 'You need comfortable ___ for PE class.' },
+          { id: 'u3_12', word: 'wallet', meaning: 'ví tiền (thường của nam)', example: 'My dad keeps his cards in his ___.' },
+          { id: 'u3_13', word: 'beige', meaning: 'màu be / màu vàng nhạt', example: 'She bought a ___ trench coat.' },
+          { id: 'u3_14', word: 'baggy', meaning: 'rộng thùng thình', example: 'Teenagers often wear ___ jeans.' },
+          { id: 'u3_15', word: 'patterned', meaning: 'có họa tiết / hoa văn', example: 'I like your colourful ___ dress.' },
+          { id: 'u3_16', word: 'plain', meaning: 'trơn (không họa tiết)', example: 'He prefers wearing a ___ white shirt.' },
+          { id: 'u3_17', word: 'smart', meaning: 'lịch sự / bảnh bao', example: 'You look very ___ in that suit!' },
+          { id: 'u3_18', word: 'tight', meaning: 'chật / bó sát', example: 'These jeans are too ___ around the waist.' },
+          { id: 'u3_19', word: 'unnecessary', meaning: 'không cần thiết', example: 'Buying three identical coats is ___.' },
+          { id: 'u3_20', word: 'chess', meaning: 'cờ vua', example: 'They often play ___ after dinner.' }
         ],
         grammar: [
           {
@@ -544,14 +584,24 @@
         vocab: [
           { id: 'u4_1', word: 'cucumber', meaning: 'dưa chuột', example: 'Slice the ___ for the salad.' },
           { id: 'u4_2', word: 'mushroom', meaning: 'nấm', example: 'I like pizza with cheese and ___.' },
-          { id: 'u4_3', word: 'strawberry', meaning: 'quả dâu tây', example: 'My favourite red fruit is ___.' },
-          { id: 'u4_4', word: 'prawns', meaning: 'tôm', example: 'We ordered pasta with garlic and ___.' },
-          { id: 'u4_5', word: 'yoghurt', meaning: 'sữa chua', example: 'I often eat fruit and ___ for breakfast.' },
-          { id: 'u4_6', word: 'butter', meaning: 'bơ', example: 'Put a little ___ on the warm bread.' },
-          { id: 'u4_7', word: 'flour', meaning: 'bột mì', example: 'You need eggs, sugar and ___ to bake a cake.' },
-          { id: 'u4_8', word: 'menu', meaning: 'thực đơn', example: 'Can we see the ___, please?' },
-          { id: 'u4_9', word: 'waiter', meaning: 'nhân viên phục vụ nam', example: 'The ___ brought our drinks quickly.' },
-          { id: 'u4_10', word: 'bill', meaning: 'hóa đơn thanh toán', example: 'Excuse me, could we have the ___?' }
+          { id: 'u4_3', word: 'prawns', meaning: 'tôm', example: 'We ordered pasta with garlic and ___.' },
+          { id: 'u4_4', word: 'sausages', meaning: 'xúc xích', example: 'We grilled ___ for the barbecue.' },
+          { id: 'u4_5', word: 'strawberry', meaning: 'quả dâu tây', example: 'My favourite red fruit is ___.' },
+          { id: 'u4_6', word: 'a bowl of soup', meaning: 'một bát súp', example: 'She had ___ for lunch.' },
+          { id: 'u4_7', word: 'a carton of orange juice', meaning: 'một hộp nước cam', example: 'Please buy ___ from the shop.' },
+          { id: 'u4_8', word: 'a jar of jam', meaning: 'một lọ mứt', example: 'There is ___ on the breakfast table.' },
+          { id: 'u4_9', word: 'a loaf of bread', meaning: 'một ổ bánh mì', example: 'I bought ___ at the bakery.' },
+          { id: 'u4_10', word: 'a packet of crisps', meaning: 'một gói khoai tây chiên giòn', example: 'He ate ___ while watching TV.' },
+          { id: 'u4_11', word: 'chef', meaning: 'đầu bếp', example: 'The ___ cooked a delicious meal.' },
+          { id: 'u4_12', word: 'customer', meaning: 'khách hàng', example: 'The café is full of ___ at noon.' },
+          { id: 'u4_13', word: 'menu', meaning: 'thực đơn', example: 'Can we see the ___, please?' },
+          { id: 'u4_14', word: 'waiter', meaning: 'nhân viên phục vụ nam', example: 'The ___ brought our drinks quickly.' },
+          { id: 'u4_15', word: 'barbecue', meaning: 'tiệc nướng ngoài trời', example: 'We are having a family ___ in the garden.' },
+          { id: 'u4_16', word: 'fancy-dress party', meaning: 'tiệc hóa trang', example: 'Everyone wore costumes to the ___.' },
+          { id: 'u4_17', word: 'afraid of', meaning: 'sợ (điều gì)', example: 'She is ___ spiders.' },
+          { id: 'u4_18', word: 'famous for', meaning: 'nổi tiếng về', example: 'Italy is ___ pizza and pasta.' },
+          { id: 'u4_19', word: 'interested in', meaning: 'quan tâm / hứng thú với', example: 'I am ___ cooking healthy food.' },
+          { id: 'u4_20', word: 'keen on', meaning: 'thích / say mê', example: 'He is very ___ football.' }
         ],
         grammar: [
           {
@@ -602,16 +652,26 @@
         title: 'Unit 5: In the city',
         grammarFocus: 'Comparative adjectives, Superlative adjectives',
         vocab: [
-          { id: 'u5_1', word: 'square', meaning: 'quảng trường', example: 'There is a big fountain in the town ___.' },
-          { id: 'u5_2', word: 'museum', meaning: 'bảo tàng', example: 'We saw ancient statues at the ___.' },
-          { id: 'u5_3', word: 'cathedral', meaning: 'nhà thờ lớn', example: 'The old ___ is the tallest building in the city.' },
-          { id: 'u5_4', word: 'bridge', meaning: 'cây cầu', example: 'Walk across the ___ to get to the park.' },
-          { id: 'u5_5', word: 'harbour', meaning: 'bến cảng', example: 'Many colourful boats are in the ___.' },
-          { id: 'u5_6', word: 'crowded', meaning: 'đông đúc', example: 'The shopping centre is always ___ on Sundays.' },
-          { id: 'u5_7', word: 'polluted', meaning: 'bị ô nhiễm', example: 'The air near the busy road is very ___.' },
-          { id: 'u5_8', word: 'historic', meaning: 'mang tính lịch sử / cổ kính', example: 'Tourists love visiting the ___ old town.' },
-          { id: 'u5_9', word: 'tram', meaning: 'xe điện (chạy trên ray)', example: 'You can take a ___ through the city centre.' },
-          { id: 'u5_10', word: 'underground', meaning: 'tàu điện ngầm', example: 'The ___ is the fastest way to travel in London.' }
+          { id: 'u5_1', word: 'cathedral', meaning: 'nhà thờ lớn', example: 'The old ___ is the tallest building in the city.' },
+          { id: 'u5_2', word: 'harbour', meaning: 'bến cảng', example: 'Many colourful boats are in the ___.' },
+          { id: 'u5_3', word: 'museum', meaning: 'bảo tàng', example: 'We saw ancient statues at the ___.' },
+          { id: 'u5_4', word: 'square', meaning: 'quảng trường', example: 'There is a big fountain in the town ___.' },
+          { id: 'u5_5', word: 'town hall', meaning: 'tòa thị chính', example: 'The concert starts outside the ___.' },
+          { id: 'u5_6', word: 'crossroads', meaning: 'ngã tư', example: 'Turn left at the ___.' },
+          { id: 'u5_7', word: 'pavement', meaning: 'vỉa hè', example: 'Walk on the ___ for safety.' },
+          { id: 'u5_8', word: 'pedestrian crossing', meaning: 'vạch sang đường cho người đi bộ', example: 'Cross the street at the ___.' },
+          { id: 'u5_9', word: 'roundabout', meaning: 'bùng binh / vòng xuyến', example: 'Go straight around the ___.' },
+          { id: 'u5_10', word: 'tram', meaning: 'xe điện (chạy trên ray)', example: 'You can take a ___ through the city centre.' },
+          { id: 'u5_11', word: 'underground', meaning: 'tàu điện ngầm', example: 'The ___ is the fastest way to travel in London.' },
+          { id: 'u5_12', word: 'opposite', meaning: 'đối diện', example: 'The bank is ___ the post office.' },
+          { id: 'u5_13', word: 'between', meaning: 'ở giữa (hai vật/người)', example: 'The café is ___ the cinema and the library.' },
+          { id: 'u5_14', word: 'Antarctica', meaning: 'châu Nam Cực', example: '___ is the coldest continent.' },
+          { id: 'u5_15', word: 'crowded', meaning: 'đông đúc', example: 'The shopping centre is always ___ on Sundays.' },
+          { id: 'u5_16', word: 'historic', meaning: 'mang tính lịch sử / cổ kính', example: 'Tourists love visiting the ___ old town.' },
+          { id: 'u5_17', word: 'polluted', meaning: 'bị ô nhiễm', example: 'The air near the busy road is very ___.' },
+          { id: 'u5_18', word: 'quiet', meaning: 'yên tĩnh', example: 'The park is ___ early in the morning.' },
+          { id: 'u5_19', word: 'better', meaning: 'tốt hơn', example: 'The train is ___ than the bus today.' },
+          { id: 'u5_20', word: 'more exciting', meaning: 'thú vị / sôi động hơn', example: 'City life is ___ than village life for some people.' }
         ],
         grammar: [
           {
@@ -662,16 +722,26 @@
         title: 'Unit 6: Going wild',
         grammarFocus: 'Past simple: be & can, Past simple affirmative (regular verbs)',
         vocab: [
-          { id: 'u6_1', word: 'eagle', meaning: 'chim đại bàng', example: 'An ___ can fly high above the mountains.' },
-          { id: 'u6_2', word: 'whale', meaning: 'cá voi', example: 'The blue ___ is the largest animal on Earth.' },
-          { id: 'u6_3', word: 'shark', meaning: 'cá mập', example: 'A ___ has rows of very sharp teeth.' },
-          { id: 'u6_4', word: 'crocodile', meaning: 'cá sấu', example: 'Be careful near the river; there is a ___.' },
-          { id: 'u6_5', word: 'butterfly', meaning: 'con bướm', example: 'A yellow ___ landed on the flower.' },
-          { id: 'u6_6', word: 'valley', meaning: 'thung lũng', example: 'There is a small village down in the ___.' },
-          { id: 'u6_7', word: 'waterfall', meaning: 'thác nước', example: 'We took photos in front of the huge ___.' },
-          { id: 'u6_8', word: 'desert', meaning: 'sa mạc', example: 'It rarely rains in the Sahara ___.' },
-          { id: 'u6_9', word: 'forest', meaning: 'khu rừng', example: 'Many wild bears live in this ___.' },
-          { id: 'u6_10', word: 'survive', meaning: 'sống sót / tồn tại', example: 'Camels can ___ without water for days.' }
+          { id: 'u6_1', word: 'crocodile', meaning: 'cá sấu', example: 'Be careful near the river; there is a ___.' },
+          { id: 'u6_2', word: 'dolphin', meaning: 'cá heo', example: 'A ___ jumped out of the sea waves.' },
+          { id: 'u6_3', word: 'eagle', meaning: 'chim đại bàng', example: 'An ___ can fly high above the mountains.' },
+          { id: 'u6_4', word: 'gorilla', meaning: 'khỉ đột', example: 'The ___ lives in forests in Africa.' },
+          { id: 'u6_5', word: 'hippo', meaning: 'hà mã', example: 'A ___ spends a lot of time in the water.' },
+          { id: 'u6_6', word: 'kangaroo', meaning: 'chuột túi', example: 'A ___ can jump very far in Australia.' },
+          { id: 'u6_7', word: 'shark', meaning: 'cá mập', example: 'A ___ has rows of very sharp teeth.' },
+          { id: 'u6_8', word: 'whale', meaning: 'cá voi', example: 'The blue ___ is the largest animal on Earth.' },
+          { id: 'u6_9', word: 'paw', meaning: 'bàn chân có móng vuốt (động vật)', example: 'The cat hurt its front ___.' },
+          { id: 'u6_10', word: 'wing', meaning: 'cánh (chim, côn trùng)', example: 'The bird spread its ___ and flew away.' },
+          { id: 'u6_11', word: 'desert', meaning: 'sa mạc', example: 'It rarely rains in the Sahara ___.' },
+          { id: 'u6_12', word: 'sunrise', meaning: 'bình minh / mặt trời mọc', example: 'We woke up early to watch the ___.' },
+          { id: 'u6_13', word: 'stormy', meaning: 'có bão / giông bão', example: 'The sea was dangerous during the ___ weather.' },
+          { id: 'u6_14', word: 'abseil', meaning: 'đu dây xuống vách đá', example: 'They learned to ___ down a rock wall.' },
+          { id: 'u6_15', word: 'kayak', meaning: 'chèo thuyền kayak', example: 'We went to ___ on the calm lake.' },
+          { id: 'u6_16', word: 'trek', meaning: 'đi bộ đường dài (núi/rừng)', example: 'They will ___ through the jungle for three days.' },
+          { id: 'u6_17', word: 'through', meaning: 'xuyên qua / đi qua', example: 'The path goes ___ the dark forest.' },
+          { id: 'u6_18', word: 'towards', meaning: 'về phía', example: 'We walked ___ the waterfall.' },
+          { id: 'u6_19', word: 'explorer', meaning: 'nhà thám hiểm', example: 'The ___ travelled across icy lands.' },
+          { id: 'u6_20', word: 'ago', meaning: 'cách đây (thời gian quá khứ)', example: 'They visited the national park two weeks ___.' }
         ],
         grammar: [
           {
@@ -722,16 +792,26 @@
         title: 'Unit 7: Digital world',
         grammarFocus: 'Past simple: irregular verbs, negative and interrogative',
         vocab: [
-          { id: 'u7_1', word: 'keyboard', meaning: 'bàn phím', example: 'Type your password on the ___.' },
-          { id: 'u7_2', word: 'headphones', meaning: 'tai nghe chụp tai', example: 'Put on your ___ so you don\'t disturb others.' },
-          { id: 'u7_3', word: 'tablet', meaning: 'máy tính bảng', example: 'She reads e-books on her ___.' },
-          { id: 'u7_4', word: 'charger', meaning: 'cục sạc', example: 'My battery is at 5%. Where is my ___?' },
-          { id: 'u7_5', word: 'download', meaning: 'tải xuống', example: 'You can ___ this app for free.' },
-          { id: 'u7_6', word: 'upload', meaning: 'tải lên', example: 'I will ___ the holiday photos tonight.' },
-          { id: 'u7_7', word: 'delete', meaning: 'xóa bỏ', example: 'Don\'t ___ that important file by mistake!' },
-          { id: 'u7_8', word: 'password', meaning: 'mật khẩu', example: 'Never share your ___ with strangers.' },
-          { id: 'u7_9', word: 'screen', meaning: 'màn hình', example: 'Don\'t sit too close to the computer ___.' },
-          { id: 'u7_10', word: 'message', meaning: 'tin nhắn', example: 'Send me a ___ when you get home.' }
+          { id: 'u7_1', word: 'battery life', meaning: 'thời lượng pin', example: 'This phone has great ___.' },
+          { id: 'u7_2', word: 'charger', meaning: 'cục sạc', example: 'My battery is at 5%. Where is my ___?' },
+          { id: 'u7_3', word: 'headphones', meaning: 'tai nghe chụp tai', example: 'Put on your ___ so you don\'t disturb others.' },
+          { id: 'u7_4', word: 'keyboard', meaning: 'bàn phím', example: 'Type your password on the ___.' },
+          { id: 'u7_5', word: 'memory stick', meaning: 'ổ USB lưu trữ', example: 'Save the presentation on a ___.' },
+          { id: 'u7_6', word: 'router', meaning: 'bộ phát Wi-Fi / router', example: 'Restart the ___ if the internet is slow.' },
+          { id: 'u7_7', word: 'touch-screen', meaning: 'màn hình cảm ứng', example: 'Tap the ___ to open the map.' },
+          { id: 'u7_8', word: 'download', meaning: 'tải xuống', example: 'You can ___ this app for free.' },
+          { id: 'u7_9', word: 'upload', meaning: 'tải lên', example: 'I will ___ the holiday photos tonight.' },
+          { id: 'u7_10', word: 'delete', meaning: 'xóa bỏ', example: 'Don\'t ___ that important file by mistake!' },
+          { id: 'u7_11', word: 'back up', meaning: 'sao lưu dữ liệu', example: 'Always ___ your files to the cloud.' },
+          { id: 'u7_12', word: 'log on', meaning: 'đăng nhập', example: 'Enter your username to ___.' },
+          { id: 'u7_13', word: 'plug in', meaning: 'cắm điện / cắm dây', example: '___ the lamp before you switch it on.' },
+          { id: 'u7_14', word: 'shut down', meaning: 'tắt nguồn máy tính', example: 'Please ___ the computer after finishing.' },
+          { id: 'u7_15', word: 'social media', meaning: 'mạng xã hội', example: 'They share news and photos on ___.' },
+          { id: 'u7_16', word: 'first of all', meaning: 'trước hết / đầu tiên', example: '___, check the Wi-Fi connection.' },
+          { id: 'u7_17', word: 'after that', meaning: 'sau đó', example: 'Open the browser; ___, type the address.' },
+          { id: 'u7_18', word: 'finally', meaning: 'cuối cùng', example: '___, click Save to keep your work.' },
+          { id: 'u7_19', word: 'slowly', meaning: 'một cách chậm chạp', example: 'The old laptop started up ___.' },
+          { id: 'u7_20', word: 'well', meaning: 'tốt / giỏi', example: 'The new software works really ___.' }
         ],
         grammar: [
           {
@@ -783,15 +863,25 @@
         grammarFocus: 'going to (plans & intentions), will (predictions & decisions)',
         vocab: [
           { id: 'u8_1', word: 'athletics', meaning: 'môn điền kinh', example: 'Running and jumping are part of ___.' },
-          { id: 'u8_2', word: 'gymnastics', meaning: 'thể dục dụng cụ', example: 'She is very flexible and loves doing ___.' },
+          { id: 'u8_2', word: 'badminton', meaning: 'cầu lông', example: 'Do you want to play ___ in the sports hall?' },
           { id: 'u8_3', word: 'cycling', meaning: 'môn đua xe đạp / đạp xe', example: 'We go ___ in the countryside at weekends.' },
-          { id: 'u8_4', word: 'badminton', meaning: 'cầu lông', example: 'Do you want to play ___ in the sports hall?' },
+          { id: 'u8_4', word: 'gymnastics', meaning: 'thể dục dụng cụ', example: 'She is very flexible and loves doing ___.' },
           { id: 'u8_5', word: 'volleyball', meaning: 'bóng chuyền', example: 'They played beach ___ all afternoon.' },
-          { id: 'u8_6', word: 'champion', meaning: 'nhà vô địch', example: 'She won the gold medal and became the ___.' },
-          { id: 'u8_7', word: 'coach', meaning: 'huấn luyện viên', example: 'Our football ___ trains us three times a week.' },
-          { id: 'u8_8', word: 'stadium', meaning: 'sân vận động', example: '50,000 fans watched the match in the ___.' },
-          { id: 'u8_9', word: 'score a goal', meaning: 'ghi bàn thắng', example: 'He kicked the ball hard to ___.' },
-          { id: 'u8_10', word: 'warm up', meaning: 'khởi động (trước khi tập)', example: 'Always ___ before you start running.' }
+          { id: 'u8_6', word: 'goggles', meaning: 'kính bơi / kính bảo hộ', example: 'Put on your ___ before jumping into the pool.' },
+          { id: 'u8_7', word: 'helmet', meaning: 'mũ bảo hiểm', example: 'Always wear a ___ when cycling.' },
+          { id: 'u8_8', word: 'racket', meaning: 'vợt (cầu lông, tennis)', example: 'Don\'t forget your tennis ___.' },
+          { id: 'u8_9', word: 'wetsuit', meaning: 'bộ đồ lặn giữ nhiệt', example: 'Surfers wear a ___ in cold water.' },
+          { id: 'u8_10', word: 'champion', meaning: 'nhà vô địch', example: 'She won the gold medal and became the ___.' },
+          { id: 'u8_11', word: 'coach', meaning: 'huấn luyện viên', example: 'Our football ___ trains us three times a week.' },
+          { id: 'u8_12', word: 'stadium', meaning: 'sân vận động', example: '50,000 fans watched the match in the ___.' },
+          { id: 'u8_13', word: 'score a goal', meaning: 'ghi bàn thắng', example: 'He kicked the ball hard to ___.' },
+          { id: 'u8_14', word: 'warm up', meaning: 'khởi động (trước khi tập)', example: 'Always ___ before you start running.' },
+          { id: 'u8_15', word: 'Swedish', meaning: 'người Thụy Điển / thuộc Thụy Điển', example: 'She is ___ and comes from Stockholm.' },
+          { id: 'u8_16', word: 'tonight', meaning: 'tối nay', example: 'We are watching the final match ___.' },
+          { id: 'u8_17', word: 'the day after tomorrow', meaning: 'ngày kia', example: 'The competition starts ___.' },
+          { id: 'u8_18', word: 'achievement', meaning: 'thành tựu / thành tích', example: 'Winning the race was a great ___.' },
+          { id: 'u8_19', word: 'suggestion', meaning: 'lời đề nghị / gợi ý', example: 'Thank you for your helpful ___.' },
+          { id: 'u8_20', word: 'fitness', meaning: 'thể lực / sự khỏe khoắn', example: 'Running improves your overall ___.' }
         ],
         grammar: [
           {
@@ -842,16 +932,26 @@
         title: 'Unit 9: Home sweet home!',
         grammarFocus: 'Present perfect (affirmative, negative, interrogative)',
         vocab: [
-          { id: 'u9_1', word: 'armchair', meaning: 'ghế bành', example: 'Grandpa is reading a newspaper in his ___.' },
-          { id: 'u9_2', word: 'wardrobe', meaning: 'tủ quần áo', example: 'Hang your winter coat inside the ___.' },
-          { id: 'u9_3', word: 'curtains', meaning: 'rèm cửa', example: 'Close the ___ because the sun is too bright.' },
-          { id: 'u9_4', word: 'bookcase', meaning: 'tủ sách / giá sách', example: 'There are over a hundred novels on the ___.' },
-          { id: 'u9_5', word: 'rug', meaning: 'tấm thảm nhỏ', example: 'There is a soft ___ in the middle of the room.' },
-          { id: 'u9_6', word: 'dishwasher', meaning: 'máy rửa bát', example: 'Put the dirty plates into the ___.' },
-          { id: 'u9_7', word: 'washing machine', meaning: 'máy giặt', example: 'My sports clothes are in the ___.' },
-          { id: 'u9_8', word: 'balcony', meaning: 'ban công', example: 'Our flat has a small ___ with plants.' },
-          { id: 'u9_9', word: 'cosy', meaning: 'ấm cúng', example: 'The living room feels warm and ___ in winter.' },
-          { id: 'u9_10', word: 'bright', meaning: 'sáng sủa', example: 'The bedroom is very ___ because of the big window.' }
+          { id: 'u9_1', word: 'basement', meaning: 'tầng hầm', example: 'We keep old boxes in the ___.' },
+          { id: 'u9_2', word: 'loft', meaning: 'gác mái / gác xép', example: 'There are stairs leading up to the ___.' },
+          { id: 'u9_3', word: 'utility room', meaning: 'phòng tiện ích (giặt/ủi)', example: 'The washing machine is in the ___.' },
+          { id: 'u9_4', word: 'armchair', meaning: 'ghế bành', example: 'Grandpa is reading a newspaper in his ___.' },
+          { id: 'u9_5', word: 'bookcase', meaning: 'tủ sách / giá sách', example: 'There are over a hundred novels on the ___.' },
+          { id: 'u9_6', word: 'chest of drawers', meaning: 'tủ ngăn kéo', example: 'I keep socks and T-shirts in the ___.' },
+          { id: 'u9_7', word: 'curtains', meaning: 'rèm cửa', example: 'Close the ___ because the sun is too bright.' },
+          { id: 'u9_8', word: 'dishwasher', meaning: 'máy rửa bát', example: 'Put the dirty plates into the ___.' },
+          { id: 'u9_9', word: 'rug', meaning: 'tấm thảm nhỏ', example: 'There is a soft ___ in the middle of the room.' },
+          { id: 'u9_10', word: 'wardrobe', meaning: 'tủ quần áo', example: 'Hang your winter coat inside the ___.' },
+          { id: 'u9_11', word: 'washing machine', meaning: 'máy giặt', example: 'My sports clothes are in the ___.' },
+          { id: 'u9_12', word: 'balcony', meaning: 'ban công', example: 'Our flat has a small ___ with plants.' },
+          { id: 'u9_13', word: 'cosy', meaning: 'ấm cúng', example: 'The living room feels warm and ___ in winter.' },
+          { id: 'u9_14', word: 'old-fashioned', meaning: 'cổ điển / lỗi thời', example: 'That lamp looks a bit ___.' },
+          { id: 'u9_15', word: 'rather', meaning: 'khá / hơi (từ bổ nghĩa)', example: 'The garden is ___ small, but very pretty.' },
+          { id: 'u9_16', word: 'do the hoovering', meaning: 'hút bụi', example: 'I have to ___ the living room carpet today.' },
+          { id: 'u9_17', word: 'make a bed', meaning: 'dọn giường / gấp chăn gối', example: 'I ___ every morning before breakfast.' },
+          { id: 'u9_18', word: 'take the rubbish out', meaning: 'đổ rác', example: 'Remember to ___ before 8 p.m.' },
+          { id: 'u9_19', word: 'next-door neighbour', meaning: 'hàng xóm sát vách', example: 'Our ___ watered our plants while we were away.' },
+          { id: 'u9_20', word: 'basic supplies', meaning: 'nhu yếu phẩm / đồ thiết yếu', example: 'They bought water, food and ___ for the trip.' }
         ],
         grammar: [
           {
