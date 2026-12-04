@@ -1,37 +1,37 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;vi&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;UTF-8&quot; /&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
-  &lt;title&gt;Solutions Elementary — Kiểm tra Từ vựng &amp; Ngữ pháp&lt;/title&gt;
-  &lt;script src=&quot;\[suspicious link removed\]&quot;&gt;&lt;/script&gt;
-  &lt;script src=&quot;https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js&quot;&gt;&lt;/script&gt;
-  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot; /&gt;
-  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin /&gt;
-  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;
-  &lt;style&gt;
-    body { font-family: &#39;Inter&#39;, system-ui, -apple-system, sans-serif; }
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solutions Elementary — Kiểm tra Từ vựng & Ngữ pháp</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     .unit-scroll::-webkit-scrollbar { height: 6px; }
     .unit-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 999px; }
     .unit-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
     .fade-in { animation: fadeIn 0.2s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body class=&quot;bg-slate-50 text-slate-800 min-h-screen antialiased&quot;&gt;
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
 
-  &lt;!-- Top Header --&gt;
-  &lt;header class=&quot;bg-white border-b border-slate-200 sticky top-0 z-30&quot;&gt;
-    &lt;div class=&quot;max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3&quot;&gt;
-      &lt;div class=&quot;flex items-center gap-3&quot;&gt;
-        &lt;div class=&quot;w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0&quot;&gt;
-          &lt;i data-lucide=&quot;graduation-cap&quot; class=&quot;w-5 h-5&quot;&gt;&lt;/i&gt;
-        &lt;/div&gt;
-        &lt;div&gt;
-          &lt;h1 class=&quot;text-base sm:text-lg font-bold text-slate-900 leading-tight&quot;&gt;Solutions Elementary (3rd Ed.)&lt;/h1&gt;
-          &lt;p class=&quot;text-xs text-slate-500&quot;&gt;Kiểm tra số từ vựng đã học &amp;amp; Bài tập Ngữ pháp&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Solutions Elementary (3rd Ed.)</h1>
+          <p class="text-xs text-slate-500">Kiểm tra số từ vựng đã học &amp; Bài tập Ngữ pháp</p>
+        </div>
+      </div>
 
       <!-- Global Summary Pills -->
       <div class="flex items-center gap-2 sm:gap-3">
@@ -55,9 +55,9 @@
         </button>
       </div>
     </div>
-  &lt;/header&gt;
+  </header>
 
-  &lt;main class=&quot;max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-5&quot;&gt;
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-5">
 
     <!-- Unit Selector -->
     <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
@@ -259,643 +259,643 @@
       <div id="grammarQuestionsList" class="space-y-3.5"></div>
     </section>
 
-  &lt;/main&gt;
+  </main>
 
-  &lt;!-- Toast Notification --&gt;
-  &lt;div id=&quot;toast&quot; class=&quot;fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg&quot;&gt;&lt;/div&gt;
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
 
-  &lt;!-- Reset Confirmation Modal --&gt;
-  &lt;div id=&quot;resetModal&quot; class=&quot;fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4&quot;&gt;
-    &lt;div class=&quot;bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200 space-y-4&quot;&gt;
-      &lt;div class=&quot;flex items-center gap-3&quot;&gt;
-        &lt;div class=&quot;w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0&quot;&gt;
-          &lt;i data-lucide=&quot;alert-triangle&quot; class=&quot;w-5 h-5&quot;&gt;&lt;/i&gt;
-        &lt;/div&gt;
-        &lt;div&gt;
-          &lt;h3 class=&quot;font-bold text-slate-900&quot;&gt;Đặt lại toàn bộ tiến độ?&lt;/h3&gt;
-          &lt;p class=&quot;text-xs text-slate-500 mt-0.5&quot;&gt;Toàn bộ số từ đã thuộc và kết quả bài tập ngữ pháp sẽ được xóa về 0.&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;div class=&quot;flex justify-end gap-2&quot;&gt;
-        &lt;button id=&quot;cancelResetBtn&quot; type=&quot;button&quot; class=&quot;px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50&quot;&gt;Hủy&lt;/button&gt;
-        &lt;button id=&quot;confirmResetBtn&quot; type=&quot;button&quot; class=&quot;px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold&quot;&gt;Đặt lại&lt;/button&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-900">Đặt lại toàn bộ tiến độ?</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Toàn bộ số từ đã thuộc và kết quả bài tập ngữ pháp sẽ được xóa về 0.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50">Hủy</button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Đặt lại</button>
+      </div>
+    </div>
+  </div>
 
-  &lt;script&gt;
+  <script>
     // ===================== CURRICULUM DATA (Solutions Elementary 3rd Edition) =====================
     const UNITS_DATA = [
       {
-        id: &#39;intro&#39;,
-        short: &#39;Intro&#39;,
-        title: &#39;Introduction: Personal Info &amp; Classroom&#39;,
-        grammarFocus: &#39;be, have got, can/can\&#39;t, a/an/the/some, this/that/these/those&#39;,
+        id: 'intro',
+        short: 'Intro',
+        title: 'Introduction: Personal Info & Classroom',
+        grammarFocus: 'be, have got, can/can\'t, a/an/the/some, this/that/these/those',
         vocab: [
-          { id: &#39;i1&#39;, word: &#39;pencil case&#39;, meaning: &#39;hộp bút&#39;, example: &#39;Put your pen in your ___.&#39; },
-          { id: &#39;i2&#39;, word: &#39;ruler&#39;, meaning: &#39;thước kẻ&#39;, example: &#39;I need a ___ to draw a straight line.&#39; },
-          { id: &#39;i3&#39;, word: &#39;rubber&#39;, meaning: &#39;cục tẩy (gôm)&#39;, example: &#39;Can I borrow your ___? I made a mistake.&#39; },
-          { id: &#39;i4&#39;, word: &#39;notebook&#39;, meaning: &#39;quyển vở ghi chép&#39;, example: &#39;Write the new sentences in your ___.&#39; },
-          { id: &#39;i5&#39;, word: &#39;whiteboard&#39;, meaning: &#39;bảng trắng&#39;, example: &#39;Look at the words on the ___.&#39; },
-          { id: &#39;i6&#39;, word: &#39;dictionary&#39;, meaning: &#39;từ điển&#39;, example: &#39;Check the spelling in a ___.&#39; },
-          { id: &#39;i7&#39;, word: &#39;guitar&#39;, meaning: &#39;đàn ghi-ta&#39;, example: &#39;She can play the ___ very well.&#39; },
-          { id: &#39;i8&#39;, word: &#39;violin&#39;, meaning: &#39;đàn vi-ô-lông&#39;, example: &#39;He plays the ___ in the school orchestra.&#39; },
-          { id: &#39;i9&#39;, word: &#39;ride a bike&#39;, meaning: &#39;đi xe đạp&#39;, example: &#39;I can ___ to school every morning.&#39; },
-          { id: &#39;i10&#39;, word: &#39;swim&#39;, meaning: &#39;bơi lội&#39;, example: &#39;Can you ___ across the pool?&#39; }
+          { id: 'i1', word: 'pencil case', meaning: 'hộp bút', example: 'Put your pen in your ___.' },
+          { id: 'i2', word: 'ruler', meaning: 'thước kẻ', example: 'I need a ___ to draw a straight line.' },
+          { id: 'i3', word: 'rubber', meaning: 'cục tẩy (gôm)', example: 'Can I borrow your ___? I made a mistake.' },
+          { id: 'i4', word: 'notebook', meaning: 'quyển vở ghi chép', example: 'Write the new sentences in your ___.' },
+          { id: 'i5', word: 'whiteboard', meaning: 'bảng trắng', example: 'Look at the words on the ___.' },
+          { id: 'i6', word: 'dictionary', meaning: 'từ điển', example: 'Check the spelling in a ___.' },
+          { id: 'i7', word: 'guitar', meaning: 'đàn ghi-ta', example: 'She can play the ___ very well.' },
+          { id: 'i8', word: 'violin', meaning: 'đàn vi-ô-lông', example: 'He plays the ___ in the school orchestra.' },
+          { id: 'i9', word: 'ride a bike', meaning: 'đi xe đạp', example: 'I can ___ to school every morning.' },
+          { id: 'i10', word: 'swim', meaning: 'bơi lội', example: 'Can you ___ across the pool?' }
         ],
         grammar: [
           {
-            id: &#39;ig1&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;My sister ___ a new red bike.&#39;,
-            options: [&#39;have got&#39;, &#39;has got&#39;, &#39;is got&#39;, &#39;got&#39;],
-            answer: &#39;has got&#39;,
-            explain: &#39;Chủ ngữ số ít &quot;My sister&quot; (she) đi với &quot;has got&quot;.&#39;
+            id: 'ig1', type: 'mcq',
+            prompt: 'My sister ___ a new red bike.',
+            options: ['have got', 'has got', 'is got', 'got'],
+            answer: 'has got',
+            explain: 'Chủ ngữ số ít "My sister" (she) đi với "has got".'
           },
           {
-            id: &#39;ig2&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;___ you play the piano?&#39;,
-            options: [&#39;Can&#39;, &#39;Are&#39;, &#39;Have&#39;, &#39;Does&#39;],
-            answer: &#39;Can&#39;,
-            explain: &#39;Hỏi về khả năng làm gì dùng cấu trúc &quot;Can + S + V nguyên mẫu?&quot;.&#39;
+            id: 'ig2', type: 'mcq',
+            prompt: '___ you play the piano?',
+            options: ['Can', 'Are', 'Have', 'Does'],
+            answer: 'Can',
+            explain: 'Hỏi về khả năng làm gì dùng cấu trúc "Can + S + V nguyên mẫu?".'
           },
           {
-            id: &#39;ig3&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;There is ___ apple and ___ banana on the desk.&#39;,
-            options: [&#39;a / a&#39;, &#39;an / a&#39;, &#39;an / an&#39;, &#39;the / an&#39;],
-            answer: &#39;an / a&#39;,
-            explain: &#39;&quot;apple&quot; bắt đầu bằng nguyên âm nên dùng &quot;an&quot;; &quot;banana&quot; bắt đầu bằng phụ âm nên dùng &quot;a&quot;.&#39;
+            id: 'ig3', type: 'mcq',
+            prompt: 'There is ___ apple and ___ banana on the desk.',
+            options: ['a / a', 'an / a', 'an / an', 'the / an'],
+            answer: 'an / a',
+            explain: '"apple" bắt đầu bằng nguyên âm nên dùng "an"; "banana" bắt đầu bằng phụ âm nên dùng "a".'
           },
           {
-            id: &#39;ig4&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;Look at ___ birds up in the sky!&#39;,
-            options: [&#39;this&#39;, &#39;these&#39;, &#39;that&#39;, &#39;those&#39;],
-            answer: &#39;those&#39;,
-            explain: &#39;&quot;birds&quot; là danh từ số nhiều và ở xa (&quot;up in the sky&quot;) nên dùng &quot;those&quot;.&#39;
+            id: 'ig4', type: 'mcq',
+            prompt: 'Look at ___ birds up in the sky!',
+            options: ['this', 'these', 'that', 'those'],
+            answer: 'those',
+            explain: '"birds" là danh từ số nhiều và ở xa ("up in the sky") nên dùng "those".'
           },
           {
-            id: &#39;ig5&#39;, type: &#39;fill&#39;,
-            prompt: &#39;Where ___ (be) Viktoria and Emin from?&#39;,
-            answer: [&#39;are&#39;],
-            explain: &#39;Chủ ngữ số nhiều &quot;Viktoria and Emin&quot; chia động từ to be là &quot;are&quot;.&#39;
+            id: 'ig5', type: 'fill',
+            prompt: 'Where ___ (be) Viktoria and Emin from?',
+            answer: ['are'],
+            explain: 'Chủ ngữ số nhiều "Viktoria and Emin" chia động từ to be là "are".'
           },
           {
-            id: &#39;ig6&#39;, type: &#39;fill&#39;,
-            prompt: &#39;I ___ (not / have got) a dictionary today.&#39;,
-            answer: [&quot;haven&#39;t got&quot;, &quot;have not got&quot;],
-            explain: &#39;Phủ định của &quot;have got&quot; với chủ ngữ &quot;I&quot; là &quot;haven\&#39;t got&quot; (hoặc &quot;have not got&quot;).&#39;
+            id: 'ig6', type: 'fill',
+            prompt: 'I ___ (not / have got) a dictionary today.',
+            answer: ["haven't got", "have not got"],
+            explain: 'Phủ định của "have got" với chủ ngữ "I" là "haven\'t got" (hoặc "have not got").'
           }
         ]
       },
       {
-        id: &#39;u1&#39;,
-        short: &#39;Unit 1&#39;,
-        title: &#39;Unit 1: Family and friends&#39;,
-        grammarFocus: &#39;Present simple (affirmative, negative, interrogative)&#39;,
+        id: 'u1',
+        short: 'Unit 1',
+        title: 'Unit 1: Family and friends',
+        grammarFocus: 'Present simple (affirmative, negative, interrogative)',
         vocab: [
-          { id: &#39;u1_1&#39;, word: &#39;cousin&#39;, meaning: &#39;anh/chị/em họ&#39;, example: &#39;My uncle\&#39;s son is my ___.&#39; },
-          { id: &#39;u1_2&#39;, word: &#39;nephew&#39;, meaning: &#39;cháu trai (con của anh/chị/em)&#39;, example: &#39;My sister has a son, so he is my ___.&#39; },
-          { id: &#39;u1_3&#39;, word: &#39;niece&#39;, meaning: &#39;cháu gái (con của anh/chị/em)&#39;, example: &#39;My brother\&#39;s daughter is my ___.&#39; },
-          { id: &#39;u1_4&#39;, word: &#39;husband&#39;, meaning: &#39;chồng&#39;, example: &#39;Anna is married. Her ___ is a doctor.&#39; },
-          { id: &#39;u1_5&#39;, word: &#39;stepfather&#39;, meaning: &#39;cha dượng&#39;, example: &#39;My mum married Tom last year; Tom is my ___.&#39; },
-          { id: &#39;u1_6&#39;, word: &#39;hard-working&#39;, meaning: &#39;chăm chỉ&#39;, example: &#39;She studies every evening. She is very ___.&#39; },
-          { id: &#39;u1_7&#39;, word: &#39;friendly&#39;, meaning: &#39;thân thiện&#39;, example: &#39;Everyone likes him because he is kind and ___.&#39; },
-          { id: &#39;u1_8&#39;, word: &#39;patient&#39;, meaning: &#39;kiên nhẫn&#39;, example: &#39;Good teachers are always ___ with students.&#39; },
-          { id: &#39;u1_9&#39;, word: &#39;do the washing-up&#39;, meaning: &#39;rửa bát đĩa&#39;, example: &#39;After dinner, I usually ___.&#39; },
-          { id: &#39;u1_10&#39;, word: &#39;tidy my bedroom&#39;, meaning: &#39;dọn phòng ngủ&#39;, example: &#39;On Saturdays, I have to ___.&#39; }
+          { id: 'u1_1', word: 'cousin', meaning: 'anh/chị/em họ', example: 'My uncle\'s son is my ___.' },
+          { id: 'u1_2', word: 'nephew', meaning: 'cháu trai (con của anh/chị/em)', example: 'My sister has a son, so he is my ___.' },
+          { id: 'u1_3', word: 'niece', meaning: 'cháu gái (con của anh/chị/em)', example: 'My brother\'s daughter is my ___.' },
+          { id: 'u1_4', word: 'husband', meaning: 'chồng', example: 'Anna is married. Her ___ is a doctor.' },
+          { id: 'u1_5', word: 'stepfather', meaning: 'cha dượng', example: 'My mum married Tom last year; Tom is my ___.' },
+          { id: 'u1_6', word: 'hard-working', meaning: 'chăm chỉ', example: 'She studies every evening. She is very ___.' },
+          { id: 'u1_7', word: 'friendly', meaning: 'thân thiện', example: 'Everyone likes him because he is kind and ___.' },
+          { id: 'u1_8', word: 'patient', meaning: 'kiên nhẫn', example: 'Good teachers are always ___ with students.' },
+          { id: 'u1_9', word: 'do the washing-up', meaning: 'rửa bát đĩa', example: 'After dinner, I usually ___.' },
+          { id: 'u1_10', word: 'tidy my bedroom', meaning: 'dọn phòng ngủ', example: 'On Saturdays, I have to ___.' }
         ],
         grammar: [
           {
-            id: &#39;u1g1&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;My dad ___ in a hospital in London.&#39;,
-            options: [&#39;work&#39;, &#39;works&#39;, &#39;working&#39;, &#39;is work&#39;],
-            answer: &#39;works&#39;,
-            explain: &#39;Thì hiện tại đơn với chủ ngữ số ít &quot;My dad&quot; (he) phải thêm &quot;-s&quot; vào động từ: &quot;works&quot;.&#39;
+            id: 'u1g1', type: 'mcq',
+            prompt: 'My dad ___ in a hospital in London.',
+            options: ['work', 'works', 'working', 'is work'],
+            answer: 'works',
+            explain: 'Thì hiện tại đơn với chủ ngữ số ít "My dad" (he) phải thêm "-s" vào động từ: "works".'
           },
           {
-            id: &#39;u1g2&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;They ___ watch TV in the morning.&#39;,
-            options: [&quot;doesn&#39;t&quot;, &quot;aren&#39;t&quot;, &quot;don&#39;t&quot;, &quot;not&quot;],
-            answer: &quot;don&#39;t&quot;,
-            explain: &#39;Phủ định hiện tại đơn với chủ ngữ số nhiều &quot;They&quot; dùng trợ động từ &quot;don\&#39;t&quot;.&#39;
+            id: 'u1g2', type: 'mcq',
+            prompt: 'They ___ watch TV in the morning.',
+            options: ["doesn't", "aren't", "don't", "not"],
+            answer: "don't",
+            explain: 'Phủ định hiện tại đơn với chủ ngữ số nhiều "They" dùng trợ động từ "don\'t".'
           },
           {
-            id: &#39;u1g3&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;___ your sister live near the school?&#39;,
-            options: [&#39;Do&#39;, &#39;Does&#39;, &#39;Is&#39;, &#39;Are&#39;],
-            answer: &#39;Does&#39;,
-            explain: &#39;Câu hỏi hiện tại đơn với động từ thường &quot;live&quot; và chủ ngữ số ít &quot;your sister&quot; dùng &quot;Does&quot;.&#39;
+            id: 'u1g3', type: 'mcq',
+            prompt: '___ your sister live near the school?',
+            options: ['Do', 'Does', 'Is', 'Are'],
+            answer: 'Does',
+            explain: 'Câu hỏi hiện tại đơn với động từ thường "live" và chủ ngữ số ít "your sister" dùng "Does".'
           },
           {
-            id: &#39;u1g4&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;He ___ his homework before dinner every day.&#39;,
-            options: [&#39;do&#39;, &#39;does&#39;, &#39;doing&#39;, &#39;dos&#39;],
-            answer: &#39;does&#39;,
-            explain: &#39;Động từ &quot;do&quot; chia với ngôi thứ ba số ít &quot;He&quot; thành &quot;does&quot;.&#39;
+            id: 'u1g4', type: 'mcq',
+            prompt: 'He ___ his homework before dinner every day.',
+            options: ['do', 'does', 'doing', 'dos'],
+            answer: 'does',
+            explain: 'Động từ "do" chia với ngôi thứ ba số ít "He" thành "does".'
           },
           {
-            id: &#39;u1g5&#39;, type: &#39;fill&#39;,
-            prompt: &#39;My brother ___ (not / like) doing the housework.&#39;,
-            answer: [&quot;doesn&#39;t like&quot;, &quot;does not like&quot;],
-            explain: &#39;Chủ ngữ số ít &quot;My brother&quot; ở thể phủ định hiện tại đơn dùng &quot;doesn\&#39;t + V nguyên mẫu&quot;.&#39;
+            id: 'u1g5', type: 'fill',
+            prompt: 'My brother ___ (not / like) doing the housework.',
+            answer: ["doesn't like", "does not like"],
+            explain: 'Chủ ngữ số ít "My brother" ở thể phủ định hiện tại đơn dùng "doesn\'t + V nguyên mẫu".'
           },
           {
-            id: &#39;u1g6&#39;, type: &#39;fill&#39;,
-            prompt: &#39;What time ___ she ___ (get up) on Mondays? (ghi 2 từ cách nhau bởi dấu cách)&#39;,
-            answer: [&#39;does get&#39;, &#39;does get up&#39;],
-            explain: &#39;Câu hỏi hiện tại đơn ngôi thứ ba số ít: &quot;What time does she get up...?&quot;.&#39;
+            id: 'u1g6', type: 'fill',
+            prompt: 'What time ___ she ___ (get up) on Mondays? (ghi 2 từ cách nhau bởi dấu cách)',
+            answer: ['does get', 'does get up'],
+            explain: 'Câu hỏi hiện tại đơn ngôi thứ ba số ít: "What time does she get up...?".'
           }
         ]
       },
       {
-        id: &#39;u2&#39;,
-        short: &#39;Unit 2&#39;,
-        title: &#39;Unit 2: School days&#39;,
-        grammarFocus: &#39;have to (all forms), Adverbs of frequency&#39;,
+        id: 'u2',
+        short: 'Unit 2',
+        title: 'Unit 2: School days',
+        grammarFocus: 'have to (all forms), Adverbs of frequency',
         vocab: [
-          { id: &#39;u2_1&#39;, word: &#39;geography&#39;, meaning: &#39;môn Địa lý&#39;, example: &#39;We learn about countries and maps in ___.&#39; },
-          { id: &#39;u2_2&#39;, word: &#39;chemistry&#39;, meaning: &#39;môn Hóa học&#39;, example: &#39;We do experiments in the lab during ___.&#39; },
-          { id: &#39;u2_3&#39;, word: &#39;history&#39;, meaning: &#39;môn Lịch sử&#39;, example: &#39;In ___, we study events from the past.&#39; },
-          { id: &#39;u2_4&#39;, word: &#39;timetable&#39;, meaning: &#39;thời khóa biểu&#39;, example: &#39;Check your ___ to see what lesson is next.&#39; },
-          { id: &#39;u2_5&#39;, word: &#39;uniform&#39;, meaning: &#39;đồng phục&#39;, example: &#39;Students at my school wear a blue ___.&#39; },
-          { id: &#39;u2_6&#39;, word: &#39;canteen&#39;, meaning: &#39;căng-tin trường học&#39;, example: &#39;We eat lunch together in the school ___.&#39; },
-          { id: &#39;u2_7&#39;, word: &#39;corridor&#39;, meaning: &#39;hành lang&#39;, example: &#39;Do not run in the ___ between classes.&#39; },
-          { id: &#39;u2_8&#39;, word: &#39;library&#39;, meaning: &#39;thư viện&#39;, example: &#39;Be quiet when you read books in the ___.&#39; },
-          { id: &#39;u2_9&#39;, word: &#39;arrive at school&#39;, meaning: &#39;đến trường&#39;, example: &#39;I usually ___ at 7:45 a.m.&#39; },
-          { id: &#39;u2_10&#39;, word: &#39;have a break&#39;, meaning: &#39;giải lao / ra chơi&#39;, example: &#39;We ___ at 10:30 after the second lesson.&#39; }
+          { id: 'u2_1', word: 'geography', meaning: 'môn Địa lý', example: 'We learn about countries and maps in ___.' },
+          { id: 'u2_2', word: 'chemistry', meaning: 'môn Hóa học', example: 'We do experiments in the lab during ___.' },
+          { id: 'u2_3', word: 'history', meaning: 'môn Lịch sử', example: 'In ___, we study events from the past.' },
+          { id: 'u2_4', word: 'timetable', meaning: 'thời khóa biểu', example: 'Check your ___ to see what lesson is next.' },
+          { id: 'u2_5', word: 'uniform', meaning: 'đồng phục', example: 'Students at my school wear a blue ___.' },
+          { id: 'u2_6', word: 'canteen', meaning: 'căng-tin trường học', example: 'We eat lunch together in the school ___.' },
+          { id: 'u2_7', word: 'corridor', meaning: 'hành lang', example: 'Do not run in the ___ between classes.' },
+          { id: 'u2_8', word: 'library', meaning: 'thư viện', example: 'Be quiet when you read books in the ___.' },
+          { id: 'u2_9', word: 'arrive at school', meaning: 'đến trường', example: 'I usually ___ at 7:45 a.m.' },
+          { id: 'u2_10', word: 'have a break', meaning: 'giải lao / ra chơi', example: 'We ___ at 10:30 after the second lesson.' }
         ],
         grammar: [
           {
-            id: &#39;u2g1&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;At our school, students ___ wear a uniform.&#39;,
-            options: [&#39;has to&#39;, &#39;have to&#39;, &#39;having to&#39;, &#39;are have to&#39;],
-            answer: &#39;have to&#39;,
-            explain: &#39;Chủ ngữ số nhiều &quot;students&quot; đi với &quot;have to + V nguyên mẫu&quot;.&#39;
+            id: 'u2g1', type: 'mcq',
+            prompt: 'At our school, students ___ wear a uniform.',
+            options: ['has to', 'have to', 'having to', 'are have to'],
+            answer: 'have to',
+            explain: 'Chủ ngữ số nhiều "students" đi với "have to + V nguyên mẫu".'
           },
           {
-            id: &#39;u2g2&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;Tom ___ get up early on Sunday because there is no school.&#39;,
-            options: [&quot;don&#39;t have to&quot;, &quot;doesn&#39;t have to&quot;, &quot;haven&#39;t to&quot;, &quot;isn&#39;t have to&quot;],
-            answer: &quot;doesn&#39;t have to&quot;,
-            explain: &#39;Diễn tả &quot;không cần phải làm gì&quot; với chủ ngữ số ít &quot;Tom&quot; dùng &quot;doesn\&#39;t have to&quot;.&#39;
+            id: 'u2g2', type: 'mcq',
+            prompt: 'Tom ___ get up early on Sunday because there is no school.',
+            options: ["don't have to", "doesn't have to", "haven't to", "isn't have to"],
+            answer: "doesn't have to",
+            explain: 'Diễn tả "không cần phải làm gì" với chủ ngữ số ít "Tom" dùng "doesn\'t have to".'
           },
           {
-            id: &#39;u2g3&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;She ___ late for her English class.&#39;,
-            options: [&#39;never is&#39;, &#39;is never&#39;, &#39;doesn\&#39;t never&#39;, &#39;never be&#39;],
-            answer: &#39;is never&#39;,
-            explain: &#39;Trạng từ tần suất (never, always, usually...) đứng SAU động từ to be (&quot;is never&quot;).&#39;
+            id: 'u2g3', type: 'mcq',
+            prompt: 'She ___ late for her English class.',
+            options: ['never is', 'is never', 'doesn\'t never', 'never be'],
+            answer: 'is never',
+            explain: 'Trạng từ tần suất (never, always, usually...) đứng SAU động từ to be ("is never").'
           },
           {
-            id: &#39;u2g4&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;We ___ walk to school together.&#39;,
-            options: [&#39;walk usually&#39;, &#39;usually walk&#39;, &#39;are usually walk&#39;, &#39;walk always&#39;],
-            answer: &#39;usually walk&#39;,
-            explain: &#39;Trạng từ tần suất đứng TRƯỚC động từ thường (&quot;usually walk&quot;).&#39;
+            id: 'u2g4', type: 'mcq',
+            prompt: 'We ___ walk to school together.',
+            options: ['walk usually', 'usually walk', 'are usually walk', 'walk always'],
+            answer: 'usually walk',
+            explain: 'Trạng từ tần suất đứng TRƯỚC động từ thường ("usually walk").'
           },
           {
-            id: &#39;u2g5&#39;, type: &#39;fill&#39;,
-            prompt: &#39;___ you ___ (have to) do homework every night? (ghi 3 từ: trợ động từ + have to)&#39;,
-            answer: [&#39;do have to&#39;],
-            explain: &#39;Câu hỏi với &quot;have to&quot; ở hiện tại đơn dùng &quot;Do + you + have to + V?&quot;.&#39;
+            id: 'u2g5', type: 'fill',
+            prompt: '___ you ___ (have to) do homework every night? (ghi 3 từ: trợ động từ + have to)',
+            answer: ['do have to'],
+            explain: 'Câu hỏi với "have to" ở hiện tại đơn dùng "Do + you + have to + V?".'
           },
           {
-            id: &#39;u2g6&#39;, type: &#39;fill&#39;,
-            prompt: &#39;My sister ___ (have to) study for her maths exam tonight.&#39;,
-            answer: [&#39;has to&#39;],
-            explain: &#39;Chủ ngữ số ít &quot;My sister&quot; chia &quot;have to&quot; thành &quot;has to&quot;.&#39;
+            id: 'u2g6', type: 'fill',
+            prompt: 'My sister ___ (have to) study for her maths exam tonight.',
+            answer: ['has to'],
+            explain: 'Chủ ngữ số ít "My sister" chia "have to" thành "has to".'
           }
         ]
       },
       {
-        id: &#39;u3&#39;,
-        short: &#39;Unit 3&#39;,
-        title: &#39;Unit 3: Style&#39;,
-        grammarFocus: &#39;Present continuous, Present simple vs. Present continuous&#39;,
+        id: 'u3',
+        short: 'Unit 3',
+        title: 'Unit 3: Style',
+        grammarFocus: 'Present continuous, Present simple vs. Present continuous',
         vocab: [
-          { id: &#39;u3_1&#39;, word: &#39;hoodie&#39;, meaning: &#39;áo nỉ có mũ&#39;, example: &#39;He is wearing a warm grey ___ today.&#39; },
-          { id: &#39;u3_2&#39;, word: &#39;tracksuit&#39;, meaning: &#39;bộ đồ thể thao&#39;, example: &#39;I wear a ___ when I go jogging.&#39; },
-          { id: &#39;u3_3&#39;, word: &#39;trainers&#39;, meaning: &#39;giày thể thao&#39;, example: &#39;You need comfortable ___ for PE class.&#39; },
-          { id: &#39;u3_4&#39;, word: &#39;cardigan&#39;, meaning: &#39;áo khoác len cài cúc&#39;, example: &#39;Put on a ___ if you feel cold.&#39; },
-          { id: &#39;u3_5&#39;, word: &#39;scarf&#39;, meaning: &#39;khăn quàng cổ&#39;, example: &#39;She is wearing a red ___ around her neck.&#39; },
-          { id: &#39;u3_6&#39;, word: &#39;leggings&#39;, meaning: &#39;quần bó (leggings)&#39;, example: &#39;She wears black ___ with a long T-shirt.&#39; },
-          { id: &#39;u3_7&#39;, word: &#39;patterned&#39;, meaning: &#39;có họa tiết / hoa văn&#39;, example: &#39;I like your colourful ___ dress.&#39; },
-          { id: &#39;u3_8&#39;, word: &#39;plain&#39;, meaning: &#39;trơn (không họa tiết)&#39;, example: &#39;He prefers wearing a ___ white shirt.&#39; },
-          { id: &#39;u3_9&#39;, word: &#39;baggy&#39;, meaning: &#39;rộng thùng thình&#39;, example: &#39;Teenagers often wear ___ jeans.&#39; },
-          { id: &#39;u3_10&#39;, word: &#39;smart&#39;, meaning: &#39;lịch sự / bảnh bao&#39;, example: &#39;You look very ___ in that suit!&#39; }
+          { id: 'u3_1', word: 'hoodie', meaning: 'áo nỉ có mũ', example: 'He is wearing a warm grey ___ today.' },
+          { id: 'u3_2', word: 'tracksuit', meaning: 'bộ đồ thể thao', example: 'I wear a ___ when I go jogging.' },
+          { id: 'u3_3', word: 'trainers', meaning: 'giày thể thao', example: 'You need comfortable ___ for PE class.' },
+          { id: 'u3_4', word: 'cardigan', meaning: 'áo khoác len cài cúc', example: 'Put on a ___ if you feel cold.' },
+          { id: 'u3_5', word: 'scarf', meaning: 'khăn quàng cổ', example: 'She is wearing a red ___ around her neck.' },
+          { id: 'u3_6', word: 'leggings', meaning: 'quần bó (leggings)', example: 'She wears black ___ with a long T-shirt.' },
+          { id: 'u3_7', word: 'patterned', meaning: 'có họa tiết / hoa văn', example: 'I like your colourful ___ dress.' },
+          { id: 'u3_8', word: 'plain', meaning: 'trơn (không họa tiết)', example: 'He prefers wearing a ___ white shirt.' },
+          { id: 'u3_9', word: 'baggy', meaning: 'rộng thùng thình', example: 'Teenagers often wear ___ jeans.' },
+          { id: 'u3_10', word: 'smart', meaning: 'lịch sự / bảnh bao', example: 'You look very ___ in that suit!' }
         ],
         grammar: [
           {
-            id: &#39;u3g1&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;Look! Anna ___ a beautiful blue dress today.&#39;,
-            options: [&#39;wears&#39;, &#39;is wearing&#39;, &#39;wear&#39;, &#39;wearing&#39;],
-            answer: &#39;is wearing&#39;,
-            explain: &#39;Có dấu hiệu &quot;Look!&quot; và &quot;today&quot; diễn tả hành động đang diễn ra nên dùng hiện tại tiếp diễn &quot;is wearing&quot;.&#39;
+            id: 'u3g1', type: 'mcq',
+            prompt: 'Look! Anna ___ a beautiful blue dress today.',
+            options: ['wears', 'is wearing', 'wear', 'wearing'],
+            answer: 'is wearing',
+            explain: 'Có dấu hiệu "Look!" và "today" diễn tả hành động đang diễn ra nên dùng hiện tại tiếp diễn "is wearing".'
           },
           {
-            id: &#39;u3g2&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;She usually ___ jeans, but today she ___ a skirt.&#39;,
-            options: [&#39;wears / is wearing&#39;, &#39;is wearing / wears&#39;, &#39;wear / wearing&#39;, &#39;wears / wears&#39;],
-            answer: &#39;wears / is wearing&#39;,
-            explain: &#39;&quot;usually&quot; chỉ thói quen (hiện tại đơn: wears), &quot;today&quot; chỉ hành động tạm thời lúc này (hiện tại tiếp diễn: is wearing).&#39;
+            id: 'u3g2', type: 'mcq',
+            prompt: 'She usually ___ jeans, but today she ___ a skirt.',
+            options: ['wears / is wearing', 'is wearing / wears', 'wear / wearing', 'wears / wears'],
+            answer: 'wears / is wearing',
+            explain: '"usually" chỉ thói quen (hiện tại đơn: wears), "today" chỉ hành động tạm thời lúc này (hiện tại tiếp diễn: is wearing).'
           },
           {
-            id: &#39;u3g3&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;What ___ you ___ right now?&#39;,
-            options: [&#39;do / do&#39;, &#39;are / doing&#39;, &#39;is / doing&#39;, &#39;are / do&#39;],
-            answer: &#39;are / doing&#39;,
-            explain: &#39;&quot;right now&quot; là dấu hiệu thì hiện tại tiếp diễn: &quot;What are you doing...?&quot;.&#39;
+            id: 'u3g3', type: 'mcq',
+            prompt: 'What ___ you ___ right now?',
+            options: ['do / do', 'are / doing', 'is / doing', 'are / do'],
+            answer: 'are / doing',
+            explain: '"right now" là dấu hiệu thì hiện tại tiếp diễn: "What are you doing...?".'
           },
           {
-            id: &#39;u3g4&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;I ___ this jacket. It is too expensive.&#39;,
-            options: [&quot;am not liking&quot;, &quot;don&#39;t like&quot;, &quot;not like&quot;, &quot;doesn&#39;t like&quot;],
-            answer: &quot;don&#39;t like&quot;,
-            explain: &#39;&quot;like&quot; là động từ chỉ trạng thái/cảm xúc (stative verb), không dùng ở thì tiếp diễn.&#39;
+            id: 'u3g4', type: 'mcq',
+            prompt: 'I ___ this jacket. It is too expensive.',
+            options: ["am not liking", "don't like", "not like", "doesn't like"],
+            answer: "don't like",
+            explain: '"like" là động từ chỉ trạng thái/cảm xúc (stative verb), không dùng ở thì tiếp diễn.'
           },
           {
-            id: &#39;u3g5&#39;, type: &#39;fill&#39;,
-            prompt: &#39;They ___ (shop) for new trainers at the moment.&#39;,
-            answer: [&#39;are shopping&#39;],
-            explain: &#39;&quot;at the moment&quot; dùng hiện tại tiếp diễn; &quot;shop&quot; gấp đôi phụ âm cuối thành &quot;are shopping&quot;.&#39;
+            id: 'u3g5', type: 'fill',
+            prompt: 'They ___ (shop) for new trainers at the moment.',
+            answer: ['are shopping'],
+            explain: '"at the moment" dùng hiện tại tiếp diễn; "shop" gấp đôi phụ âm cuối thành "are shopping".'
           },
           {
-            id: &#39;u3g6&#39;, type: &#39;fill&#39;,
-            prompt: &#39;He ___ (not / wear) his school uniform because it is Saturday.&#39;,
-            answer: [&quot;isn&#39;t wearing&quot;, &quot;is not wearing&quot;],
-            explain: &#39;Phủ định hiện tại tiếp diễn với &quot;He&quot;: &quot;isn\&#39;t wearing&quot; (hoặc &quot;is not wearing&quot;).&#39;
+            id: 'u3g6', type: 'fill',
+            prompt: 'He ___ (not / wear) his school uniform because it is Saturday.',
+            answer: ["isn't wearing", "is not wearing"],
+            explain: 'Phủ định hiện tại tiếp diễn với "He": "isn\'t wearing" (hoặc "is not wearing").'
           }
         ]
       },
       {
-        id: &#39;u4&#39;,
-        short: &#39;Unit 4&#39;,
-        title: &#39;Unit 4: Food&#39;,
-        grammarFocus: &#39;there is/there are, some/any, much/many/a lot of/a little/a few&#39;,
+        id: 'u4',
+        short: 'Unit 4',
+        title: 'Unit 4: Food',
+        grammarFocus: 'there is/there are, some/any, much/many/a lot of/a little/a few',
         vocab: [
-          { id: &#39;u4_1&#39;, word: &#39;cucumber&#39;, meaning: &#39;dưa chuột&#39;, example: &#39;Slice the ___ for the salad.&#39; },
-          { id: &#39;u4_2&#39;, word: &#39;mushroom&#39;, meaning: &#39;nấm&#39;, example: &#39;I like pizza with cheese and ___.&#39; },
-          { id: &#39;u4_3&#39;, word: &#39;strawberry&#39;, meaning: &#39;quả dâu tây&#39;, example: &#39;My favourite red fruit is ___.&#39; },
-          { id: &#39;u4_4&#39;, word: &#39;prawns&#39;, meaning: &#39;tôm&#39;, example: &#39;We ordered pasta with garlic and ___.&#39; },
-          { id: &#39;u4_5&#39;, word: &#39;yoghurt&#39;, meaning: &#39;sữa chua&#39;, example: &#39;I often eat fruit and ___ for breakfast.&#39; },
-          { id: &#39;u4_6&#39;, word: &#39;butter&#39;, meaning: &#39;bơ&#39;, example: &#39;Put a little ___ on the warm bread.&#39; },
-          { id: &#39;u4_7&#39;, word: &#39;flour&#39;, meaning: &#39;bột mì&#39;, example: &#39;You need eggs, sugar and ___ to bake a cake.&#39; },
-          { id: &#39;u4_8&#39;, word: &#39;menu&#39;, meaning: &#39;thực đơn&#39;, example: &#39;Can we see the ___, please?&#39; },
-          { id: &#39;u4_9&#39;, word: &#39;waiter&#39;, meaning: &#39;nhân viên phục vụ nam&#39;, example: &#39;The ___ brought our drinks quickly.&#39; },
-          { id: &#39;u4_10&#39;, word: &#39;bill&#39;, meaning: &#39;hóa đơn thanh toán&#39;, example: &#39;Excuse me, could we have the ___?&#39; }
+          { id: 'u4_1', word: 'cucumber', meaning: 'dưa chuột', example: 'Slice the ___ for the salad.' },
+          { id: 'u4_2', word: 'mushroom', meaning: 'nấm', example: 'I like pizza with cheese and ___.' },
+          { id: 'u4_3', word: 'strawberry', meaning: 'quả dâu tây', example: 'My favourite red fruit is ___.' },
+          { id: 'u4_4', word: 'prawns', meaning: 'tôm', example: 'We ordered pasta with garlic and ___.' },
+          { id: 'u4_5', word: 'yoghurt', meaning: 'sữa chua', example: 'I often eat fruit and ___ for breakfast.' },
+          { id: 'u4_6', word: 'butter', meaning: 'bơ', example: 'Put a little ___ on the warm bread.' },
+          { id: 'u4_7', word: 'flour', meaning: 'bột mì', example: 'You need eggs, sugar and ___ to bake a cake.' },
+          { id: 'u4_8', word: 'menu', meaning: 'thực đơn', example: 'Can we see the ___, please?' },
+          { id: 'u4_9', word: 'waiter', meaning: 'nhân viên phục vụ nam', example: 'The ___ brought our drinks quickly.' },
+          { id: 'u4_10', word: 'bill', meaning: 'hóa đơn thanh toán', example: 'Excuse me, could we have the ___?' }
         ],
         grammar: [
           {
-            id: &#39;u4g1&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;Are there ___ tomatoes in the fridge?&#39;,
-            options: [&#39;some&#39;, &#39;any&#39;, &#39;a&#39;, &#39;much&#39;],
-            answer: &#39;any&#39;,
-            explain: &#39;Trong câu hỏi với danh từ số nhiều (&quot;tomatoes&quot;), ta dùng &quot;any&quot;.&#39;
+            id: 'u4g1', type: 'mcq',
+            prompt: 'Are there ___ tomatoes in the fridge?',
+            options: ['some', 'any', 'a', 'much'],
+            answer: 'any',
+            explain: 'Trong câu hỏi với danh từ số nhiều ("tomatoes"), ta dùng "any".'
           },
           {
-            id: &#39;u4g2&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;How ___ sugar do you want in your tea?&#39;,
-            options: [&#39;many&#39;, &#39;much&#39;, &#39;few&#39;, &#39;any&#39;],
-            answer: &#39;much&#39;,
-            explain: &#39;&quot;sugar&quot; là danh từ không đếm được nên dùng &quot;How much&quot;.&#39;
+            id: 'u4g2', type: 'mcq',
+            prompt: 'How ___ sugar do you want in your tea?',
+            options: ['many', 'much', 'few', 'any'],
+            answer: 'much',
+            explain: '"sugar" là danh từ không đếm được nên dùng "How much".'
           },
           {
-            id: &#39;u4g3&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;There ___ some orange juice on the table.&#39;,
-            options: [&#39;is&#39;, &#39;are&#39;, &#39;isn\&#39;t&#39;, &#39;be&#39;],
-            answer: &#39;is&#39;,
-            explain: &#39;&quot;orange juice&quot; là danh từ không đếm được nên dùng &quot;There is&quot;.&#39;
+            id: 'u4g3', type: 'mcq',
+            prompt: 'There ___ some orange juice on the table.',
+            options: ['is', 'are', 'isn\'t', 'be'],
+            answer: 'is',
+            explain: '"orange juice" là danh từ không đếm được nên dùng "There is".'
           },
           {
-            id: &#39;u4g4&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;We only have ___ apples left — just two or three.&#39;,
-            options: [&#39;a little&#39;, &#39;a few&#39;, &#39;much&#39;, &#39;any&#39;],
-            answer: &#39;a few&#39;,
-            explain: &#39;&quot;apples&quot; là danh từ đếm được số nhiều nên dùng &quot;a few&quot; (một vài).&#39;
+            id: 'u4g4', type: 'mcq',
+            prompt: 'We only have ___ apples left — just two or three.',
+            options: ['a little', 'a few', 'much', 'any'],
+            answer: 'a few',
+            explain: '"apples" là danh từ đếm được số nhiều nên dùng "a few" (một vài).'
           },
           {
-            id: &#39;u4g5&#39;, type: &#39;fill&#39;,
-            prompt: &#39;There aren\&#39;t ___ (some / any) eggs in the kitchen.&#39;,
-            answer: [&#39;any&#39;],
-            explain: &#39;Trong câu phủ định (&quot;aren\&#39;t&quot;) dùng &quot;any&quot;.&#39;
+            id: 'u4g5', type: 'fill',
+            prompt: 'There aren\'t ___ (some / any) eggs in the kitchen.',
+            answer: ['any'],
+            explain: 'Trong câu phủ định ("aren\'t") dùng "any".'
           },
           {
-            id: &#39;u4g6&#39;, type: &#39;fill&#39;,
-            prompt: &#39;How ___ (much / many) sandwiches do we need for the picnic?&#39;,
-            answer: [&#39;many&#39;],
-            explain: &#39;&quot;sandwiches&quot; là danh từ đếm được số nhiều nên dùng &quot;How many&quot;.&#39;
+            id: 'u4g6', type: 'fill',
+            prompt: 'How ___ (much / many) sandwiches do we need for the picnic?',
+            answer: ['many'],
+            explain: '"sandwiches" là danh từ đếm được số nhiều nên dùng "How many".'
           }
         ]
       },
       {
-        id: &#39;u5&#39;,
-        short: &#39;Unit 5&#39;,
-        title: &#39;Unit 5: In the city&#39;,
-        grammarFocus: &#39;Comparative adjectives, Superlative adjectives&#39;,
+        id: 'u5',
+        short: 'Unit 5',
+        title: 'Unit 5: In the city',
+        grammarFocus: 'Comparative adjectives, Superlative adjectives',
         vocab: [
-          { id: &#39;u5_1&#39;, word: &#39;square&#39;, meaning: &#39;quảng trường&#39;, example: &#39;There is a big fountain in the town ___.&#39; },
-          { id: &#39;u5_2&#39;, word: &#39;museum&#39;, meaning: &#39;bảo tàng&#39;, example: &#39;We saw ancient statues at the ___.&#39; },
-          { id: &#39;u5_3&#39;, word: &#39;cathedral&#39;, meaning: &#39;nhà thờ lớn&#39;, example: &#39;The old ___ is the tallest building in the city.&#39; },
-          { id: &#39;u5_4&#39;, word: &#39;bridge&#39;, meaning: &#39;cây cầu&#39;, example: &#39;Walk across the ___ to get to the park.&#39; },
-          { id: &#39;u5_5&#39;, word: &#39;harbour&#39;, meaning: &#39;bến cảng&#39;, example: &#39;Many colourful boats are in the ___.&#39; },
-          { id: &#39;u5_6&#39;, word: &#39;crowded&#39;, meaning: &#39;đông đúc&#39;, example: &#39;The shopping centre is always ___ on Sundays.&#39; },
-          { id: &#39;u5_7&#39;, word: &#39;polluted&#39;, meaning: &#39;bị ô nhiễm&#39;, example: &#39;The air near the busy road is very ___.&#39; },
-          { id: &#39;u5_8&#39;, word: &#39;historic&#39;, meaning: &#39;mang tính lịch sử / cổ kính&#39;, example: &#39;Tourists love visiting the ___ old town.&#39; },
-          { id: &#39;u5_9&#39;, word: &#39;tram&#39;, meaning: &#39;xe điện (chạy trên ray)&#39;, example: &#39;You can take a ___ through the city centre.&#39; },
-          { id: &#39;u5_10&#39;, word: &#39;underground&#39;, meaning: &#39;tàu điện ngầm&#39;, example: &#39;The ___ is the fastest way to travel in London.&#39; }
+          { id: 'u5_1', word: 'square', meaning: 'quảng trường', example: 'There is a big fountain in the town ___.' },
+          { id: 'u5_2', word: 'museum', meaning: 'bảo tàng', example: 'We saw ancient statues at the ___.' },
+          { id: 'u5_3', word: 'cathedral', meaning: 'nhà thờ lớn', example: 'The old ___ is the tallest building in the city.' },
+          { id: 'u5_4', word: 'bridge', meaning: 'cây cầu', example: 'Walk across the ___ to get to the park.' },
+          { id: 'u5_5', word: 'harbour', meaning: 'bến cảng', example: 'Many colourful boats are in the ___.' },
+          { id: 'u5_6', word: 'crowded', meaning: 'đông đúc', example: 'The shopping centre is always ___ on Sundays.' },
+          { id: 'u5_7', word: 'polluted', meaning: 'bị ô nhiễm', example: 'The air near the busy road is very ___.' },
+          { id: 'u5_8', word: 'historic', meaning: 'mang tính lịch sử / cổ kính', example: 'Tourists love visiting the ___ old town.' },
+          { id: 'u5_9', word: 'tram', meaning: 'xe điện (chạy trên ray)', example: 'You can take a ___ through the city centre.' },
+          { id: 'u5_10', word: 'underground', meaning: 'tàu điện ngầm', example: 'The ___ is the fastest way to travel in London.' }
         ],
         grammar: [
           {
-            id: &#39;u5g1&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;London is ___ than Oxford.&#39;,
-            options: [&#39;big&#39;, &#39;biger&#39;, &#39;bigger&#39;, &#39;biggest&#39;],
-            answer: &#39;bigger&#39;,
-            explain: &#39;So sánh hơn của tính từ ngắn &quot;big&quot; (1 nguyên âm + 1 phụ âm) gấp đôi phụ âm cuối: &quot;bigger&quot;.&#39;
+            id: 'u5g1', type: 'mcq',
+            prompt: 'London is ___ than Oxford.',
+            options: ['big', 'biger', 'bigger', 'biggest'],
+            answer: 'bigger',
+            explain: 'So sánh hơn của tính từ ngắn "big" (1 nguyên âm + 1 phụ âm) gấp đôi phụ âm cuối: "bigger".'
           },
           {
-            id: &#39;u5g2&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;This hotel is ___ than the one near the station.&#39;,
-            options: [&#39;more expensive&#39;, &#39;expensiver&#39;, &#39;most expensive&#39;, &#39;more expensiver&#39;],
-            answer: &#39;more expensive&#39;,
-            explain: &#39;&quot;expensive&quot; là tính từ dài nên so sánh hơn dùng &quot;more expensive&quot;.&#39;
+            id: 'u5g2', type: 'mcq',
+            prompt: 'This hotel is ___ than the one near the station.',
+            options: ['more expensive', 'expensiver', 'most expensive', 'more expensiver'],
+            answer: 'more expensive',
+            explain: '"expensive" là tính từ dài nên so sánh hơn dùng "more expensive".'
           },
           {
-            id: &#39;u5g3&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;Burj Khalifa is ___ building in the world.&#39;,
-            options: [&#39;taller&#39;, &#39;the taller&#39;, &#39;tallest&#39;, &#39;the tallest&#39;],
-            answer: &#39;the tallest&#39;,
-            explain: &#39;So sánh nhất của tính từ ngắn &quot;tall&quot; là &quot;the tallest&quot;.&#39;
+            id: 'u5g3', type: 'mcq',
+            prompt: 'Burj Khalifa is ___ building in the world.',
+            options: ['taller', 'the taller', 'tallest', 'the tallest'],
+            answer: 'the tallest',
+            explain: 'So sánh nhất của tính từ ngắn "tall" là "the tallest".'
           },
           {
-            id: &#39;u5g4&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;The weather today is ___ than yesterday.&#39;,
-            options: [&#39;gooder&#39;, &#39;more good&#39;, &#39;better&#39;, &#39;best&#39;],
-            answer: &#39;better&#39;,
-            explain: &#39;&quot;good&quot; là tính từ bất quy tắc: so sánh hơn là &quot;better&quot;, so sánh nhất là &quot;the best&quot;.&#39;
+            id: 'u5g4', type: 'mcq',
+            prompt: 'The weather today is ___ than yesterday.',
+            options: ['gooder', 'more good', 'better', 'best'],
+            answer: 'better',
+            explain: '"good" là tính từ bất quy tắc: so sánh hơn là "better", so sánh nhất là "the best".'
           },
           {
-            id: &#39;u5g5&#39;, type: &#39;fill&#39;,
-            prompt: &#39;Tokyo is one of ___ (crowded) cities in Asia.&#39;,
-            answer: [&#39;the most crowded&#39;],
-            explain: &#39;So sánh nhất của tính từ dài &quot;crowded&quot; là &quot;the most crowded&quot;.&#39;
+            id: 'u5g5', type: 'fill',
+            prompt: 'Tokyo is one of ___ (crowded) cities in Asia.',
+            answer: ['the most crowded'],
+            explain: 'So sánh nhất của tính từ dài "crowded" là "the most crowded".'
           },
           {
-            id: &#39;u5g6&#39;, type: &#39;fill&#39;,
-            prompt: &#39;The traffic here is ___ (bad) than in my hometown.&#39;,
-            answer: [&#39;worse&#39;],
-            explain: &#39;&quot;bad&quot; là tính từ bất quy tắc, dạng so sánh hơn là &quot;worse&quot;.&#39;
+            id: 'u5g6', type: 'fill',
+            prompt: 'The traffic here is ___ (bad) than in my hometown.',
+            answer: ['worse'],
+            explain: '"bad" là tính từ bất quy tắc, dạng so sánh hơn là "worse".'
           }
         ]
       },
       {
-        id: &#39;u6&#39;,
-        short: &#39;Unit 6&#39;,
-        title: &#39;Unit 6: Going wild&#39;,
-        grammarFocus: &#39;Past simple: be &amp; can, Past simple affirmative (regular verbs)&#39;,
+        id: 'u6',
+        short: 'Unit 6',
+        title: 'Unit 6: Going wild',
+        grammarFocus: 'Past simple: be & can, Past simple affirmative (regular verbs)',
         vocab: [
-          { id: &#39;u6_1&#39;, word: &#39;eagle&#39;, meaning: &#39;chim đại bàng&#39;, example: &#39;An ___ can fly high above the mountains.&#39; },
-          { id: &#39;u6_2&#39;, word: &#39;whale&#39;, meaning: &#39;cá voi&#39;, example: &#39;The blue ___ is the largest animal on Earth.&#39; },
-          { id: &#39;u6_3&#39;, word: &#39;shark&#39;, meaning: &#39;cá mập&#39;, example: &#39;A ___ has rows of very sharp teeth.&#39; },
-          { id: &#39;u6_4&#39;, word: &#39;crocodile&#39;, meaning: &#39;cá sấu&#39;, example: &#39;Be careful near the river; there is a ___.&#39; },
-          { id: &#39;u6_5&#39;, word: &#39;butterfly&#39;, meaning: &#39;con bướm&#39;, example: &#39;A yellow ___ landed on the flower.&#39; },
-          { id: &#39;u6_6&#39;, word: &#39;valley&#39;, meaning: &#39;thung lũng&#39;, example: &#39;There is a small village down in the ___.&#39; },
-          { id: &#39;u6_7&#39;, word: &#39;waterfall&#39;, meaning: &#39;thác nước&#39;, example: &#39;We took photos in front of the huge ___.&#39; },
-          { id: &#39;u6_8&#39;, word: &#39;desert&#39;, meaning: &#39;sa mạc&#39;, example: &#39;It rarely rains in the Sahara ___.&#39; },
-          { id: &#39;u6_9&#39;, word: &#39;forest&#39;, meaning: &#39;khu rừng&#39;, example: &#39;Many wild bears live in this ___.&#39; },
-          { id: &#39;u6_10&#39;, word: &#39;survive&#39;, meaning: &#39;sống sót / tồn tại&#39;, example: &#39;Camels can ___ without water for days.&#39; }
+          { id: 'u6_1', word: 'eagle', meaning: 'chim đại bàng', example: 'An ___ can fly high above the mountains.' },
+          { id: 'u6_2', word: 'whale', meaning: 'cá voi', example: 'The blue ___ is the largest animal on Earth.' },
+          { id: 'u6_3', word: 'shark', meaning: 'cá mập', example: 'A ___ has rows of very sharp teeth.' },
+          { id: 'u6_4', word: 'crocodile', meaning: 'cá sấu', example: 'Be careful near the river; there is a ___.' },
+          { id: 'u6_5', word: 'butterfly', meaning: 'con bướm', example: 'A yellow ___ landed on the flower.' },
+          { id: 'u6_6', word: 'valley', meaning: 'thung lũng', example: 'There is a small village down in the ___.' },
+          { id: 'u6_7', word: 'waterfall', meaning: 'thác nước', example: 'We took photos in front of the huge ___.' },
+          { id: 'u6_8', word: 'desert', meaning: 'sa mạc', example: 'It rarely rains in the Sahara ___.' },
+          { id: 'u6_9', word: 'forest', meaning: 'khu rừng', example: 'Many wild bears live in this ___.' },
+          { id: 'u6_10', word: 'survive', meaning: 'sống sót / tồn tại', example: 'Camels can ___ without water for days.' }
         ],
         grammar: [
           {
-            id: &#39;u6g1&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;We ___ at the wildlife park yesterday afternoon.&#39;,
-            options: [&#39;was&#39;, &#39;were&#39;, &#39;are&#39;, &#39;be&#39;],
-            answer: &#39;were&#39;,
-            explain: &#39;Quá khứ đơn của &quot;be&quot; với chủ ngữ số nhiều &quot;We&quot; là &quot;were&quot;.&#39;
+            id: 'u6g1', type: 'mcq',
+            prompt: 'We ___ at the wildlife park yesterday afternoon.',
+            options: ['was', 'were', 'are', 'be'],
+            answer: 'were',
+            explain: 'Quá khứ đơn của "be" với chủ ngữ số nhiều "We" là "were".'
           },
           {
-            id: &#39;u6g2&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;It was dark, so I ___ see the path clearly.&#39;,
-            options: [&quot;can&#39;t&quot;, &quot;wasn&#39;t&quot;, &quot;couldn&#39;t&quot;, &quot;didn&#39;t could&quot;],
-            answer: &quot;couldn&#39;t&quot;,
-            explain: &#39;Quá khứ đơn phủ định của &quot;can&quot; là &quot;couldn\&#39;t&quot;.&#39;
+            id: 'u6g2', type: 'mcq',
+            prompt: 'It was dark, so I ___ see the path clearly.',
+            options: ["can't", "wasn't", "couldn't", "didn't could"],
+            answer: "couldn't",
+            explain: 'Quá khứ đơn phủ định của "can" là "couldn\'t".'
           },
           {
-            id: &#39;u6g3&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;Last weekend, they ___ up the mountain for four hours.&#39;,
-            options: [&#39;walk&#39;, &#39;walked&#39;, &#39;walking&#39;, &#39;were walk&#39;],
-            answer: &#39;walked&#39;,
-            explain: &#39;&quot;Last weekend&quot; dùng quá khứ đơn; động từ có quy tắc &quot;walk&quot; thêm &quot;-ed&quot; thành &quot;walked&quot;.&#39;
+            id: 'u6g3', type: 'mcq',
+            prompt: 'Last weekend, they ___ up the mountain for four hours.',
+            options: ['walk', 'walked', 'walking', 'were walk'],
+            answer: 'walked',
+            explain: '"Last weekend" dùng quá khứ đơn; động từ có quy tắc "walk" thêm "-ed" thành "walked".'
           },
           {
-            id: &#39;u6g4&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;She ___ to cross the river, but the water was too fast.&#39;,
-            options: [&#39;tryed&#39;, &#39;tried&#39;, &#39;trying&#39;, &#39;trys&#39;],
-            answer: &#39;tried&#39;,
-            explain: &#39;Động từ kết thúc bằng phụ âm + &quot;y&quot; (&quot;try&quot;) đổi &quot;y&quot; thành &quot;i&quot; rồi thêm &quot;-ed&quot;: &quot;tried&quot;.&#39;
+            id: 'u6g4', type: 'mcq',
+            prompt: 'She ___ to cross the river, but the water was too fast.',
+            options: ['tryed', 'tried', 'trying', 'trys'],
+            answer: 'tried',
+            explain: 'Động từ kết thúc bằng phụ âm + "y" ("try") đổi "y" thành "i" rồi thêm "-ed": "tried".'
           },
           {
-            id: &#39;u6g5&#39;, type: &#39;fill&#39;,
-            prompt: &#39;The weather ___ (not / be) warm in the mountains last night.&#39;,
-            answer: [&quot;wasn&#39;t&quot;, &quot;was not&quot;],
-            explain: &#39;Chủ ngữ số ít &quot;The weather&quot; ở quá khứ đơn phủ định dùng &quot;wasn\&#39;t&quot; (hoặc &quot;was not&quot;).&#39;
+            id: 'u6g5', type: 'fill',
+            prompt: 'The weather ___ (not / be) warm in the mountains last night.',
+            answer: ["wasn't", "was not"],
+            explain: 'Chủ ngữ số ít "The weather" ở quá khứ đơn phủ định dùng "wasn\'t" (hoặc "was not").'
           },
           {
-            id: &#39;u6g6&#39;, type: &#39;fill&#39;,
-            prompt: &#39;The bus ___ (stop) near the national park entrance.&#39;,
-            answer: [&#39;stopped&#39;],
-            explain: &#39;&quot;stop&quot; là động từ 1 âm tiết kết thúc bằng nguyên âm + phụ âm nên gấp đôi &quot;p&quot; rồi thêm &quot;-ed&quot;: &quot;stopped&quot;.&#39;
+            id: 'u6g6', type: 'fill',
+            prompt: 'The bus ___ (stop) near the national park entrance.',
+            answer: ['stopped'],
+            explain: '"stop" là động từ 1 âm tiết kết thúc bằng nguyên âm + phụ âm nên gấp đôi "p" rồi thêm "-ed": "stopped".'
           }
         ]
       },
       {
-        id: &#39;u7&#39;,
-        short: &#39;Unit 7&#39;,
-        title: &#39;Unit 7: Digital world&#39;,
-        grammarFocus: &#39;Past simple: irregular verbs, negative and interrogative&#39;,
+        id: 'u7',
+        short: 'Unit 7',
+        title: 'Unit 7: Digital world',
+        grammarFocus: 'Past simple: irregular verbs, negative and interrogative',
         vocab: [
-          { id: &#39;u7_1&#39;, word: &#39;keyboard&#39;, meaning: &#39;bàn phím&#39;, example: &#39;Type your password on the ___.&#39; },
-          { id: &#39;u7_2&#39;, word: &#39;headphones&#39;, meaning: &#39;tai nghe chụp tai&#39;, example: &#39;Put on your ___ so you don\&#39;t disturb others.&#39; },
-          { id: &#39;u7_3&#39;, word: &#39;tablet&#39;, meaning: &#39;máy tính bảng&#39;, example: &#39;She reads e-books on her ___.&#39; },
-          { id: &#39;u7_4&#39;, word: &#39;charger&#39;, meaning: &#39;cục sạc&#39;, example: &#39;My battery is at 5%. Where is my ___?&#39; },
-          { id: &#39;u7_5&#39;, word: &#39;download&#39;, meaning: &#39;tải xuống&#39;, example: &#39;You can ___ this app for free.&#39; },
-          { id: &#39;u7_6&#39;, word: &#39;upload&#39;, meaning: &#39;tải lên&#39;, example: &#39;I will ___ the holiday photos tonight.&#39; },
-          { id: &#39;u7_7&#39;, word: &#39;delete&#39;, meaning: &#39;xóa bỏ&#39;, example: &#39;Don\&#39;t ___ that important file by mistake!&#39; },
-          { id: &#39;u7_8&#39;, word: &#39;password&#39;, meaning: &#39;mật khẩu&#39;, example: &#39;Never share your ___ with strangers.&#39; },
-          { id: &#39;u7_9&#39;, word: &#39;screen&#39;, meaning: &#39;màn hình&#39;, example: &#39;Don\&#39;t sit too close to the computer ___.&#39; },
-          { id: &#39;u7_10&#39;, word: &#39;message&#39;, meaning: &#39;tin nhắn&#39;, example: &#39;Send me a ___ when you get home.&#39; }
+          { id: 'u7_1', word: 'keyboard', meaning: 'bàn phím', example: 'Type your password on the ___.' },
+          { id: 'u7_2', word: 'headphones', meaning: 'tai nghe chụp tai', example: 'Put on your ___ so you don\'t disturb others.' },
+          { id: 'u7_3', word: 'tablet', meaning: 'máy tính bảng', example: 'She reads e-books on her ___.' },
+          { id: 'u7_4', word: 'charger', meaning: 'cục sạc', example: 'My battery is at 5%. Where is my ___?' },
+          { id: 'u7_5', word: 'download', meaning: 'tải xuống', example: 'You can ___ this app for free.' },
+          { id: 'u7_6', word: 'upload', meaning: 'tải lên', example: 'I will ___ the holiday photos tonight.' },
+          { id: 'u7_7', word: 'delete', meaning: 'xóa bỏ', example: 'Don\'t ___ that important file by mistake!' },
+          { id: 'u7_8', word: 'password', meaning: 'mật khẩu', example: 'Never share your ___ with strangers.' },
+          { id: 'u7_9', word: 'screen', meaning: 'màn hình', example: 'Don\'t sit too close to the computer ___.' },
+          { id: 'u7_10', word: 'message', meaning: 'tin nhắn', example: 'Send me a ___ when you get home.' }
         ],
         grammar: [
           {
-            id: &#39;u7g1&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;I ___ a new pair of headphones yesterday.&#39;,
-            options: [&#39;buyed&#39;, &#39;bought&#39;, &#39;buy&#39;, &#39;buys&#39;],
-            answer: &#39;bought&#39;,
-            explain: &#39;&quot;buy&quot; là động từ bất quy tắc, quá khứ đơn là &quot;bought&quot;.&#39;
+            id: 'u7g1', type: 'mcq',
+            prompt: 'I ___ a new pair of headphones yesterday.',
+            options: ['buyed', 'bought', 'buy', 'buys'],
+            answer: 'bought',
+            explain: '"buy" là động từ bất quy tắc, quá khứ đơn là "bought".'
           },
           {
-            id: &#39;u7g2&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;She ___ her laptop to school yesterday.&#39;,
-            options: [&quot;didn&#39;t brought&quot;, &quot;didn&#39;t bring&quot;, &quot;not brought&quot;, &quot;wasn&#39;t bring&quot;],
-            answer: &quot;didn&#39;t bring&quot;,
-            explain: &#39;Phủ định quá khứ đơn: &quot;didn\&#39;t + V nguyên mẫu&quot; (&quot;didn\&#39;t bring&quot;).&#39;
+            id: 'u7g2', type: 'mcq',
+            prompt: 'She ___ her laptop to school yesterday.',
+            options: ["didn't brought", "didn't bring", "not brought", "wasn't bring"],
+            answer: "didn't bring",
+            explain: 'Phủ định quá khứ đơn: "didn\'t + V nguyên mẫu" ("didn\'t bring").'
           },
           {
-            id: &#39;u7g3&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;___ you ___ my email last night?&#39;,
-            options: [&#39;Did / got&#39;, &#39;Did / get&#39;, &#39;Were / get&#39;, &#39;Do / got&#39;],
-            answer: &#39;Did / get&#39;,
-            explain: &#39;Câu hỏi quá khứ đơn với động từ thường: &quot;Did + S + V nguyên mẫu?&quot; (&quot;Did you get&quot;).&#39;
+            id: 'u7g3', type: 'mcq',
+            prompt: '___ you ___ my email last night?',
+            options: ['Did / got', 'Did / get', 'Were / get', 'Do / got'],
+            answer: 'Did / get',
+            explain: 'Câu hỏi quá khứ đơn với động từ thường: "Did + S + V nguyên mẫu?" ("Did you get").'
           },
           {
-            id: &#39;u7g4&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;He ___ a long message to his best friend.&#39;,
-            options: [&#39;writed&#39;, &#39;wrote&#39;, &#39;written&#39;, &#39;writes&#39;],
-            answer: &#39;wrote&#39;,
-            explain: &#39;Quá khứ đơn bất quy tắc của &quot;write&quot; là &quot;wrote&quot;.&#39;
+            id: 'u7g4', type: 'mcq',
+            prompt: 'He ___ a long message to his best friend.',
+            options: ['writed', 'wrote', 'written', 'writes'],
+            answer: 'wrote',
+            explain: 'Quá khứ đơn bất quy tắc của "write" là "wrote".'
           },
           {
-            id: &#39;u7g5&#39;, type: &#39;fill&#39;,
-            prompt: &#39;We ___ (go) to the tech exhibition on Saturday.&#39;,
-            answer: [&#39;went&#39;],
-            explain: &#39;Quá khứ đơn bất quy tắc của &quot;go&quot; là &quot;went&quot;.&#39;
+            id: 'u7g5', type: 'fill',
+            prompt: 'We ___ (go) to the tech exhibition on Saturday.',
+            answer: ['went'],
+            explain: 'Quá khứ đơn bất quy tắc của "go" là "went".'
           },
           {
-            id: &#39;u7g6&#39;, type: &#39;fill&#39;,
-            prompt: &#39;They ___ (not / see) the notification on their phone.&#39;,
-            answer: [&quot;didn&#39;t see&quot;, &quot;did not see&quot;],
-            explain: &#39;Phủ định quá khứ đơn dùng &quot;didn\&#39;t + động từ nguyên mẫu&quot;: &quot;didn\&#39;t see&quot;.&#39;
+            id: 'u7g6', type: 'fill',
+            prompt: 'They ___ (not / see) the notification on their phone.',
+            answer: ["didn't see", "did not see"],
+            explain: 'Phủ định quá khứ đơn dùng "didn\'t + động từ nguyên mẫu": "didn\'t see".'
           }
         ]
       },
       {
-        id: &#39;u8&#39;,
-        short: &#39;Unit 8&#39;,
-        title: &#39;Unit 8: Be active!&#39;,
-        grammarFocus: &#39;going to (plans &amp; intentions), will (predictions &amp; decisions)&#39;,
+        id: 'u8',
+        short: 'Unit 8',
+        title: 'Unit 8: Be active!',
+        grammarFocus: 'going to (plans & intentions), will (predictions & decisions)',
         vocab: [
-          { id: &#39;u8_1&#39;, word: &#39;athletics&#39;, meaning: &#39;môn điền kinh&#39;, example: &#39;Running and jumping are part of ___.&#39; },
-          { id: &#39;u8_2&#39;, word: &#39;gymnastics&#39;, meaning: &#39;thể dục dụng cụ&#39;, example: &#39;She is very flexible and loves doing ___.&#39; },
-          { id: &#39;u8_3&#39;, word: &#39;cycling&#39;, meaning: &#39;môn đua xe đạp / đạp xe&#39;, example: &#39;We go ___ in the countryside at weekends.&#39; },
-          { id: &#39;u8_4&#39;, word: &#39;badminton&#39;, meaning: &#39;cầu lông&#39;, example: &#39;Do you want to play ___ in the sports hall?&#39; },
-          { id: &#39;u8_5&#39;, word: &#39;volleyball&#39;, meaning: &#39;bóng chuyền&#39;, example: &#39;They played beach ___ all afternoon.&#39; },
-          { id: &#39;u8_6&#39;, word: &#39;champion&#39;, meaning: &#39;nhà vô địch&#39;, example: &#39;She won the gold medal and became the ___.&#39; },
-          { id: &#39;u8_7&#39;, word: &#39;coach&#39;, meaning: &#39;huấn luyện viên&#39;, example: &#39;Our football ___ trains us three times a week.&#39; },
-          { id: &#39;u8_8&#39;, word: &#39;stadium&#39;, meaning: &#39;sân vận động&#39;, example: &#39;50,000 fans watched the match in the ___.&#39; },
-          { id: &#39;u8_9&#39;, word: &#39;score a goal&#39;, meaning: &#39;ghi bàn thắng&#39;, example: &#39;He kicked the ball hard to ___.&#39; },
-          { id: &#39;u8_10&#39;, word: &#39;warm up&#39;, meaning: &#39;khởi động (trước khi tập)&#39;, example: &#39;Always ___ before you start running.&#39; }
+          { id: 'u8_1', word: 'athletics', meaning: 'môn điền kinh', example: 'Running and jumping are part of ___.' },
+          { id: 'u8_2', word: 'gymnastics', meaning: 'thể dục dụng cụ', example: 'She is very flexible and loves doing ___.' },
+          { id: 'u8_3', word: 'cycling', meaning: 'môn đua xe đạp / đạp xe', example: 'We go ___ in the countryside at weekends.' },
+          { id: 'u8_4', word: 'badminton', meaning: 'cầu lông', example: 'Do you want to play ___ in the sports hall?' },
+          { id: 'u8_5', word: 'volleyball', meaning: 'bóng chuyền', example: 'They played beach ___ all afternoon.' },
+          { id: 'u8_6', word: 'champion', meaning: 'nhà vô địch', example: 'She won the gold medal and became the ___.' },
+          { id: 'u8_7', word: 'coach', meaning: 'huấn luyện viên', example: 'Our football ___ trains us three times a week.' },
+          { id: 'u8_8', word: 'stadium', meaning: 'sân vận động', example: '50,000 fans watched the match in the ___.' },
+          { id: 'u8_9', word: 'score a goal', meaning: 'ghi bàn thắng', example: 'He kicked the ball hard to ___.' },
+          { id: 'u8_10', word: 'warm up', meaning: 'khởi động (trước khi tập)', example: 'Always ___ before you start running.' }
         ],
         grammar: [
           {
-            id: &#39;u8g1&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;I bought new trainers. I ___ join a running club next month.&#39;,
-            options: [&#39;am going to&#39;, &#39;will to&#39;, &#39;going to&#39;, &#39;is going to&#39;],
-            answer: &#39;am going to&#39;,
-            explain: &#39;Diễn tả kế hoạch/dự định đã chuẩn bị từ trước dùng &quot;be going to + V&quot;: &quot;I am going to&quot;.&#39;
+            id: 'u8g1', type: 'mcq',
+            prompt: 'I bought new trainers. I ___ join a running club next month.',
+            options: ['am going to', 'will to', 'going to', 'is going to'],
+            answer: 'am going to',
+            explain: 'Diễn tả kế hoạch/dự định đã chuẩn bị từ trước dùng "be going to + V": "I am going to".'
           },
           {
-            id: &#39;u8g2&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;I think our team ___ the match tomorrow.&#39;,
-            options: [&#39;wins&#39;, &#39;will win&#39;, &#39;is win&#39;, &#39;will winning&#39;],
-            answer: &#39;will win&#39;,
-            explain: &#39;Dự đoán dựa trên suy nghĩ cá nhân (&quot;I think...&quot;) dùng &quot;will + V nguyên mẫu&quot;.&#39;
+            id: 'u8g2', type: 'mcq',
+            prompt: 'I think our team ___ the match tomorrow.',
+            options: ['wins', 'will win', 'is win', 'will winning'],
+            answer: 'will win',
+            explain: 'Dự đoán dựa trên suy nghĩ cá nhân ("I think...") dùng "will + V nguyên mẫu".'
           },
           {
-            id: &#39;u8g3&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;Are they ___ play tennis this afternoon?&#39;,
-            options: [&#39;go to&#39;, &#39;going to&#39;, &#39;will&#39;, &#39;going&#39;],
-            answer: &#39;going to&#39;,
-            explain: &#39;Câu hỏi với &quot;be going to&quot;: &quot;Are + S + going to + V?&quot;.&#39;
+            id: 'u8g3', type: 'mcq',
+            prompt: 'Are they ___ play tennis this afternoon?',
+            options: ['go to', 'going to', 'will', 'going'],
+            answer: 'going to',
+            explain: 'Câu hỏi với "be going to": "Are + S + going to + V?".'
           },
           {
-            id: &#39;u8g4&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;Don\&#39;t worry, I ___ help you carry the sports bags.&#39;,
-            options: [&#39;am going&#39;, &#39;will&#39;, &#39;going to&#39;, &#39;am&#39;],
-            answer: &#39;will&#39;,
-            explain: &#39;Lời đề nghị giúp đỡ / quyết định tức thì ngay lúc nói dùng &quot;will&quot;.&#39;
+            id: 'u8g4', type: 'mcq',
+            prompt: 'Don\'t worry, I ___ help you carry the sports bags.',
+            options: ['am going', 'will', 'going to', 'am'],
+            answer: 'will',
+            explain: 'Lời đề nghị giúp đỡ / quyết định tức thì ngay lúc nói dùng "will".'
           },
           {
-            id: &#39;u8g5&#39;, type: &#39;fill&#39;,
-            prompt: &#39;She ___ (not / be) at training tomorrow — she is ill.&#39;,
-            answer: [&quot;won&#39;t be&quot;, &quot;will not be&quot;, &quot;isn&#39;t going to be&quot;, &quot;is not going to be&quot;],
-            explain: &#39;Phủ định tương lai với &quot;will&quot; là &quot;won\&#39;t be&quot; (hoặc &quot;isn\&#39;t going to be&quot;).&#39;
+            id: 'u8g5', type: 'fill',
+            prompt: 'She ___ (not / be) at training tomorrow — she is ill.',
+            answer: ["won't be", "will not be", "isn't going to be", "is not going to be"],
+            explain: 'Phủ định tương lai với "will" là "won\'t be" (hoặc "isn\'t going to be").'
           },
           {
-            id: &#39;u8g6&#39;, type: &#39;fill&#39;,
-            prompt: &#39;We ___ (going to / watch) the Olympic Games on TV tonight.&#39;,
-            answer: [&#39;are going to watch&#39;],
-            explain: &#39;Cấu trúc &quot;be going to + V&quot; với chủ ngữ &quot;We&quot;: &quot;are going to watch&quot;.&#39;
+            id: 'u8g6', type: 'fill',
+            prompt: 'We ___ (going to / watch) the Olympic Games on TV tonight.',
+            answer: ['are going to watch'],
+            explain: 'Cấu trúc "be going to + V" với chủ ngữ "We": "are going to watch".'
           }
         ]
       },
       {
-        id: &#39;u9&#39;,
-        short: &#39;Unit 9&#39;,
-        title: &#39;Unit 9: Home sweet home!&#39;,
-        grammarFocus: &#39;Present perfect (affirmative, negative, interrogative)&#39;,
+        id: 'u9',
+        short: 'Unit 9',
+        title: 'Unit 9: Home sweet home!',
+        grammarFocus: 'Present perfect (affirmative, negative, interrogative)',
         vocab: [
-          { id: &#39;u9_1&#39;, word: &#39;armchair&#39;, meaning: &#39;ghế bành&#39;, example: &#39;Grandpa is reading a newspaper in his ___.&#39; },
-          { id: &#39;u9_2&#39;, word: &#39;wardrobe&#39;, meaning: &#39;tủ quần áo&#39;, example: &#39;Hang your winter coat inside the ___.&#39; },
-          { id: &#39;u9_3&#39;, word: &#39;curtains&#39;, meaning: &#39;rèm cửa&#39;, example: &#39;Close the ___ because the sun is too bright.&#39; },
-          { id: &#39;u9_4&#39;, word: &#39;bookcase&#39;, meaning: &#39;tủ sách / giá sách&#39;, example: &#39;There are over a hundred novels on the ___.&#39; },
-          { id: &#39;u9_5&#39;, word: &#39;rug&#39;, meaning: &#39;tấm thảm nhỏ&#39;, example: &#39;There is a soft ___ in the middle of the room.&#39; },
-          { id: &#39;u9_6&#39;, word: &#39;dishwasher&#39;, meaning: &#39;máy rửa bát&#39;, example: &#39;Put the dirty plates into the ___.&#39; },
-          { id: &#39;u9_7&#39;, word: &#39;washing machine&#39;, meaning: &#39;máy giặt&#39;, example: &#39;My sports clothes are in the ___.&#39; },
-          { id: &#39;u9_8&#39;, word: &#39;balcony&#39;, meaning: &#39;ban công&#39;, example: &#39;Our flat has a small ___ with plants.&#39; },
-          { id: &#39;u9_9&#39;, word: &#39;cosy&#39;, meaning: &#39;ấm cúng&#39;, example: &#39;The living room feels warm and ___ in winter.&#39; },
-          { id: &#39;u9_10&#39;, word: &#39;bright&#39;, meaning: &#39;sáng sủa&#39;, example: &#39;The bedroom is very ___ because of the big window.&#39; }
+          { id: 'u9_1', word: 'armchair', meaning: 'ghế bành', example: 'Grandpa is reading a newspaper in his ___.' },
+          { id: 'u9_2', word: 'wardrobe', meaning: 'tủ quần áo', example: 'Hang your winter coat inside the ___.' },
+          { id: 'u9_3', word: 'curtains', meaning: 'rèm cửa', example: 'Close the ___ because the sun is too bright.' },
+          { id: 'u9_4', word: 'bookcase', meaning: 'tủ sách / giá sách', example: 'There are over a hundred novels on the ___.' },
+          { id: 'u9_5', word: 'rug', meaning: 'tấm thảm nhỏ', example: 'There is a soft ___ in the middle of the room.' },
+          { id: 'u9_6', word: 'dishwasher', meaning: 'máy rửa bát', example: 'Put the dirty plates into the ___.' },
+          { id: 'u9_7', word: 'washing machine', meaning: 'máy giặt', example: 'My sports clothes are in the ___.' },
+          { id: 'u9_8', word: 'balcony', meaning: 'ban công', example: 'Our flat has a small ___ with plants.' },
+          { id: 'u9_9', word: 'cosy', meaning: 'ấm cúng', example: 'The living room feels warm and ___ in winter.' },
+          { id: 'u9_10', word: 'bright', meaning: 'sáng sủa', example: 'The bedroom is very ___ because of the big window.' }
         ],
         grammar: [
           {
-            id: &#39;u9g1&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;I ___ my bedroom. Look how tidy it is now!&#39;,
-            options: [&#39;cleaned&#39;, &#39;have cleaned&#39;, &#39;has cleaned&#39;, &#39;am cleaning&#39;],
-            answer: &#39;have cleaned&#39;,
-            explain: &#39;Hành động vừa hoàn thành và để lại kết quả ở hiện tại dùng hiện tại hoàn thành: &quot;have + V3/ed&quot;.&#39;
+            id: 'u9g1', type: 'mcq',
+            prompt: 'I ___ my bedroom. Look how tidy it is now!',
+            options: ['cleaned', 'have cleaned', 'has cleaned', 'am cleaning'],
+            answer: 'have cleaned',
+            explain: 'Hành động vừa hoàn thành và để lại kết quả ở hiện tại dùng hiện tại hoàn thành: "have + V3/ed".'
           },
           {
-            id: &#39;u9g2&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;She ___ just ___ a new sofa for the living room.&#39;,
-            options: [&#39;have / bought&#39;, &#39;has / bought&#39;, &#39;has / buy&#39;, &#39;is / bought&#39;],
-            answer: &#39;has / bought&#39;,
-            explain: &#39;Chủ ngữ số ít &quot;She&quot; đi với &quot;has&quot;, phân từ 2 của &quot;buy&quot; là &quot;bought&quot;.&#39;
+            id: 'u9g2', type: 'mcq',
+            prompt: 'She ___ just ___ a new sofa for the living room.',
+            options: ['have / bought', 'has / bought', 'has / buy', 'is / bought'],
+            answer: 'has / bought',
+            explain: 'Chủ ngữ số ít "She" đi với "has", phân từ 2 của "buy" là "bought".'
           },
           {
-            id: &#39;u9g3&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;___ you ever ___ in a treehouse?&#39;,
-            options: [&#39;Have / slept&#39;, &#39;Has / slept&#39;, &#39;Did / slept&#39;, &#39;Have / sleep&#39;],
-            answer: &#39;Have / slept&#39;,
-            explain: &#39;Hỏi về trải nghiệm (&quot;ever&quot;) dùng hiện tại hoàn thành: &quot;Have + you + ever + V3?&quot; (&quot;slept&quot;).&#39;
+            id: 'u9g3', type: 'mcq',
+            prompt: '___ you ever ___ in a treehouse?',
+            options: ['Have / slept', 'Has / slept', 'Did / slept', 'Have / sleep'],
+            answer: 'Have / slept',
+            explain: 'Hỏi về trải nghiệm ("ever") dùng hiện tại hoàn thành: "Have + you + ever + V3?" ("slept").'
           },
           {
-            id: &#39;u9g4&#39;, type: &#39;mcq&#39;,
-            prompt: &#39;They ___ finished painting the kitchen yet.&#39;,
-            options: [&quot;hasn&#39;t&quot;, &quot;didn&#39;t&quot;, &quot;haven&#39;t&quot;, &quot;aren&#39;t&quot;],
-            answer: &quot;haven&#39;t&quot;,
-            explain: &#39;Có &quot;yet&quot; ở cuối câu phủ định dùng hiện tại hoàn thành; chủ ngữ &quot;They&quot; đi với &quot;haven\&#39;t&quot;.&#39;
+            id: 'u9g4', type: 'mcq',
+            prompt: 'They ___ finished painting the kitchen yet.',
+            options: ["hasn't", "didn't", "haven't", "aren't"],
+            answer: "haven't",
+            explain: 'Có "yet" ở cuối câu phủ định dùng hiện tại hoàn thành; chủ ngữ "They" đi với "haven\'t".'
           },
           {
-            id: &#39;u9g5&#39;, type: &#39;fill&#39;,
-            prompt: &#39;My brother ___ (already / wash) the dishes.&#39;,
-            answer: [&#39;has already washed&#39;],
-            explain: &#39;Chủ ngữ số ít &quot;My brother&quot; + &quot;has already + V3/ed&quot;: &quot;has already washed&quot;.&#39;
+            id: 'u9g5', type: 'fill',
+            prompt: 'My brother ___ (already / wash) the dishes.',
+            answer: ['has already washed'],
+            explain: 'Chủ ngữ số ít "My brother" + "has already + V3/ed": "has already washed".'
           },
           {
-            id: &#39;u9g6&#39;, type: &#39;fill&#39;,
-            prompt: &#39;We ___ (never / see) such a bright apartment.&#39;,
-            answer: [&#39;have never seen&#39;],
-            explain: &#39;Chủ ngữ &quot;We&quot; + &quot;have never + V3&quot; (phân từ 2 của &quot;see&quot; là &quot;seen&quot;): &quot;have never seen&quot;.&#39;
+            id: 'u9g6', type: 'fill',
+            prompt: 'We ___ (never / see) such a bright apartment.',
+            answer: ['have never seen'],
+            explain: 'Chủ ngữ "We" + "have never + V3" (phân từ 2 của "see" là "seen"): "have never seen".'
           }
         ]
       }
     ];
 
     // ===================== APP STATE =====================
-    const STORAGE_KEY = &#39;solutions_elem_checker_v1&#39;;
+    const STORAGE_KEY = 'solutions_elem_checker_v1';
 
     let state = {
-      unitId: &#39;u1&#39;,
-      activeTab: &#39;vocab&#39;,       // &#39;vocab&#39; | &#39;grammar&#39;
-      vocabSubMode: &#39;quiz&#39;,     // &#39;quiz&#39; | &#39;list&#39;
-      vocabFilter: &#39;all&#39;,       // &#39;all&#39; | &#39;known&#39; | &#39;unknown&#39;
+      unitId: 'u1',
+      activeTab: 'vocab',       // 'vocab' | 'grammar'
+      vocabSubMode: 'quiz',     // 'quiz' | 'list'
+      vocabFilter: 'all',       // 'all' | 'known' | 'unknown'
       knownVocab: {},           // { wordId: true }
       customWords: {},          // { unitId: [ { id, word, meaning, example } ] }
       grammarAnswers: {},       // { qId: userValue }
@@ -913,12 +913,12 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed &amp;&amp; typeof parsed === &#39;object&#39;) {
+          if (parsed && typeof parsed === 'object') {
             state.knownVocab = parsed.knownVocab || {};
             state.customWords = parsed.customWords || {};
             state.grammarAnswers = parsed.grammarAnswers || {};
             state.grammarChecked = parsed.grammarChecked || {};
-            if (parsed.unitId &amp;&amp; UNITS_DATA.some(u =&gt; u.id === parsed.unitId)) {
+            if (parsed.unitId && UNITS_DATA.some(u => u.id === parsed.unitId)) {
               state.unitId = parsed.unitId;
             }
           }
@@ -940,7 +940,7 @@
 
     // ===================== HELPERS =====================
     function getUnit(id = state.unitId) {
-      return UNITS_DATA.find(u =&gt; u.id === id) || UNITS_DATA[0];
+      return UNITS_DATA.find(u => u.id === id) || UNITS_DATA[0];
     }
 
     function getUnitVocab(unitId = state.unitId) {
@@ -950,46 +950,46 @@
     }
 
     function getAllVocab() {
-      return UNITS_DATA.flatMap(u =&gt; getUnitVocab(u.id));
+      return UNITS_DATA.flatMap(u => getUnitVocab(u.id));
     }
 
     function getUnitKnownCount(unitId = state.unitId) {
       const list = getUnitVocab(unitId);
-      return list.filter(v =&gt; Boolean(state.knownVocab[v.id])).length;
+      return list.filter(v => Boolean(state.knownVocab[v.id])).length;
     }
 
     function isGrammarCorrect(q) {
-      const val = (state.grammarAnswers[q.id] || &#39;&#39;).trim().toLowerCase().replace(/\s+/g, &#39; &#39;);
+      const val = (state.grammarAnswers[q.id] || '').trim().toLowerCase().replace(/\s+/g, ' ');
       if (!val) return false;
-      if (q.type === &#39;mcq&#39;) return val === q.answer.toLowerCase();
-      return q.answer.some(ans =&gt; ans.toLowerCase() === val);
+      if (q.type === 'mcq') return val === q.answer.toLowerCase();
+      return q.answer.some(ans => ans.toLowerCase() === val);
     }
 
     function getUnitGrammarCorrectCount(unitId = state.unitId) {
       const u = getUnit(unitId);
-      return u.grammar.filter(q =&gt; state.grammarChecked[q.id] &amp;&amp; isGrammarCorrect(q)).length;
+      return u.grammar.filter(q => state.grammarChecked[q.id] && isGrammarCorrect(q)).length;
     }
 
     function showToast(msg) {
-      const el = document.getElementById(&#39;toast&#39;);
+      const el = document.getElementById('toast');
       el.textContent = msg;
-      el.classList.remove(&#39;hidden&#39;);
+      el.classList.remove('hidden');
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() =&gt; el.classList.add(&#39;hidden&#39;), 2400);
+      showToast._timer = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
     function escapeHtml(str) {
       return String(str)
-        .replace(/&amp;/g, &#39;&amp;amp;&#39;)
-        .replace(/&lt;/g, &#39;&amp;lt;&#39;)
-        .replace(/&gt;/g, &#39;&amp;gt;&#39;)
-        .replace(/&quot;/g, &#39;&amp;quot;&#39;)
-        .replace(/&#39;/g, &#39;&amp;#39;&#39;);
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function shuffleArray(arr) {
       const copy = [...arr];
-      for (let i = copy.length - 1; i &gt; 0; i--) {
+      for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
@@ -999,7 +999,7 @@
     // ===================== QUIZ BUILDER =====================
     function initVocabQuiz(onlyUnmastered = false) {
       const vocab = getUnitVocab();
-      const filtered = onlyUnmastered ? vocab.filter(v =&gt; !state.knownVocab[v.id]) : vocab;
+      const filtered = onlyUnmastered ? vocab.filter(v => !state.knownVocab[v.id]) : vocab;
       state.quizOnlyUnmastered = onlyUnmastered;
       state.quizPool = shuffleArray(filtered);
       state.quizIndex = 0;
@@ -1010,38 +1010,38 @@
 
     function buildQuizOptions(targetItem) {
       if (!targetItem) return [];
-      const all = getAllVocab().filter(v =&gt; v.id !== targetItem.id);
+      const all = getAllVocab().filter(v => v.id !== targetItem.id);
       const distractors = shuffleArray(all).slice(0, 3);
       return shuffleArray([targetItem, ...distractors]);
     }
 
     function speakEnglish(text, rate = 0.95) {
       try {
-        if (!(&#39;speechSynthesis&#39; in window)) {
-          showToast(&#39;Trình duyệt hiện không hỗ trợ đọc âm thanh tự động&#39;);
+        if (!('speechSynthesis' in window)) {
+          showToast('Trình duyệt hiện không hỗ trợ đọc âm thanh tự động');
           return;
         }
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = &#39;en-GB&#39;;
+        utter.lang = 'en-GB';
         utter.rate = rate;
         const voices = window.speechSynthesis.getVoices();
-        const enVoice = voices.find(v =&gt; /^en[-_]GB/i.test(v.lang)) || voices.find(v =&gt; /^en/i.test(v.lang));
+        const enVoice = voices.find(v => /^en[-_]GB/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
         if (enVoice) utter.voice = enVoice;
         window.speechSynthesis.speak(utter);
       } catch (e) {
-        showToast(&#39;Không thể phát âm thanh lúc này&#39;);
+        showToast('Không thể phát âm thanh lúc này');
       }
     }
 
     function initVocabListenWrite(onlyUnmastered = false) {
       const vocab = getUnitVocab();
-      const filtered = onlyUnmastered ? vocab.filter(v =&gt; !state.knownVocab[v.id]) : vocab;
+      const filtered = onlyUnmastered ? vocab.filter(v => !state.knownVocab[v.id]) : vocab;
       state.lwOnlyUnmastered = onlyUnmastered;
       state.lwPool = shuffleArray(filtered);
       state.lwIndex = 0;
       state.lwChecked = false;
-      state.lwUserInput = &#39;&#39;;
+      state.lwUserInput = '';
       state.lwIsCorrect = false;
       state.lwShowHint = false;
     }
@@ -1049,42 +1049,42 @@
     // ===================== RENDERERS =====================
     function renderGlobalStats() {
       const allVocab = getAllVocab();
-      const totalKnown = allVocab.filter(v =&gt; Boolean(state.knownVocab[v.id])).length;
-      document.getElementById(&#39;globalVocabCount&#39;).textContent = `${totalKnown} / ${allVocab.length}`;
+      const totalKnown = allVocab.filter(v => Boolean(state.knownVocab[v.id])).length;
+      document.getElementById('globalVocabCount').textContent = `${totalKnown} / ${allVocab.length}`;
 
-      const allGrammar = UNITS_DATA.flatMap(u =&gt; u.grammar);
-      const totalGrammarRight = allGrammar.filter(q =&gt; state.grammarChecked[q.id] &amp;&amp; isGrammarCorrect(q)).length;
-      document.getElementById(&#39;globalGrammarCount&#39;).textContent = `${totalGrammarRight} / ${allGrammar.length}`;
+      const allGrammar = UNITS_DATA.flatMap(u => u.grammar);
+      const totalGrammarRight = allGrammar.filter(q => state.grammarChecked[q.id] && isGrammarCorrect(q)).length;
+      document.getElementById('globalGrammarCount').textContent = `${totalGrammarRight} / ${allGrammar.length}`;
     }
 
     function renderUnitSelector() {
-      const container = document.getElementById(&#39;unitSelector&#39;);
+      const container = document.getElementById('unitSelector');
       const current = getUnit();
-      document.getElementById(&#39;currentUnitBadge&#39;).textContent = current.title;
+      document.getElementById('currentUnitBadge').textContent = current.title;
 
-      container.innerHTML = UNITS_DATA.map(u =&gt; {
+      container.innerHTML = UNITS_DATA.map(u => {
         const isActive = u.id === state.unitId;
         const vocabList = getUnitVocab(u.id);
         const knownCount = getUnitKnownCount(u.id);
-        const allDone = vocabList.length &gt; 0 &amp;&amp; knownCount === vocabList.length;
+        const allDone = vocabList.length > 0 && knownCount === vocabList.length;
         return `
-          &lt;button type=&quot;button&quot; data-unit-id=&quot;${u.id}&quot;
-            class=&quot;unit-btn shrink-0 px-3.5 py-2 rounded-xl border text-left transition-all ${
+          <button type="button" data-unit-id="${u.id}"
+            class="unit-btn shrink-0 px-3.5 py-2 rounded-xl border text-left transition-all ${
               isActive
-                ? &#39;bg-indigo-600 border-indigo-600 text-white shadow-sm&#39;
-                : &#39;bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100&#39;
-            }&quot;&gt;
-            &lt;div class=&quot;flex items-center gap-1.5&quot;&gt;
-              &lt;span class=&quot;text-xs font-bold&quot;&gt;${escapeHtml(u.short)}&lt;/span&gt;
-              ${allDone ? `&lt;span class=&quot;w-2 h-2 rounded-full ${isActive ? &#39;bg-emerald-300&#39; : &#39;bg-emerald-500&#39;}&quot;&gt;&lt;/span&gt;` : &#39;&#39;}
-            &lt;/div&gt;
-            &lt;div class=&quot;text-[11px] mt-0.5 ${isActive ? &#39;text-indigo-100&#39; : &#39;text-slate-500&#39;}&quot;&gt;${knownCount}/${vocabList.length} từ&lt;/div&gt;
-          &lt;/button&gt;
+                ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm'
+                : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+            }">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-bold">${escapeHtml(u.short)}</span>
+              ${allDone ? `<span class="w-2 h-2 rounded-full ${isActive ? 'bg-emerald-300' : 'bg-emerald-500'}"></span>` : ''}
+            </div>
+            <div class="text-[11px] mt-0.5 ${isActive ? 'text-indigo-100' : 'text-slate-500'}">${knownCount}/${vocabList.length} từ</div>
+          </button>
         `;
-      }).join(&#39;&#39;);
+      }).join('');
 
-      container.querySelectorAll(&#39;.unit-btn&#39;).forEach(btn =&gt; {
-        btn.addEventListener(&#39;click&#39;, () =&gt; {
+      container.querySelectorAll('.unit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
           state.unitId = btn.dataset.unitId;
           initVocabQuiz(false);
           initVocabListenWrite(false);
@@ -1095,12 +1095,12 @@
     }
 
     function renderModeTabs() {
-      const vocabBtn = document.getElementById(&#39;tabVocabBtn&#39;);
-      const grammarBtn = document.getElementById(&#39;tabGrammarBtn&#39;);
-      const vocabIcon = document.getElementById(&#39;tabVocabIconWrap&#39;);
-      const grammarIcon = document.getElementById(&#39;tabGrammarIconWrap&#39;);
-      const vocabPill = document.getElementById(&#39;unitVocabPill&#39;);
-      const grammarPill = document.getElementById(&#39;unitGrammarPill&#39;);
+      const vocabBtn = document.getElementById('tabVocabBtn');
+      const grammarBtn = document.getElementById('tabGrammarBtn');
+      const vocabIcon = document.getElementById('tabVocabIconWrap');
+      const grammarIcon = document.getElementById('tabGrammarIconWrap');
+      const vocabPill = document.getElementById('unitVocabPill');
+      const grammarPill = document.getElementById('unitGrammarPill');
 
       const unitVocab = getUnitVocab();
       const unitKnown = getUnitKnownCount();
@@ -1110,30 +1110,30 @@
       vocabPill.textContent = `${unitKnown}/${unitVocab.length}`;
       grammarPill.textContent = `${unitGrammarRight}/${unitGrammar.length}`;
 
-      const isVocab = state.activeTab === &#39;vocab&#39;;
+      const isVocab = state.activeTab === 'vocab';
 
       vocabBtn.className = `flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl border-2 text-left transition-all ${
-        isVocab ? &#39;bg-emerald-50/70 border-emerald-500 text-emerald-950 shadow-sm&#39; : &#39;bg-white border-slate-200 text-slate-600 hover:border-slate-300&#39;
+        isVocab ? 'bg-emerald-50/70 border-emerald-500 text-emerald-950 shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'
       }`;
       vocabIcon.className = `w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-        isVocab ? &#39;bg-emerald-600 text-white&#39; : &#39;bg-slate-100 text-slate-500&#39;
+        isVocab ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500'
       }`;
       vocabPill.className = `text-xs font-bold px-2.5 py-1 rounded-full shrink-0 ${
-        isVocab ? &#39;bg-emerald-600 text-white&#39; : &#39;bg-slate-100 text-slate-600&#39;
+        isVocab ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'
       }`;
 
       grammarBtn.className = `flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl border-2 text-left transition-all ${
-        !isVocab ? &#39;bg-indigo-50/70 border-indigo-500 text-indigo-950 shadow-sm&#39; : &#39;bg-white border-slate-200 text-slate-600 hover:border-slate-300&#39;
+        !isVocab ? 'bg-indigo-50/70 border-indigo-500 text-indigo-950 shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'
       }`;
       grammarIcon.className = `w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-        !isVocab ? &#39;bg-indigo-600 text-white&#39; : &#39;bg-slate-100 text-slate-500&#39;
+        !isVocab ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500'
       }`;
       grammarPill.className = `text-xs font-bold px-2.5 py-1 rounded-full shrink-0 ${
-        !isVocab ? &#39;bg-indigo-600 text-white&#39; : &#39;bg-slate-100 text-slate-600&#39;
+        !isVocab ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'
       }`;
 
-      document.getElementById(&#39;vocabSection&#39;).classList.toggle(&#39;hidden&#39;, !isVocab);
-      document.getElementById(&#39;grammarSection&#39;).classList.toggle(&#39;hidden&#39;, isVocab);
+      document.getElementById('vocabSection').classList.toggle('hidden', !isVocab);
+      document.getElementById('grammarSection').classList.toggle('hidden', isVocab);
     }
 
     function renderVocabSection() {
@@ -1142,55 +1142,55 @@
       const known = getUnitKnownCount();
       const pct = vocab.length ? Math.round((known / vocab.length) * 100) : 0;
 
-      document.getElementById(&#39;vocabUnitTitle&#39;).textContent = `Kiểm tra từ vựng — ${unit.title}`;
-      document.getElementById(&#39;unitVocabStatsText&#39;).textContent = `${known} / ${vocab.length} từ (${pct}%)`;
-      document.getElementById(&#39;unitVocabProgressBar&#39;).style.width = `${pct}%`;
+      document.getElementById('vocabUnitTitle').textContent = `Kiểm tra từ vựng — ${unit.title}`;
+      document.getElementById('unitVocabStatsText').textContent = `${known} / ${vocab.length} từ (${pct}%)`;
+      document.getElementById('unitVocabProgressBar').style.width = `${pct}%`;
 
-      const quizBtn = document.getElementById(&#39;vocabModeQuizBtn&#39;);
-      const lwBtn = document.getElementById(&#39;vocabModeListenWriteBtn&#39;);
-      const listBtn = document.getElementById(&#39;vocabModeListBtn&#39;);
+      const quizBtn = document.getElementById('vocabModeQuizBtn');
+      const lwBtn = document.getElementById('vocabModeListenWriteBtn');
+      const listBtn = document.getElementById('vocabModeListBtn');
       const mode = state.vocabSubMode;
 
       quizBtn.className = `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
-        mode === &#39;quiz&#39; ? &#39;bg-indigo-600 text-white shadow-sm&#39; : &#39;bg-slate-100 text-slate-600 hover:bg-slate-200&#39;
+        mode === 'quiz' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
       }`;
       lwBtn.className = `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
-        mode === &#39;listenWrite&#39; ? &#39;bg-indigo-600 text-white shadow-sm&#39; : &#39;bg-slate-100 text-slate-600 hover:bg-slate-200&#39;
+        mode === 'listenWrite' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
       }`;
       listBtn.className = `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
-        mode === &#39;list&#39; ? &#39;bg-indigo-600 text-white shadow-sm&#39; : &#39;bg-slate-100 text-slate-600 hover:bg-slate-200&#39;
+        mode === 'list' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
       }`;
 
-      document.getElementById(&#39;vocabQuizView&#39;).classList.toggle(&#39;hidden&#39;, mode !== &#39;quiz&#39;);
-      document.getElementById(&#39;vocabListenWriteView&#39;).classList.toggle(&#39;hidden&#39;, mode !== &#39;listenWrite&#39;);
-      document.getElementById(&#39;vocabListView&#39;).classList.toggle(&#39;hidden&#39;, mode !== &#39;list&#39;);
+      document.getElementById('vocabQuizView').classList.toggle('hidden', mode !== 'quiz');
+      document.getElementById('vocabListenWriteView').classList.toggle('hidden', mode !== 'listenWrite');
+      document.getElementById('vocabListView').classList.toggle('hidden', mode !== 'list');
 
-      if (mode === &#39;quiz&#39;) renderVocabQuiz();
-      else if (mode === &#39;listenWrite&#39;) renderVocabListenWrite();
+      if (mode === 'quiz') renderVocabQuiz();
+      else if (mode === 'listenWrite') renderVocabListenWrite();
       else renderVocabList();
     }
 
     function renderVocabQuiz() {
-      const body = document.getElementById(&#39;vocabQuizBody&#39;);
-      const counter = document.getElementById(&#39;vocabQuizCounter&#39;);
-      const filterBadge = document.getElementById(&#39;vocabQuizFilterBadge&#39;);
-      filterBadge.classList.toggle(&#39;hidden&#39;, !state.quizOnlyUnmastered);
+      const body = document.getElementById('vocabQuizBody');
+      const counter = document.getElementById('vocabQuizCounter');
+      const filterBadge = document.getElementById('vocabQuizFilterBadge');
+      filterBadge.classList.toggle('hidden', !state.quizOnlyUnmastered);
 
       if (state.quizPool.length === 0) {
-        counter.textContent = &#39;Hoàn tất&#39;;
+        counter.textContent = 'Hoàn tất';
         body.innerHTML = `
-          &lt;div class=&quot;text-center py-8 space-y-3&quot;&gt;
-            &lt;div class=&quot;w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto&quot;&gt;
-              &lt;i data-lucide=&quot;trophy&quot; class=&quot;w-7 h-7&quot;&gt;&lt;/i&gt;
-            &lt;/div&gt;
-            &lt;h3 class=&quot;text-lg font-bold text-slate-900&quot;&gt;Tuyệt vời! Bạn đã thuộc toàn bộ từ vựng của Unit này!&lt;/h3&gt;
-            &lt;p class=&quot;text-sm text-slate-500&quot;&gt;Bạn có thể chuyển sang Unit khác hoặc làm lại bài test để ôn củng cố.&lt;/p&gt;
-            &lt;button id=&quot;emptyRestartBtn&quot; type=&quot;button&quot; class=&quot;px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold&quot;&gt;
+          <div class="text-center py-8 space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+              <i data-lucide="trophy" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Tuyệt vời! Bạn đã thuộc toàn bộ từ vựng của Unit này!</h3>
+            <p class="text-sm text-slate-500">Bạn có thể chuyển sang Unit khác hoặc làm lại bài test để ôn củng cố.</p>
+            <button id="emptyRestartBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">
               Test lại cả Unit
-            &lt;/button&gt;
-          &lt;/div&gt;
+            </button>
+          </div>
         `;
-        document.getElementById(&#39;emptyRestartBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+        document.getElementById('emptyRestartBtn').addEventListener('click', () => {
           initVocabQuiz(false);
           renderVocabQuiz();
           lucide.createIcons();
@@ -1198,49 +1198,49 @@
         return;
       }
 
-      if (state.quizIndex &gt;= state.quizPool.length) {
+      if (state.quizIndex >= state.quizPool.length) {
         const unitVocab = getUnitVocab();
         const known = getUnitKnownCount();
         const remaining = unitVocab.length - known;
-        counter.textContent = &#39;Kết quả lượt test&#39;;
+        counter.textContent = 'Kết quả lượt test';
         body.innerHTML = `
-          &lt;div class=&quot;text-center py-6 space-y-4&quot;&gt;
-            &lt;div class=&quot;w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto&quot;&gt;
-              &lt;i data-lucide=&quot;award&quot; class=&quot;w-7 h-7&quot;&gt;&lt;/i&gt;
-            &lt;/div&gt;
-            &lt;div&gt;
-              &lt;h3 class=&quot;text-xl font-bold text-slate-900&quot;&gt;Đã kiểm tra xong ${state.quizPool.length} từ!&lt;/h3&gt;
-              &lt;p class=&quot;text-sm text-slate-600 mt-1&quot;&gt;Hiện tại bạn đã thuộc &lt;strong class=&quot;text-emerald-700&quot;&gt;${known} / ${unitVocab.length} từ&lt;/strong&gt; của Unit này${remaining &gt; 0 ? ` (còn ${remaining} từ chưa thuộc)` : &#39;&#39;}.&lt;/p&gt;
-            &lt;/div&gt;
-            &lt;div class=&quot;flex flex-wrap justify-center gap-2.5&quot;&gt;
-              ${remaining &gt; 0 ? `
-                &lt;button id=&quot;retryRemainingBtn&quot; type=&quot;button&quot; class=&quot;px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold&quot;&gt;
+          <div class="text-center py-6 space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+              <i data-lucide="award" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">Đã kiểm tra xong ${state.quizPool.length} từ!</h3>
+              <p class="text-sm text-slate-600 mt-1">Hiện tại bạn đã thuộc <strong class="text-emerald-700">${known} / ${unitVocab.length} từ</strong> của Unit này${remaining > 0 ? ` (còn ${remaining} từ chưa thuộc)` : ''}.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2.5">
+              ${remaining > 0 ? `
+                <button id="retryRemainingBtn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold">
                   Ôn ngay ${remaining} từ chưa thuộc
-                &lt;/button&gt;` : &#39;&#39;}
-              &lt;button id=&quot;goToListBtn&quot; type=&quot;button&quot; class=&quot;px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold&quot;&gt;
+                </button>` : ''}
+              <button id="goToListBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold">
                 Xem bảng đếm từ
-              &lt;/button&gt;
-              &lt;button id=&quot;goToGrammarBtn&quot; type=&quot;button&quot; class=&quot;px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold&quot;&gt;
+              </button>
+              <button id="goToGrammarBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">
                 Sang bài tập Ngữ pháp
-              &lt;/button&gt;
-            &lt;/div&gt;
-          &lt;/div&gt;
+              </button>
+            </div>
+          </div>
         `;
-        const retryBtn = document.getElementById(&#39;retryRemainingBtn&#39;);
+        const retryBtn = document.getElementById('retryRemainingBtn');
         if (retryBtn) {
-          retryBtn.addEventListener(&#39;click&#39;, () =&gt; {
+          retryBtn.addEventListener('click', () => {
             initVocabQuiz(true);
             renderVocabQuiz();
             lucide.createIcons();
           });
         }
-        document.getElementById(&#39;goToListBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
-          state.vocabSubMode = &#39;list&#39;;
+        document.getElementById('goToListBtn').addEventListener('click', () => {
+          state.vocabSubMode = 'list';
           renderVocabSection();
           lucide.createIcons();
         });
-        document.getElementById(&#39;goToGrammarBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
-          state.activeTab = &#39;grammar&#39;;
+        document.getElementById('goToGrammarBtn').addEventListener('click', () => {
+          state.activeTab = 'grammar';
           renderAll();
         });
         return;
@@ -1253,57 +1253,57 @@
       const isKnownNow = Boolean(state.knownVocab[item.id]);
 
       body.innerHTML = `
-        &lt;div class=&quot;space-y-5&quot;&gt;
-          &lt;div class=&quot;p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-2&quot;&gt;
-            &lt;div class=&quot;text-xs font-semibold uppercase tracking-wider text-slate-400&quot;&gt;Chọn nghĩa tiếng Việt đúng cho từ sau&lt;/div&gt;
-            &lt;div class=&quot;text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight&quot;&gt;${escapeHtml(item.word)}&lt;/div&gt;
-            &lt;div class=&quot;text-sm text-slate-600 italic&quot;&gt;&quot;${escapeHtml(item.example)}&quot;&lt;/div&gt;
-            ${isKnownNow ? &#39;&lt;span class=&quot;inline-block text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full&quot;&gt;Đã thuộc&lt;/span&gt;&#39; : &#39;&#39;}
-          &lt;/div&gt;
+        <div class="space-y-5">
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chọn nghĩa tiếng Việt đúng cho từ sau</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">${escapeHtml(item.word)}</div>
+            <div class="text-sm text-slate-600 italic">"${escapeHtml(item.example)}"</div>
+            ${isKnownNow ? '<span class="inline-block text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">Đã thuộc</span>' : ''}
+          </div>
 
-          &lt;div class=&quot;grid grid-cols-1 sm:grid-cols-2 gap-2.5&quot;&gt;
-            ${options.map(opt =&gt; {
-              let cls = &#39;bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800&#39;;
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${options.map(opt => {
+              let cls = 'bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800';
               if (state.quizAnswered) {
                 if (opt.id === item.id) {
-                  cls = &#39;bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold&#39;;
+                  cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
                 } else if (opt.id === state.quizSelectedOption) {
-                  cls = &#39;bg-rose-50 border-rose-400 text-rose-800&#39;;
+                  cls = 'bg-rose-50 border-rose-400 text-rose-800';
                 } else {
-                  cls = &#39;bg-slate-50 border-slate-200 text-slate-400&#39;;
+                  cls = 'bg-slate-50 border-slate-200 text-slate-400';
                 }
               }
               return `
-                &lt;button type=&quot;button&quot; data-opt-id=&quot;${opt.id}&quot; ${state.quizAnswered ? &#39;disabled&#39; : &#39;&#39;}
-                  class=&quot;vquiz-opt p-3.5 rounded-xl border-2 text-left text-sm transition-all ${cls}&quot;&gt;
+                <button type="button" data-opt-id="${opt.id}" ${state.quizAnswered ? 'disabled' : ''}
+                  class="vquiz-opt p-3.5 rounded-xl border-2 text-left text-sm transition-all ${cls}">
                   ${escapeHtml(opt.meaning)}
-                &lt;/button&gt;
+                </button>
               `;
-            }).join(&#39;&#39;)}
-          &lt;/div&gt;
+            }).join('')}
+          </div>
 
           ${state.quizAnswered ? `
-            &lt;div class=&quot;flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl ${
+            <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl ${
               state.quizSelectedOption === item.id
-                ? &#39;bg-emerald-50 border border-emerald-200 text-emerald-900&#39;
-                : &#39;bg-rose-50 border border-rose-200 text-rose-900&#39;
-            }&quot;&gt;
-              &lt;div class=&quot;text-sm&quot;&gt;
+                ? 'bg-emerald-50 border border-emerald-200 text-emerald-900'
+                : 'bg-rose-50 border border-rose-200 text-rose-900'
+            }">
+              <div class="text-sm">
                 ${state.quizSelectedOption === item.id
-                  ? `&lt;strong&gt;Chính xác!&lt;/strong&gt; Đã cộng &quot;&lt;strong&gt;${escapeHtml(item.word)}&lt;/strong&gt;&quot; vào số từ đã thuộc.`
-                  : `&lt;strong&gt;Chưa đúng.&lt;/strong&gt; Đáp án: &lt;strong&gt;${escapeHtml(item.word)}&lt;/strong&gt; = ${escapeHtml(item.meaning)}. Đã đánh dấu cần ôn lại.`}
-              &lt;/div&gt;
-              &lt;button id=&quot;nextVocabQuizBtn&quot; type=&quot;button&quot;
-                class=&quot;px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shrink-0&quot;&gt;
-                ${state.quizIndex + 1 &lt; state.quizPool.length ? &#39;Từ tiếp theo →&#39; : &#39;Xem tổng kết →&#39;}
-              &lt;/button&gt;
-            &lt;/div&gt;
-          ` : &#39;&#39;}
-        &lt;/div&gt;
+                  ? `<strong>Chính xác!</strong> Đã cộng "<strong>${escapeHtml(item.word)}</strong>" vào số từ đã thuộc.`
+                  : `<strong>Chưa đúng.</strong> Đáp án: <strong>${escapeHtml(item.word)}</strong> = ${escapeHtml(item.meaning)}. Đã đánh dấu cần ôn lại.`}
+              </div>
+              <button id="nextVocabQuizBtn" type="button"
+                class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shrink-0">
+                ${state.quizIndex + 1 < state.quizPool.length ? 'Từ tiếp theo →' : 'Xem tổng kết →'}
+              </button>
+            </div>
+          ` : ''}
+        </div>
       `;
 
-      body.querySelectorAll(&#39;.vquiz-opt&#39;).forEach(btn =&gt; {
-        btn.addEventListener(&#39;click&#39;, () =&gt; {
+      body.querySelectorAll('.vquiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
           if (state.quizAnswered) return;
           const chosenId = btn.dataset.optId;
           state.quizAnswered = true;
@@ -1322,9 +1322,9 @@
         });
       });
 
-      const nextBtn = document.getElementById(&#39;nextVocabQuizBtn&#39;);
+      const nextBtn = document.getElementById('nextVocabQuizBtn');
       if (nextBtn) {
-        nextBtn.addEventListener(&#39;click&#39;, () =&gt; {
+        nextBtn.addEventListener('click', () => {
           state.quizIndex += 1;
           state.quizAnswered = false;
           state.quizSelectedOption = null;
@@ -1336,26 +1336,26 @@
     }
 
     function renderVocabListenWrite() {
-      const body = document.getElementById(&#39;vocabLwBody&#39;);
-      const counter = document.getElementById(&#39;vocabLwCounter&#39;);
-      const filterBadge = document.getElementById(&#39;vocabLwFilterBadge&#39;);
-      filterBadge.classList.toggle(&#39;hidden&#39;, !state.lwOnlyUnmastered);
+      const body = document.getElementById('vocabLwBody');
+      const counter = document.getElementById('vocabLwCounter');
+      const filterBadge = document.getElementById('vocabLwFilterBadge');
+      filterBadge.classList.toggle('hidden', !state.lwOnlyUnmastered);
 
       if (!state.lwPool || state.lwPool.length === 0) {
-        counter.textContent = &#39;Hoàn tất&#39;;
+        counter.textContent = 'Hoàn tất';
         body.innerHTML = `
-          &lt;div class=&quot;text-center py-8 space-y-3&quot;&gt;
-            &lt;div class=&quot;w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto&quot;&gt;
-              &lt;i data-lucide=&quot;trophy&quot; class=&quot;w-7 h-7&quot;&gt;&lt;/i&gt;
-            &lt;/div&gt;
-            &lt;h3 class=&quot;text-lg font-bold text-slate-900&quot;&gt;Tuyệt vời! Bạn đã thuộc hết các từ vựng của Unit này!&lt;/h3&gt;
-            &lt;p class=&quot;text-sm text-slate-500&quot;&gt;Bạn có thể bấm luyện lại cả Unit để rèn phản xạ nghe và chính tả.&lt;/p&gt;
-            &lt;button id=&quot;lwEmptyRestartBtn&quot; type=&quot;button&quot; class=&quot;px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold&quot;&gt;
-              Luyện nghe &amp;amp; viết lại cả Unit
-            &lt;/button&gt;
-          &lt;/div&gt;
+          <div class="text-center py-8 space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+              <i data-lucide="trophy" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Tuyệt vời! Bạn đã thuộc hết các từ vựng của Unit này!</h3>
+            <p class="text-sm text-slate-500">Bạn có thể bấm luyện lại cả Unit để rèn phản xạ nghe và chính tả.</p>
+            <button id="lwEmptyRestartBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">
+              Luyện nghe &amp; viết lại cả Unit
+            </button>
+          </div>
         `;
-        document.getElementById(&#39;lwEmptyRestartBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+        document.getElementById('lwEmptyRestartBtn').addEventListener('click', () => {
           initVocabListenWrite(false);
           renderVocabListenWrite();
           lucide.createIcons();
@@ -1363,166 +1363,166 @@
         return;
       }
 
-      if (state.lwIndex &gt;= state.lwPool.length) {
+      if (state.lwIndex >= state.lwPool.length) {
         const unitVocab = getUnitVocab();
         const known = getUnitKnownCount();
         const remaining = unitVocab.length - known;
-        counter.textContent = &#39;Kết quả nghe &amp; viết&#39;;
+        counter.textContent = 'Kết quả nghe & viết';
         body.innerHTML = `
-          &lt;div class=&quot;text-center py-6 space-y-4&quot;&gt;
-            &lt;div class=&quot;w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto&quot;&gt;
-              &lt;i data-lucide=&quot;award&quot; class=&quot;w-7 h-7&quot;&gt;&lt;/i&gt;
-            &lt;/div&gt;
-            &lt;div&gt;
-              &lt;h3 class=&quot;text-xl font-bold text-slate-900&quot;&gt;Đã hoàn thành lượt nghe &amp;amp; viết ${state.lwPool.length} từ!&lt;/h3&gt;
-              &lt;p class=&quot;text-sm text-slate-600 mt-1&quot;&gt;Tổng số từ đã thuộc của Unit này: &lt;strong class=&quot;text-emerald-700&quot;&gt;${known} / ${unitVocab.length} từ&lt;/strong&gt;${remaining &gt; 0 ? ` (còn ${remaining} từ cần ôn)` : &#39;&#39;}.&lt;/p&gt;
-            &lt;/div&gt;
-            &lt;div class=&quot;flex flex-wrap justify-center gap-2.5&quot;&gt;
-              ${remaining &gt; 0 ? `
-                &lt;button id=&quot;lwRetryRemainingBtn&quot; type=&quot;button&quot; class=&quot;px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold&quot;&gt;
-                  Nghe &amp;amp; viết ${remaining} từ chưa thuộc
-                &lt;/button&gt;` : &#39;&#39;}
-              &lt;button id=&quot;lwGoListBtn&quot; type=&quot;button&quot; class=&quot;px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold&quot;&gt;
+          <div class="text-center py-6 space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+              <i data-lucide="award" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">Đã hoàn thành lượt nghe &amp; viết ${state.lwPool.length} từ!</h3>
+              <p class="text-sm text-slate-600 mt-1">Tổng số từ đã thuộc của Unit này: <strong class="text-emerald-700">${known} / ${unitVocab.length} từ</strong>${remaining > 0 ? ` (còn ${remaining} từ cần ôn)` : ''}.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2.5">
+              ${remaining > 0 ? `
+                <button id="lwRetryRemainingBtn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold">
+                  Nghe &amp; viết ${remaining} từ chưa thuộc
+                </button>` : ''}
+              <button id="lwGoListBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold">
                 Xem bảng đếm từ
-              &lt;/button&gt;
-              &lt;button id=&quot;lwGoGrammarBtn&quot; type=&quot;button&quot; class=&quot;px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold&quot;&gt;
+              </button>
+              <button id="lwGoGrammarBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">
                 Sang bài tập Ngữ pháp
-              &lt;/button&gt;
-            &lt;/div&gt;
-          &lt;/div&gt;
+              </button>
+            </div>
+          </div>
         `;
-        const retryBtn = document.getElementById(&#39;lwRetryRemainingBtn&#39;);
+        const retryBtn = document.getElementById('lwRetryRemainingBtn');
         if (retryBtn) {
-          retryBtn.addEventListener(&#39;click&#39;, () =&gt; {
+          retryBtn.addEventListener('click', () => {
             initVocabListenWrite(true);
             renderVocabListenWrite();
             lucide.createIcons();
           });
         }
-        document.getElementById(&#39;lwGoListBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
-          state.vocabSubMode = &#39;list&#39;;
+        document.getElementById('lwGoListBtn').addEventListener('click', () => {
+          state.vocabSubMode = 'list';
           renderVocabSection();
           lucide.createIcons();
         });
-        document.getElementById(&#39;lwGoGrammarBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
-          state.activeTab = &#39;grammar&#39;;
+        document.getElementById('lwGoGrammarBtn').addEventListener('click', () => {
+          state.activeTab = 'grammar';
           renderAll();
         });
         return;
       }
 
       const item = state.lwPool[state.lwIndex];
-      const fullSentence = item.example.replace(&#39;___&#39;, item.word);
-      const maskedHint = item.word.split(&#39; &#39;).map(w =&gt; w.length &lt;= 1 ? w : w[0] + &#39; &#39; + &#39;_ &#39;.repeat(w.length - 1).trim()).join(&#39;   &#39;);
+      const fullSentence = item.example.replace('___', item.word);
+      const maskedHint = item.word.split(' ').map(w => w.length <= 1 ? w : w[0] + ' ' + '_ '.repeat(w.length - 1).trim()).join('   ');
       const isKnownNow = Boolean(state.knownVocab[item.id]);
       counter.textContent = `Từ ${state.lwIndex + 1} / ${state.lwPool.length}`;
 
       body.innerHTML = `
-        &lt;div class=&quot;space-y-5&quot;&gt;
-          &lt;div class=&quot;p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-4&quot;&gt;
-            &lt;div class=&quot;text-xs font-semibold uppercase tracking-wider text-slate-400&quot;&gt;Nghe phát âm tiếng Anh và gõ lại chính xác từ vựng&lt;/div&gt;
+        <div class="space-y-5">
+          <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Nghe phát âm tiếng Anh và gõ lại chính xác từ vựng</div>
 
-            &lt;div class=&quot;flex flex-wrap items-center justify-center gap-2.5&quot;&gt;
-              &lt;button id=&quot;lwSpeakNormalBtn&quot; type=&quot;button&quot;
-                class=&quot;px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition-all flex items-center gap-2&quot;&gt;
-                &lt;i data-lucide=&quot;volume-2&quot; class=&quot;w-5 h-5&quot;&gt;&lt;/i&gt;
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              <button id="lwSpeakNormalBtn" type="button"
+                class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition-all flex items-center gap-2">
+                <i data-lucide="volume-2" class="w-5 h-5"></i>
                 Nghe từ
-              &lt;/button&gt;
-              &lt;button id=&quot;lwSpeakSlowBtn&quot; type=&quot;button&quot;
-                class=&quot;px-4 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-sm font-semibold transition-all flex items-center gap-1.5&quot;&gt;
-                &lt;i data-lucide=&quot;snail&quot; class=&quot;w-4 h-4 text-indigo-500&quot;&gt;&lt;/i&gt;
+              </button>
+              <button id="lwSpeakSlowBtn" type="button"
+                class="px-4 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-sm font-semibold transition-all flex items-center gap-1.5">
+                <i data-lucide="snail" class="w-4 h-4 text-indigo-500"></i>
                 Nghe chậm
-              &lt;/button&gt;
-              &lt;button id=&quot;lwSpeakSentenceBtn&quot; type=&quot;button&quot;
-                class=&quot;px-4 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-sm font-semibold transition-all flex items-center gap-1.5&quot;&gt;
-                &lt;i data-lucide=&quot;message-square-text&quot; class=&quot;w-4 h-4 text-emerald-600&quot;&gt;&lt;/i&gt;
+              </button>
+              <button id="lwSpeakSentenceBtn" type="button"
+                class="px-4 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-sm font-semibold transition-all flex items-center gap-1.5">
+                <i data-lucide="message-square-text" class="w-4 h-4 text-emerald-600"></i>
                 Nghe câu ví dụ
-              &lt;/button&gt;
-            &lt;/div&gt;
+              </button>
+            </div>
 
-            &lt;div class=&quot;text-sm text-slate-600 italic&quot;&gt;&quot;${escapeHtml(item.example)}&quot;&lt;/div&gt;
+            <div class="text-sm text-slate-600 italic">"${escapeHtml(item.example)}"</div>
 
-            &lt;div class=&quot;flex flex-wrap items-center justify-center gap-2&quot;&gt;
-              &lt;button id=&quot;lwToggleHintBtn&quot; type=&quot;button&quot;
-                class=&quot;text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline underline-offset-2&quot;&gt;
-                ${state.lwShowHint ? &#39;Ẩn gợi ý&#39; : &#39;Xem gợi ý nghĩa &amp; chữ cái đầu&#39;}
-              &lt;/button&gt;
-              ${isKnownNow ? &#39;&lt;span class=&quot;text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full&quot;&gt;Đã thuộc&lt;/span&gt;&#39; : &#39;&#39;}
-            &lt;/div&gt;
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <button id="lwToggleHintBtn" type="button"
+                class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline underline-offset-2">
+                ${state.lwShowHint ? 'Ẩn gợi ý' : 'Xem gợi ý nghĩa & chữ cái đầu'}
+              </button>
+              ${isKnownNow ? '<span class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">Đã thuộc</span>' : ''}
+            </div>
 
             ${state.lwShowHint ? `
-              &lt;div class=&quot;inline-block px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm text-indigo-900&quot;&gt;
-                Nghĩa: &lt;strong&gt;${escapeHtml(item.meaning)}&lt;/strong&gt; &amp;nbsp;•&amp;nbsp; Gợi ý: &lt;span class=&quot;font-mono font-bold tracking-wider&quot;&gt;${escapeHtml(maskedHint)}&lt;/span&gt;
-              &lt;/div&gt;
-            ` : &#39;&#39;}
-          &lt;/div&gt;
+              <div class="inline-block px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm text-indigo-900">
+                Nghĩa: <strong>${escapeHtml(item.meaning)}</strong> &nbsp;•&nbsp; Gợi ý: <span class="font-mono font-bold tracking-wider">${escapeHtml(maskedHint)}</span>
+              </div>
+            ` : ''}
+          </div>
 
-          &lt;form id=&quot;lwAnswerForm&quot; class=&quot;flex flex-col sm:flex-row gap-2.5&quot;&gt;
-            &lt;input id=&quot;lwAnswerInput&quot; type=&quot;text&quot; autocomplete=&quot;off&quot; spellcheck=&quot;false&quot;
-              value=&quot;${escapeHtml(state.lwUserInput)}&quot; ${state.lwChecked ? &#39;disabled&#39; : &#39;&#39;}
-              placeholder=&quot;Gõ từ tiếng Anh bạn nghe được...&quot;
-              class=&quot;flex-1 px-4 py-3 text-base font-medium rounded-xl border-2 border-slate-300 focus:outline-none focus:border-indigo-500 disabled:bg-slate-100&quot; /&gt;
+          <form id="lwAnswerForm" class="flex flex-col sm:flex-row gap-2.5">
+            <input id="lwAnswerInput" type="text" autocomplete="off" spellcheck="false"
+              value="${escapeHtml(state.lwUserInput)}" ${state.lwChecked ? 'disabled' : ''}
+              placeholder="Gõ từ tiếng Anh bạn nghe được..."
+              class="flex-1 px-4 py-3 text-base font-medium rounded-xl border-2 border-slate-300 focus:outline-none focus:border-indigo-500 disabled:bg-slate-100" />
             ${!state.lwChecked ? `
-              &lt;button type=&quot;submit&quot;
-                class=&quot;px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-colors shrink-0&quot;&gt;
+              <button type="submit"
+                class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-colors shrink-0">
                 Kiểm tra
-              &lt;/button&gt;
-              &lt;button id=&quot;lwSkipBtn&quot; type=&quot;button&quot;
-                class=&quot;px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 text-sm font-semibold transition-colors shrink-0&quot;&gt;
+              </button>
+              <button id="lwSkipBtn" type="button"
+                class="px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 text-sm font-semibold transition-colors shrink-0">
                 Xem đáp án
-              &lt;/button&gt;
-            ` : &#39;&#39;}
-          &lt;/form&gt;
+              </button>
+            ` : ''}
+          </form>
 
           ${state.lwChecked ? `
-            &lt;div class=&quot;flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl ${
+            <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl ${
               state.lwIsCorrect
-                ? &#39;bg-emerald-50 border border-emerald-200 text-emerald-900&#39;
-                : &#39;bg-rose-50 border border-rose-200 text-rose-900&#39;
-            }&quot;&gt;
-              &lt;div class=&quot;text-sm space-y-0.5&quot;&gt;
+                ? 'bg-emerald-50 border border-emerald-200 text-emerald-900'
+                : 'bg-rose-50 border border-rose-200 text-rose-900'
+            }">
+              <div class="text-sm space-y-0.5">
                 ${state.lwIsCorrect
-                  ? `&lt;div&gt;&lt;strong&gt;Chính xác!&lt;/strong&gt; Bạn viết đúng &lt;strong&gt;${escapeHtml(item.word)}&lt;/strong&gt; (${escapeHtml(item.meaning)}). Đã cộng vào số từ đã thuộc.&lt;/div&gt;`
-                  : `&lt;div&gt;&lt;strong&gt;Chưa chính xác.&lt;/strong&gt;${state.lwUserInput ? ` Bạn gõ: &lt;span class=&quot;line-through&quot;&gt;${escapeHtml(state.lwUserInput)}&lt;/span&gt;.` : &#39;&#39;} Đáp án đúng: &lt;strong&gt;${escapeHtml(item.word)}&lt;/strong&gt; (${escapeHtml(item.meaning)}).&lt;/div&gt;`}
-              &lt;/div&gt;
-              &lt;button id=&quot;lwNextBtn&quot; type=&quot;button&quot;
-                class=&quot;px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shrink-0&quot;&gt;
-                ${state.lwIndex + 1 &lt; state.lwPool.length ? &#39;Từ tiếp theo →&#39; : &#39;Xem tổng kết →&#39;}
-              &lt;/button&gt;
-            &lt;/div&gt;
-          ` : &#39;&#39;}
-        &lt;/div&gt;
+                  ? `<div><strong>Chính xác!</strong> Bạn viết đúng <strong>${escapeHtml(item.word)}</strong> (${escapeHtml(item.meaning)}). Đã cộng vào số từ đã thuộc.</div>`
+                  : `<div><strong>Chưa chính xác.</strong>${state.lwUserInput ? ` Bạn gõ: <span class="line-through">${escapeHtml(state.lwUserInput)}</span>.` : ''} Đáp án đúng: <strong>${escapeHtml(item.word)}</strong> (${escapeHtml(item.meaning)}).</div>`}
+              </div>
+              <button id="lwNextBtn" type="button"
+                class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shrink-0">
+                ${state.lwIndex + 1 < state.lwPool.length ? 'Từ tiếp theo →' : 'Xem tổng kết →'}
+              </button>
+            </div>
+          ` : ''}
+        </div>
       `;
 
-      document.getElementById(&#39;lwSpeakNormalBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; speakEnglish(item.word, 0.95));
-      document.getElementById(&#39;lwSpeakSlowBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; speakEnglish(item.word, 0.65));
-      document.getElementById(&#39;lwSpeakSentenceBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; speakEnglish(fullSentence, 0.9));
+      document.getElementById('lwSpeakNormalBtn').addEventListener('click', () => speakEnglish(item.word, 0.95));
+      document.getElementById('lwSpeakSlowBtn').addEventListener('click', () => speakEnglish(item.word, 0.65));
+      document.getElementById('lwSpeakSentenceBtn').addEventListener('click', () => speakEnglish(fullSentence, 0.9));
 
-      document.getElementById(&#39;lwToggleHintBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
-        const inp = document.getElementById(&#39;lwAnswerInput&#39;);
+      document.getElementById('lwToggleHintBtn').addEventListener('click', () => {
+        const inp = document.getElementById('lwAnswerInput');
         if (inp) state.lwUserInput = inp.value;
         state.lwShowHint = !state.lwShowHint;
         renderVocabListenWrite();
         lucide.createIcons();
       });
 
-      const inputEl = document.getElementById(&#39;lwAnswerInput&#39;);
-      if (inputEl &amp;&amp; !state.lwChecked) {
+      const inputEl = document.getElementById('lwAnswerInput');
+      if (inputEl && !state.lwChecked) {
         inputEl.focus();
       }
 
-      const checkAnswer = (skip = false) =&gt; {
+      const checkAnswer = (skip = false) => {
         if (state.lwChecked) return;
-        const raw = skip ? &#39;&#39; : (document.getElementById(&#39;lwAnswerInput&#39;)?.value || &#39;&#39;);
-        const normalizedUser = raw.trim().toLowerCase().replace(/\s+/g, &#39; &#39;);
-        const normalizedTarget = item.word.trim().toLowerCase().replace(/\s+/g, &#39; &#39;);
-        if (!skip &amp;&amp; !normalizedUser) {
-          showToast(&#39;Hãy gõ từ bạn nghe được trước khi kiểm tra&#39;);
+        const raw = skip ? '' : (document.getElementById('lwAnswerInput')?.value || '');
+        const normalizedUser = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+        const normalizedTarget = item.word.trim().toLowerCase().replace(/\s+/g, ' ');
+        if (!skip && !normalizedUser) {
+          showToast('Hãy gõ từ bạn nghe được trước khi kiểm tra');
           return;
         }
         state.lwUserInput = raw.trim();
         state.lwChecked = true;
-        state.lwIsCorrect = !skip &amp;&amp; normalizedUser === normalizedTarget;
+        state.lwIsCorrect = !skip && normalizedUser === normalizedTarget;
         if (state.lwIsCorrect) {
           state.knownVocab[item.id] = true;
         } else {
@@ -1536,22 +1536,22 @@
         lucide.createIcons();
       };
 
-      document.getElementById(&#39;lwAnswerForm&#39;).addEventListener(&#39;submit&#39;, e =&gt; {
+      document.getElementById('lwAnswerForm').addEventListener('submit', e => {
         e.preventDefault();
         checkAnswer(false);
       });
 
-      const skipBtn = document.getElementById(&#39;lwSkipBtn&#39;);
+      const skipBtn = document.getElementById('lwSkipBtn');
       if (skipBtn) {
-        skipBtn.addEventListener(&#39;click&#39;, () =&gt; checkAnswer(true));
+        skipBtn.addEventListener('click', () => checkAnswer(true));
       }
 
-      const nextBtn = document.getElementById(&#39;lwNextBtn&#39;);
+      const nextBtn = document.getElementById('lwNextBtn');
       if (nextBtn) {
-        nextBtn.addEventListener(&#39;click&#39;, () =&gt; {
+        nextBtn.addEventListener('click', () => {
           state.lwIndex += 1;
           state.lwChecked = false;
-          state.lwUserInput = &#39;&#39;;
+          state.lwUserInput = '';
           state.lwIsCorrect = false;
           state.lwShowHint = false;
           renderVocabListenWrite();
@@ -1562,66 +1562,66 @@
 
     function renderVocabList() {
       const vocab = getUnitVocab();
-      const filtered = vocab.filter(v =&gt; {
+      const filtered = vocab.filter(v => {
         const isKnown = Boolean(state.knownVocab[v.id]);
-        if (state.vocabFilter === &#39;known&#39;) return isKnown;
-        if (state.vocabFilter === &#39;unknown&#39;) return !isKnown;
+        if (state.vocabFilter === 'known') return isKnown;
+        if (state.vocabFilter === 'unknown') return !isKnown;
         return true;
       });
 
-      document.querySelectorAll(&#39;.vfilter-btn&#39;).forEach(btn =&gt; {
+      document.querySelectorAll('.vfilter-btn').forEach(btn => {
         const active = btn.dataset.vfilter === state.vocabFilter;
         btn.className = `vfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-          active ? &#39;bg-slate-900 text-white&#39; : &#39;bg-slate-100 text-slate-600 hover:bg-slate-200&#39;
+          active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
         }`;
       });
 
-      const grid = document.getElementById(&#39;vocabChecklistGrid&#39;);
+      const grid = document.getElementById('vocabChecklistGrid');
       if (filtered.length === 0) {
-        grid.innerHTML = `&lt;div class=&quot;sm:col-span-2 text-center py-8 text-sm text-slate-400&quot;&gt;Không có từ vựng nào trong mục lọc này.&lt;/div&gt;`;
+        grid.innerHTML = `<div class="sm:col-span-2 text-center py-8 text-sm text-slate-400">Không có từ vựng nào trong mục lọc này.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(item =&gt; {
+      grid.innerHTML = filtered.map(item => {
         const isKnown = Boolean(state.knownVocab[item.id]);
-        const isCustom = item.id.startsWith(&#39;custom_&#39;);
+        const isCustom = item.id.startsWith('custom_');
         return `
-          &lt;div class=&quot;flex items-center justify-between gap-3 p-3 rounded-xl border transition-all ${
-            isKnown ? &#39;bg-emerald-50/70 border-emerald-300&#39; : &#39;bg-white border-slate-200 hover:border-slate-300&#39;
-          }&quot;&gt;
-            &lt;button type=&quot;button&quot; data-toggle-word=&quot;${item.id}&quot; class=&quot;flex items-center gap-3 text-left flex-1 min-w-0&quot;&gt;
-              &lt;span class=&quot;w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${
-                isKnown ? &#39;bg-emerald-600 border-emerald-600 text-white&#39; : &#39;bg-white border-slate-300&#39;
-              }&quot;&gt;
-                ${isKnown ? &#39;&lt;i data-lucide=&quot;check&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt;&#39; : &#39;&#39;}
-              &lt;/span&gt;
-              &lt;div class=&quot;min-w-0&quot;&gt;
-                &lt;div class=&quot;font-bold text-sm text-slate-900 truncate&quot;&gt;${escapeHtml(item.word)}&lt;/div&gt;
-                &lt;div class=&quot;text-xs text-slate-500 truncate&quot;&gt;${escapeHtml(item.meaning)}&lt;/div&gt;
-              &lt;/div&gt;
-            &lt;/button&gt;
-            &lt;div class=&quot;flex items-center gap-1.5 shrink-0&quot;&gt;
-              &lt;button type=&quot;button&quot; data-speak-word=&quot;${escapeHtml(item.word)}&quot; title=&quot;Nghe phát âm&quot;
-                class=&quot;p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors&quot;&gt;
-                &lt;i data-lucide=&quot;volume-2&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt;
-              &lt;/button&gt;
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl border transition-all ${
+            isKnown ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-slate-200 hover:border-slate-300'
+          }">
+            <button type="button" data-toggle-word="${item.id}" class="flex items-center gap-3 text-left flex-1 min-w-0">
+              <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${
+                isKnown ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-300'
+              }">
+                ${isKnown ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+              </span>
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(item.word)}</div>
+                <div class="text-xs text-slate-500 truncate">${escapeHtml(item.meaning)}</div>
+              </div>
+            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-speak-word="${escapeHtml(item.word)}" title="Nghe phát âm"
+                class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
               ${isCustom ? `
-                &lt;button type=&quot;button&quot; data-del-word=&quot;${item.id}&quot; title=&quot;Xóa từ tự thêm&quot;
-                  class=&quot;p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50&quot;&gt;
-                  &lt;i data-lucide=&quot;trash-2&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt;
-                &lt;/button&gt;
+                <button type="button" data-del-word="${item.id}" title="Xóa từ tự thêm"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
               ` : `
-                &lt;span class=&quot;text-[11px] font-semibold px-2 py-0.5 rounded-full ${
-                  isKnown ? &#39;bg-emerald-100 text-emerald-700&#39; : &#39;bg-slate-100 text-slate-500&#39;
-                }&quot;&gt;${isKnown ? &#39;Đã thuộc&#39; : &#39;Chưa thuộc&#39;}&lt;/span&gt;
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                  isKnown ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'
+                }">${isKnown ? 'Đã thuộc' : 'Chưa thuộc'}</span>
               `}
-            &lt;/div&gt;
-          &lt;/div&gt;
+            </div>
+          </div>
         `;
-      }).join(&#39;&#39;);
+      }).join('');
 
-      grid.querySelectorAll(&#39;[data-toggle-word]&#39;).forEach(btn =&gt; {
-        btn.addEventListener(&#39;click&#39;, () =&gt; {
+      grid.querySelectorAll('[data-toggle-word]').forEach(btn => {
+        btn.addEventListener('click', () => {
           const id = btn.dataset.toggleWord;
           if (state.knownVocab[id]) delete state.knownVocab[id];
           else state.knownVocab[id] = true;
@@ -1630,112 +1630,112 @@
         });
       });
 
-      grid.querySelectorAll(&#39;[data-speak-word]&#39;).forEach(btn =&gt; {
-        btn.addEventListener(&#39;click&#39;, () =&gt; speakEnglish(btn.dataset.speakWord, 0.95));
+      grid.querySelectorAll('[data-speak-word]').forEach(btn => {
+        btn.addEventListener('click', () => speakEnglish(btn.dataset.speakWord, 0.95));
       });
 
-      grid.querySelectorAll(&#39;[data-del-word]&#39;).forEach(btn =&gt; {
-        btn.addEventListener(&#39;click&#39;, () =&gt; {
+      grid.querySelectorAll('[data-del-word]').forEach(btn => {
+        btn.addEventListener('click', () => {
           const id = btn.dataset.delWord;
-          state.customWords[state.unitId] = (state.customWords[state.unitId] || []).filter(w =&gt; w.id !== id);
+          state.customWords[state.unitId] = (state.customWords[state.unitId] || []).filter(w => w.id !== id);
           delete state.knownVocab[id];
           saveState();
           renderAll();
-          showToast(&#39;Đã xóa từ tự thêm&#39;);
+          showToast('Đã xóa từ tự thêm');
         });
       });
     }
 
     function renderGrammarSection() {
       const unit = getUnit();
-      document.getElementById(&#39;grammarUnitTitle&#39;).textContent = `Bài tập Ngữ pháp — ${unit.title}`;
-      document.getElementById(&#39;grammarTopicsLine&#39;).textContent = `Trọng tâm: ${unit.grammarFocus}`;
+      document.getElementById('grammarUnitTitle').textContent = `Bài tập Ngữ pháp — ${unit.title}`;
+      document.getElementById('grammarTopicsLine').textContent = `Trọng tâm: ${unit.grammarFocus}`;
 
-      const checkedCount = unit.grammar.filter(q =&gt; state.grammarChecked[q.id]).length;
+      const checkedCount = unit.grammar.filter(q => state.grammarChecked[q.id]).length;
       const correctCount = getUnitGrammarCorrectCount();
-      const banner = document.getElementById(&#39;grammarScoreBanner&#39;);
+      const banner = document.getElementById('grammarScoreBanner');
 
-      if (checkedCount &gt; 0) {
+      if (checkedCount > 0) {
         const isGreat = correctCount === unit.grammar.length;
         banner.className = `mt-4 p-3.5 rounded-xl border flex flex-wrap items-center justify-between gap-2 ${
-          isGreat ? &#39;bg-emerald-50 border-emerald-200 text-emerald-900&#39; : &#39;bg-indigo-50 border-indigo-200 text-indigo-900&#39;
+          isGreat ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-indigo-50 border-indigo-200 text-indigo-900'
         }`;
         banner.innerHTML = `
-          &lt;div class=&quot;text-sm font-medium&quot;&gt;
-            Kết quả Unit hiện tại: &lt;strong&gt;${correctCount} / ${unit.grammar.length} câu đúng&lt;/strong&gt; (đã chấm ${checkedCount}/${unit.grammar.length} câu)
-          &lt;/div&gt;
-          &lt;span class=&quot;text-xs font-bold px-2.5 py-1 rounded-full ${isGreat ? &#39;bg-emerald-600 text-white&#39; : &#39;bg-indigo-600 text-white&#39;}&quot;&gt;
+          <div class="text-sm font-medium">
+            Kết quả Unit hiện tại: <strong>${correctCount} / ${unit.grammar.length} câu đúng</strong> (đã chấm ${checkedCount}/${unit.grammar.length} câu)
+          </div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full ${isGreat ? 'bg-emerald-600 text-white' : 'bg-indigo-600 text-white'}">
             ${Math.round((correctCount / unit.grammar.length) * 100)}%
-          &lt;/span&gt;
+          </span>
         `;
       } else {
-        banner.classList.add(&#39;hidden&#39;);
+        banner.classList.add('hidden');
       }
 
-      const list = document.getElementById(&#39;grammarQuestionsList&#39;);
-      list.innerHTML = unit.grammar.map((q, idx) =&gt; {
-        const userVal = state.grammarAnswers[q.id] || &#39;&#39;;
+      const list = document.getElementById('grammarQuestionsList');
+      list.innerHTML = unit.grammar.map((q, idx) => {
+        const userVal = state.grammarAnswers[q.id] || '';
         const isChecked = Boolean(state.grammarChecked[q.id]);
-        const correct = isChecked &amp;&amp; isGrammarCorrect(q);
+        const correct = isChecked && isGrammarCorrect(q);
 
         return `
-          &lt;div class=&quot;bg-white rounded-2xl border ${
-            isChecked ? (correct ? &#39;border-emerald-300&#39; : &#39;border-rose-300&#39;) : &#39;border-slate-200&#39;
-          } p-4 sm:p-5 shadow-sm space-y-3&quot;&gt;
-            &lt;div class=&quot;flex items-start justify-between gap-3&quot;&gt;
-              &lt;div class=&quot;space-y-1&quot;&gt;
-                &lt;div class=&quot;flex items-center gap-2&quot;&gt;
-                  &lt;span class=&quot;text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700&quot;&gt;Câu ${idx + 1}&lt;/span&gt;
-                  &lt;span class=&quot;text-[11px] font-medium text-slate-400&quot;&gt;${q.type === &#39;mcq&#39; ? &#39;Trắc nghiệm&#39; : &#39;Điền dạng đúng&#39;}&lt;/span&gt;
-                &lt;/div&gt;
-                &lt;p class=&quot;text-sm sm:text-base font-semibold text-slate-900&quot;&gt;${escapeHtml(q.prompt)}&lt;/p&gt;
-              &lt;/div&gt;
-              &lt;button type=&quot;button&quot; data-check-q=&quot;${q.id}&quot;
-                class=&quot;shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg border border-indigo-200 text-indigo-700 hover:bg-indigo-50 transition-colors&quot;&gt;
+          <div class="bg-white rounded-2xl border ${
+            isChecked ? (correct ? 'border-emerald-300' : 'border-rose-300') : 'border-slate-200'
+          } p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">Câu ${idx + 1}</span>
+                  <span class="text-[11px] font-medium text-slate-400">${q.type === 'mcq' ? 'Trắc nghiệm' : 'Điền dạng đúng'}</span>
+                </div>
+                <p class="text-sm sm:text-base font-semibold text-slate-900">${escapeHtml(q.prompt)}</p>
+              </div>
+              <button type="button" data-check-q="${q.id}"
+                class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg border border-indigo-200 text-indigo-700 hover:bg-indigo-50 transition-colors">
                 Kiểm tra
-              &lt;/button&gt;
-            &lt;/div&gt;
+              </button>
+            </div>
 
-            ${q.type === &#39;mcq&#39; ? `
-              &lt;div class=&quot;grid grid-cols-1 sm:grid-cols-2 gap-2&quot;&gt;
-                ${q.options.map(opt =&gt; {
+            ${q.type === 'mcq' ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${q.options.map(opt => {
                   const selected = userVal === opt;
                   let cls = selected
-                    ? &#39;bg-indigo-50 border-indigo-500 text-indigo-900 font-semibold&#39;
-                    : &#39;bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300&#39;;
+                    ? 'bg-indigo-50 border-indigo-500 text-indigo-900 font-semibold'
+                    : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300';
                   if (isChecked) {
-                    if (opt === q.answer) cls = &#39;bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold&#39;;
-                    else if (selected) cls = &#39;bg-rose-50 border-rose-400 text-rose-800&#39;;
+                    if (opt === q.answer) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+                    else if (selected) cls = 'bg-rose-50 border-rose-400 text-rose-800';
                   }
                   return `
-                    &lt;button type=&quot;button&quot; data-mcq-q=&quot;${q.id}&quot; data-mcq-val=&quot;${escapeHtml(opt)}&quot;
-                      class=&quot;g-mcq-btn px-3.5 py-2.5 rounded-xl border text-left text-sm transition-all ${cls}&quot;&gt;
+                    <button type="button" data-mcq-q="${q.id}" data-mcq-val="${escapeHtml(opt)}"
+                      class="g-mcq-btn px-3.5 py-2.5 rounded-xl border text-left text-sm transition-all ${cls}">
                       ${escapeHtml(opt)}
-                    &lt;/button&gt;
+                    </button>
                   `;
-                }).join(&#39;&#39;)}
-              &lt;/div&gt;
+                }).join('')}
+              </div>
             ` : `
-              &lt;div class=&quot;flex items-center gap-2&quot;&gt;
-                &lt;input type=&quot;text&quot; data-fill-q=&quot;${q.id}&quot; value=&quot;${escapeHtml(userVal)}&quot; placeholder=&quot;Nhập đáp án của bạn...&quot;
-                  class=&quot;g-fill-input flex-1 px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500&quot; /&gt;
-              &lt;/div&gt;
+              <div class="flex items-center gap-2">
+                <input type="text" data-fill-q="${q.id}" value="${escapeHtml(userVal)}" placeholder="Nhập đáp án của bạn..."
+                  class="g-fill-input flex-1 px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
             `}
 
             ${isChecked ? `
-              &lt;div class=&quot;p-3 rounded-xl text-xs sm:text-sm ${
-                correct ? &#39;bg-emerald-50 text-emerald-900 border border-emerald-200&#39; : &#39;bg-rose-50 text-rose-900 border border-rose-200&#39;
-              }&quot;&gt;
-                &lt;div class=&quot;font-bold mb-0.5&quot;&gt;${correct ? &#39;Chính xác!&#39; : `Chưa đúng — Đáp án: ${escapeHtml(Array.isArray(q.answer) ? q.answer[0] : q.answer)}`}&lt;/div&gt;
-                &lt;div&gt;${escapeHtml(q.explain)}&lt;/div&gt;
-              &lt;/div&gt;
-            ` : &#39;&#39;}
-          &lt;/div&gt;
+              <div class="p-3 rounded-xl text-xs sm:text-sm ${
+                correct ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200'
+              }">
+                <div class="font-bold mb-0.5">${correct ? 'Chính xác!' : `Chưa đúng — Đáp án: ${escapeHtml(Array.isArray(q.answer) ? q.answer[0] : q.answer)}`}</div>
+                <div>${escapeHtml(q.explain)}</div>
+              </div>
+            ` : ''}
+          </div>
         `;
-      }).join(&#39;&#39;);
+      }).join('');
 
-      list.querySelectorAll(&#39;.g-mcq-btn&#39;).forEach(btn =&gt; {
-        btn.addEventListener(&#39;click&#39;, () =&gt; {
+      list.querySelectorAll('.g-mcq-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
           const qId = btn.dataset.mcqQ;
           state.grammarAnswers[qId] = btn.dataset.mcqVal;
           delete state.grammarChecked[qId];
@@ -1746,8 +1746,8 @@
         });
       });
 
-      list.querySelectorAll(&#39;.g-fill-input&#39;).forEach(inp =&gt; {
-        inp.addEventListener(&#39;input&#39;, () =&gt; {
+      list.querySelectorAll('.g-fill-input').forEach(inp => {
+        inp.addEventListener('input', () => {
           const qId = inp.dataset.fillQ;
           state.grammarAnswers[qId] = inp.value;
           if (state.grammarChecked[qId]) {
@@ -1757,8 +1757,8 @@
           }
           saveState();
         });
-        inp.addEventListener(&#39;keydown&#39;, e =&gt; {
-          if (e.key === &#39;Enter&#39;) {
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
             e.preventDefault();
             const qId = inp.dataset.fillQ;
             state.grammarChecked[qId] = true;
@@ -1768,8 +1768,8 @@
         });
       });
 
-      list.querySelectorAll(&#39;[data-check-q]&#39;).forEach(btn =&gt; {
-        btn.addEventListener(&#39;click&#39;, () =&gt; {
+      list.querySelectorAll('[data-check-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
           const qId = btn.dataset.checkQ;
           state.grammarChecked[qId] = true;
           saveState();
@@ -1782,95 +1782,95 @@
       renderGlobalStats();
       renderUnitSelector();
       renderModeTabs();
-      if (state.activeTab === &#39;vocab&#39;) renderVocabSection();
+      if (state.activeTab === 'vocab') renderVocabSection();
       else renderGrammarSection();
       lucide.createIcons();
     }
 
     // ===================== EVENT BINDINGS =====================
-    document.getElementById(&#39;tabVocabBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
-      state.activeTab = &#39;vocab&#39;;
+    document.getElementById('tabVocabBtn').addEventListener('click', () => {
+      state.activeTab = 'vocab';
       renderAll();
     });
 
-    document.getElementById(&#39;tabGrammarBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
-      state.activeTab = &#39;grammar&#39;;
+    document.getElementById('tabGrammarBtn').addEventListener('click', () => {
+      state.activeTab = 'grammar';
       renderAll();
     });
 
-    document.getElementById(&#39;vocabModeQuizBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
-      state.vocabSubMode = &#39;quiz&#39;;
+    document.getElementById('vocabModeQuizBtn').addEventListener('click', () => {
+      state.vocabSubMode = 'quiz';
       renderVocabSection();
       lucide.createIcons();
     });
 
-    document.getElementById(&#39;vocabModeListenWriteBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
-      state.vocabSubMode = &#39;listenWrite&#39;;
+    document.getElementById('vocabModeListenWriteBtn').addEventListener('click', () => {
+      state.vocabSubMode = 'listenWrite';
       if (!state.lwPool || state.lwPool.length === 0) initVocabListenWrite(false);
       renderVocabSection();
       lucide.createIcons();
     });
 
-    document.getElementById(&#39;vocabModeListBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
-      state.vocabSubMode = &#39;list&#39;;
+    document.getElementById('vocabModeListBtn').addEventListener('click', () => {
+      state.vocabSubMode = 'list';
       renderVocabSection();
       lucide.createIcons();
     });
 
-    document.getElementById(&#39;lwOnlyUnmasteredBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+    document.getElementById('lwOnlyUnmasteredBtn').addEventListener('click', () => {
       initVocabListenWrite(true);
       renderVocabListenWrite();
       lucide.createIcons();
     });
 
-    document.getElementById(&#39;lwRestartAllBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+    document.getElementById('lwRestartAllBtn').addEventListener('click', () => {
       initVocabListenWrite(false);
       renderVocabListenWrite();
       lucide.createIcons();
     });
 
-    document.getElementById(&#39;quizOnlyUnmasteredBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+    document.getElementById('quizOnlyUnmasteredBtn').addEventListener('click', () => {
       initVocabQuiz(true);
       renderVocabQuiz();
       lucide.createIcons();
     });
 
-    document.getElementById(&#39;quizRestartAllBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+    document.getElementById('quizRestartAllBtn').addEventListener('click', () => {
       initVocabQuiz(false);
       renderVocabQuiz();
       lucide.createIcons();
     });
 
-    document.querySelectorAll(&#39;.vfilter-btn&#39;).forEach(btn =&gt; {
-      btn.addEventListener(&#39;click&#39;, () =&gt; {
+    document.querySelectorAll('.vfilter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
         state.vocabFilter = btn.dataset.vfilter;
         renderVocabList();
         lucide.createIcons();
       });
     });
 
-    document.getElementById(&#39;markAllKnownBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
-      getUnitVocab().forEach(v =&gt; { state.knownVocab[v.id] = true; });
+    document.getElementById('markAllKnownBtn').addEventListener('click', () => {
+      getUnitVocab().forEach(v => { state.knownVocab[v.id] = true; });
       saveState();
       renderAll();
-      showToast(&#39;Đã đánh dấu thuộc toàn bộ từ của Unit này&#39;);
+      showToast('Đã đánh dấu thuộc toàn bộ từ của Unit này');
     });
 
-    document.getElementById(&#39;clearUnitKnownBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
-      getUnitVocab().forEach(v =&gt; { delete state.knownVocab[v.id]; });
+    document.getElementById('clearUnitKnownBtn').addEventListener('click', () => {
+      getUnitVocab().forEach(v => { delete state.knownVocab[v.id]; });
       saveState();
       renderAll();
-      showToast(&#39;Đã bỏ chọn toàn bộ từ của Unit này&#39;);
+      showToast('Đã bỏ chọn toàn bộ từ của Unit này');
     });
 
-    document.getElementById(&#39;addCustomWordForm&#39;).addEventListener(&#39;submit&#39;, e =&gt; {
+    document.getElementById('addCustomWordForm').addEventListener('submit', e => {
       e.preventDefault();
-      const wordEl = document.getElementById(&#39;customWordInput&#39;);
-      const meaningEl = document.getElementById(&#39;customMeaningInput&#39;);
+      const wordEl = document.getElementById('customWordInput');
+      const meaningEl = document.getElementById('customMeaningInput');
       const word = wordEl.value.trim();
       const meaning = meaningEl.value.trim();
       if (!word || !meaning) {
-        showToast(&#39;Vui lòng nhập đủ từ tiếng Anh và nghĩa tiếng Việt&#39;);
+        showToast('Vui lòng nhập đủ từ tiếng Anh và nghĩa tiếng Việt');
         return;
       }
       if (!state.customWords[state.unitId]) state.customWords[state.unitId] = [];
@@ -1878,46 +1878,46 @@
         id: `custom_${Date.now()}`,
         word,
         meaning,
-        example: `Use &quot;${word}&quot; in a sentence.`
+        example: `Use "${word}" in a sentence.`
       });
-      wordEl.value = &#39;&#39;;
-      meaningEl.value = &#39;&#39;;
+      wordEl.value = '';
+      meaningEl.value = '';
       saveState();
       renderAll();
-      showToast(`Đã thêm &quot;${word}&quot; vào Unit`);
+      showToast(`Đã thêm "${word}" vào Unit`);
     });
 
-    document.getElementById(&#39;checkAllGrammarBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
-      getUnit().grammar.forEach(q =&gt; { state.grammarChecked[q.id] = true; });
+    document.getElementById('checkAllGrammarBtn').addEventListener('click', () => {
+      getUnit().grammar.forEach(q => { state.grammarChecked[q.id] = true; });
       saveState();
       renderAll();
-      showToast(&#39;Đã chấm toàn bộ bài tập ngữ pháp của Unit&#39;);
+      showToast('Đã chấm toàn bộ bài tập ngữ pháp của Unit');
     });
 
-    document.getElementById(&#39;resetUnitGrammarBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
-      getUnit().grammar.forEach(q =&gt; {
+    document.getElementById('resetUnitGrammarBtn').addEventListener('click', () => {
+      getUnit().grammar.forEach(q => {
         delete state.grammarAnswers[q.id];
         delete state.grammarChecked[q.id];
       });
       saveState();
       renderAll();
-      showToast(&#39;Đã làm mới bài tập ngữ pháp của Unit&#39;);
+      showToast('Đã làm mới bài tập ngữ pháp của Unit');
     });
 
     // Reset modal
-    const resetModal = document.getElementById(&#39;resetModal&#39;);
-    document.getElementById(&#39;openResetModalBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; resetModal.classList.remove(&#39;hidden&#39;));
-    document.getElementById(&#39;cancelResetBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; resetModal.classList.add(&#39;hidden&#39;));
-    document.getElementById(&#39;confirmResetBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+    const resetModal = document.getElementById('resetModal');
+    document.getElementById('openResetModalBtn').addEventListener('click', () => resetModal.classList.remove('hidden'));
+    document.getElementById('cancelResetBtn').addEventListener('click', () => resetModal.classList.add('hidden'));
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
       state.knownVocab = {};
       state.grammarAnswers = {};
       state.grammarChecked = {};
       initVocabQuiz(false);
       initVocabListenWrite(false);
       saveState();
-      resetModal.classList.add(&#39;hidden&#39;);
+      resetModal.classList.add('hidden');
       renderAll();
-      showToast(&#39;Đã đặt lại toàn bộ tiến độ&#39;);
+      showToast('Đã đặt lại toàn bộ tiến độ');
     });
 
     // ===================== INIT =====================
@@ -1925,6 +1925,6 @@
     initVocabQuiz(false);
     initVocabListenWrite(false);
     renderAll();
-  &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+  </script>
+</body>
+</html>
