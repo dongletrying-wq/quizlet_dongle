@@ -134,7 +134,7 @@
 
     <main>
         <select id="categoryFilter" class="filter-select" onchange="filterCategory(this.value)">
-            <option value="ALL">Tất cả bài học (32 mục)</option>
+            <option value="ALL">Tất cả bài học (41 mục)</option>
             <option value="Phương vị & Nơi chốn">Phương vị & Nơi chốn (方位與地方)</option>
             <option value="Từ vựng Phần I">Từ vựng Phần I (Trường học & Phong cảnh)</option>
             <option value="Từ vựng Phần II">Từ vựng Phần II (Tiện ích & Đời sống)</option>
@@ -164,7 +164,7 @@
             </div>
             <div class="controls-bar">
                 <button class="ctrl-btn" onclick="prevCard()"><i class="fa-solid fa-arrow-left"></i></button>
-                <span id="cardProgress" style="font-weight: 800; font-size: 1.1rem;">1 / 32</span>
+                <span id="cardProgress" style="font-weight: 800; font-size: 1.1rem;">1 / 41</span>
                 <button class="ctrl-btn" onclick="nextCard()"><i class="fa-solid fa-arrow-right"></i></button>
             </div>
             <div style="text-align: center; margin-top: 1.2rem; color: var(--text-muted); font-size: 0.9rem;">
@@ -228,6 +228,7 @@
             { word: "找", pinyin: "zhǎo", type: "V", meaning: "tìm, gặp (ai đó)", note: "Hành động tìm kiếm hoặc đi gặp bạn", category: "Từ vựng Phần I", icon: "fa-magnifying-glass" },
             { word: "朋友", pinyin: "péngyǒu", type: "N", meaning: "bạn bè", note: "Người bạn", category: "Từ vựng Phần I", icon: "fa-user-group" },
             { word: "上課", pinyin: "shàngkè", type: "V-sep", meaning: "lên lớp, đi học", note: "Động từ ly hợp chỉ việc vào lớp học", category: "Từ vựng Phần I", icon: "fa-chalkboard-user" },
+            { word: "聽說", pinyin: "tīngshuō", type: "Phrases", meaning: "nghe nói", note: "Biểu thị thông tin nghe được từ người khác", category: "Từ vựng Phần I", icon: "fa-ear-listen" },
 
             // Vocabulary II
             { word: "近", pinyin: "jìn", type: "Vs", meaning: "gần", note: "Khoảng cách địa lý gần", category: "Từ vựng Phần II", icon: "fa-route" },
@@ -236,7 +237,15 @@
             { word: "在", pinyin: "zài", type: "Prep", meaning: "ở, tại (chỉ nơi chốn)", note: "Giới từ chỉ địa điểm diễn ra hành động (在+nơi chốn+V)", category: "Từ vựng Phần II", icon: "fa-location-crosshairs" },
             { word: "東西", pinyin: "dōngxī", type: "N", meaning: "đồ đạc, vật dụng", note: "Đồ vật, hàng hóa nói chung", category: "Từ vựng Phần II", icon: "fa-box-open" },
             { word: "商店", pinyin: "shāngdiàn", type: "N", meaning: "cửa hàng, tiệm", note: "Nơi buôn bán đồ đạc, nhu yếu phẩm", category: "Từ vựng Phần II", icon: "fa-store" },
-            { word: "吃飯", pinyin: "chīfàn", type: "V-sep", meaning: "ăn cơm, ăn uống", note: "Động từ ly hợp chỉ hoạt động ăn bữa ăn", category: "Từ vựng Phần II", icon: "fa-bowl-rice" }
+            { word: "吃飯", pinyin: "chīfàn", type: "V-sep", meaning: "ăn cơm, ăn uống", note: "Động từ ly hợp chỉ hoạt động ăn bữa ăn", category: "Từ vựng Phần II", icon: "fa-bowl-rice" },
+            { word: "宿舍", pinyin: "sùshè", type: "N", meaning: "ký túc xá", note: "Nơi ở dành cho học sinh, sinh viên", category: "Từ vựng Phần II", icon: "fa-bed" },
+            { word: "樓", pinyin: "lóu", type: "N", meaning: "tầng, lầu", note: "Tầng của tòa nhà (ví dụ: 一樓, 二樓)", category: "Từ vựng Phần II", icon: "fa-layer-group" },
+            { word: "棟", pinyin: "dòng", type: "M", meaning: "tòa", note: "Lượng từ dùng cho tòa nhà (ví dụ: 一棟大樓)", category: "Từ vựng Phần II", icon: "fa-city" },
+            { word: "大樓", pinyin: "dàlóu", type: "N", meaning: "tòa nhà cao tầng, tòa nhà", note: "Tòa nhà lớn nhiều tầng", category: "Từ vựng Phần II", icon: "fa-building" },
+            { word: "圖書館", pinyin: "túshūguǎn", type: "N", meaning: "thư viện", note: "Nơi lưu giữ và đọc sách, tài liệu", category: "Từ vựng Phần II", icon: "fa-book-open-reader" },
+            { word: "旁邊", pinyin: "pángbiān", type: "N", meaning: "bên cạnh", note: "Phương vị ở kế bên, bên cạnh", category: "Từ vựng Phần II", icon: "fa-arrows-left-right" },
+            { word: "教室", pinyin: "jiàoshì", type: "N", meaning: "phòng học, lớp học", note: "Phòng dành cho việc giảng dạy và học tập", category: "Từ vựng Phần II", icon: "fa-chalkboard" },
+            { word: "游泳池", pinyin: "yóuyǒngchí", type: "N", meaning: "hồ bơi, bể bơi", note: "Khu vực bơi lội", category: "Từ vựng Phần II", icon: "fa-person-swimming" }
         ];
 
         let dataset = [...rawVocabulary];
