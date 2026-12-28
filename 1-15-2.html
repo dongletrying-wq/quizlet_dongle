@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Từ Vựng Đương Đại Trung Văn 2 (Bài 1 - Bài 15) - Flashcard, Anki & Game</title>
-    <!-- Fonts: Noto Serif TC for Traditional Chinese & Plus Jakarta Sans for UI/Vietnamese -->
+    <title>Đương Đại Trung Văn 2 (Bài 1 - 15) · Ngữ Pháp & Từ Vựng</title>
+    <!-- Fonts: Noto Serif TC for Traditional Chinese & Plus Jakarta Sans for UI/Vietnamese/Pinyin -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@
             --warning: #d97706;
             --radius-lg: 20px;
             --radius-md: 12px;
-            --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+            --shadow-md: 0 10px 25px rgba(13, 148, 136, 0.08);
             --font-kai: 'DFKai-SB', 'BiauKai', 'KaiTi', 'STKaiti', 'Noto Serif TC', serif;
         }
 
@@ -33,10 +33,15 @@
         body { background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
 
         header { background: var(--card-bg); border-bottom: 1px solid var(--border-color); padding: 0.9rem 1.25rem; }
-        .header-inner { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .header-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
         .logo { font-weight: 800; font-size: 1.15rem; color: var(--primary); display: flex; align-items: center; gap: 10px; }
         .logo span { font-family: var(--font-kai); font-weight: normal; }
         .badge-lesson { background: var(--primary-light); color: var(--primary); padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; }
+
+        /* Top Mode Switcher: Grammar vs Vocabulary */
+        .mode-switch { display: inline-flex; background: #f1f5f9; border-radius: 999px; padding: 4px; gap: 4px; }
+        .mode-btn { border: none; background: transparent; padding: 7px 14px; border-radius: 999px; font-weight: 800; font-size: 0.84rem; color: var(--text-muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s; }
+        .mode-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12); }
 
         /* Lesson Switcher Bar */
         .lesson-bar { display: flex; gap: 6px; padding: 0.65rem 1rem; background: #f1f5f9; border-bottom: 1px solid var(--border-color); overflow-x: auto; scrollbar-width: thin; }
@@ -49,12 +54,12 @@
         .tab-btn:hover { background: var(--primary-light); color: var(--primary); }
         .tab-btn.active { background: var(--primary); color: #fff; }
 
-        main { flex: 1; max-width: 900px; width: 100%; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+        main { flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
         .view-panel { display: none; }
         .view-panel.active { display: block; }
 
         .toolbar-row { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 1rem; }
-        .filter-select { padding: 10px 16px; border-radius: 14px; border: 1.5px solid var(--border-color); background: var(--card-bg); font-weight: 700; outline: none; cursor: pointer; color: var(--text-main); flex: 1; min-width: 240px; max-width: 480px; font-size: 0.9rem; }
+        .filter-select { padding: 10px 16px; border-radius: 14px; border: 1.5px solid var(--border-color); background: var(--card-bg); font-weight: 700; outline: none; cursor: pointer; color: var(--text-main); flex: 1; min-width: 240px; max-width: 520px; font-size: 0.9rem; }
 
         .voice-check-btn { padding: 9px 14px; border-radius: 14px; border: 1.5px solid rgba(13, 148, 136, 0.25); background: var(--primary-light); color: var(--primary); font-weight: 700; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: 0.2s; }
         .voice-check-btn:hover { opacity: 0.9; }
@@ -67,45 +72,72 @@
         .voice-test-link { background: none; border: none; color: var(--primary); font-weight: 800; font-size: 0.82rem; cursor: pointer; text-decoration: underline; }
 
         /* 3D Flashcard */
-        .flashcard-wrapper { perspective: 1100px; width: 100%; height: 390px; margin-bottom: 1.25rem; }
-        .flashcard { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); cursor: pointer; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+        .flashcard-wrapper { perspective: 1100px; width: 100%; min-height: 410px; margin-bottom: 1.25rem; }
+        .flashcard { width: 100%; min-height: 410px; position: relative; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); cursor: pointer; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
         .flashcard.flipped { transform: rotateY(180deg); }
         .card-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius-lg); background: var(--card-bg); border: 1px solid var(--border-color); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1.8rem; text-align: center; }
-        .card-back { transform: rotateY(180deg); background: #fcfdfd; }
+        .card-back { transform: rotateY(180deg); background: #fcfdfd; justify-content: flex-start; padding-top: 3.4rem; overflow-y: auto; }
+        .card-back.vocab-back { justify-content: center; padding-top: 1.8rem; }
         .card-tag { position: absolute; top: 16px; left: 20px; font-size: 0.76rem; font-weight: 800; color: var(--primary); background: var(--primary-light); padding: 5px 12px; border-radius: 999px; }
         .flip-hint { position: absolute; top: 16px; right: 20px; font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
-        .card-hanzi { font-family: var(--font-kai); font-size: 4.1rem; color: #0f172a; margin-bottom: 0.25rem; line-height: 1.2; letter-spacing: 2px; }
-        .card-pinyin { font-size: 1.35rem; font-weight: 700; color: #d97706; margin-bottom: 0.7rem; }
-        .card-meaning { font-size: 1.9rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem; }
-        .card-lesson-note { font-size: 0.95rem; color: var(--text-muted); font-weight: 600; }
+
+        .grammar-title { font-size: 1.45rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.6rem; }
+        .formula-box { background: var(--primary-light); border: 1.5px dashed rgba(13, 148, 136, 0.35); color: var(--primary); font-weight: 800; font-size: 1rem; padding: 0.7rem 1.15rem; border-radius: var(--radius-md); margin-bottom: 0.95rem; max-width: 96%; }
+        .sample-hanzi { font-family: var(--font-kai); font-size: 2.05rem; color: #0f172a; margin-bottom: 0.25rem; line-height: 1.3; }
+        .sample-pinyin { font-size: 1rem; font-weight: 700; color: #b45309; margin-bottom: 0.2rem; }
+        .sample-vi { font-size: 0.96rem; color: var(--text-muted); font-weight: 600; margin-bottom: 0.75rem; }
+
+        .vocab-hanzi { font-family: var(--font-kai); font-size: 4.1rem; color: #0f172a; margin-bottom: 0.25rem; line-height: 1.2; letter-spacing: 2px; }
+        .vocab-pinyin { font-size: 1.35rem; font-weight: 700; color: #d97706; margin-bottom: 0.7rem; }
+        .vocab-meaning { font-size: 1.9rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem; }
+        .vocab-note { font-size: 0.95rem; color: var(--text-muted); font-weight: 600; }
+
+        .rule-text { font-size: 0.96rem; color: var(--text-main); line-height: 1.55; text-align: left; width: 100%; margin-bottom: 0.85rem; }
+        .example-list { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 0.55rem; }
+        .example-item { background: #f8fafc; border: 1px solid var(--border-color); border-radius: 10px; padding: 0.65rem 0.9rem; }
+        .example-item .zh { font-family: var(--font-kai); font-size: 1.22rem; font-weight: 700; color: #0f172a; }
+        .example-item .py { font-size: 0.85rem; font-weight: 700; color: #b45309; }
+        .example-item .vi { font-size: 0.86rem; color: var(--text-muted); }
 
         .controls-bar { display: flex; justify-content: space-between; align-items: center; }
         .ctrl-btn { background: var(--card-bg); border: 1px solid var(--border-color); width: 44px; height: 44px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; display: inline-flex; align-items: center; justify-content: center; color: var(--text-main); transition: 0.2s; }
         .ctrl-btn:hover { background: var(--primary-light); color: var(--primary); }
 
-        /* Quiz & Spell */
-        .panel-card { background: var(--card-bg); padding: 1.8rem 1.35rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-md); text-align: center; }
+        /* Quiz & Anki */
+        .panel-card { background: var(--card-bg); padding: 1.7rem 1.35rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-md); text-align: center; }
         .anki-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.05rem; font-weight: 800; font-size: 0.86rem; flex-wrap: wrap; gap: 8px; }
         .stat-pill { padding: 5px 12px; border-radius: 12px; }
         .stat-mastered { color: var(--success); background: rgba(22, 163, 74, 0.12); }
         .stat-left { color: var(--warning); background: rgba(217, 119, 6, 0.12); }
         .review-badge { background: #fef3c7; color: #b45309; padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 0.76rem; margin-left: 6px; }
 
-        /* Quiz Mode Sub-nav */
         .sub-nav { display: flex; justify-content: center; background: #f1f5f9; border-radius: 12px; padding: 4px; margin-bottom: 1.25rem; }
         .sub-btn { flex: 1; border: none; background: transparent; padding: 10px 14px; font-weight: 700; font-size: 0.92rem; border-radius: 9px; cursor: pointer; color: var(--text-muted); transition: 0.2s; text-align: center; }
         .sub-btn.active { background: #fff; color: var(--primary); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06); }
 
+        .q-prompt { font-size: 1.15rem; font-weight: 800; color: var(--text-main); margin: 0.7rem 0 0.35rem; text-align: center; }
+        .q-sub { font-size: 0.92rem; color: var(--text-muted); text-align: center; margin-bottom: 1.15rem; }
         .hanzi-display { font-family: var(--font-kai); font-size: 4.5rem; font-weight: normal; color: #0f172a; margin: 0.6rem 0 0.8rem; line-height: 1.2; }
         .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1rem; }
-        .option-btn { padding: 1rem; border: 2px solid var(--border-color); border-radius: var(--radius-md); background: #fff; font-weight: 700; cursor: pointer; text-align: center; font-size: 1.05rem; color: var(--text-main); transition: 0.2s; }
+        .option-btn { padding: 0.95rem 1rem; border: 2px solid var(--border-color); border-radius: var(--radius-md); background: #fff; font-weight: 700; cursor: pointer; text-align: left; font-size: 0.95rem; color: var(--text-main); transition: 0.2s; line-height: 1.4; }
+        .option-btn.centered { text-align: center; font-size: 1.05rem; }
         .option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
         .option-btn:disabled { cursor: default; }
 
-        .btn-primary { background: var(--primary); color: #fff; border: none; padding: 0.75rem 1.4rem; border-radius: var(--radius-md); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 0.94rem; transition: 0.2s; }
+        .btn-primary { background: var(--primary); color: #fff; border: none; padding: 0.72rem 1.35rem; border-radius: var(--radius-md); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 0.92rem; transition: 0.2s; }
         .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
         .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-        .btn-ghost { background: #f1f5f9; color: var(--text-main); border: 1px solid var(--border-color); padding: 0.72rem 1.15rem; border-radius: var(--radius-md); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; }
+        .btn-ghost { background: #f1f5f9; color: var(--text-main); border: 1px solid var(--border-color); padding: 0.7rem 1.15rem; border-radius: var(--radius-md); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; }
+        .btn-ghost:hover { background: #e2e8f0; }
+
+        /* Sentence Builder Game */
+        .builder-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.95rem; flex-wrap: wrap; gap: 8px; }
+        .answer-slot { min-height: 74px; border: 2px dashed #cbd5e1; background: #f8fafc; border-radius: var(--radius-md); padding: 0.8rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 1rem; }
+        .bank-slot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 1.15rem; }
+        .tile-btn { border: 1.5px solid var(--border-color); background: #fff; color: var(--text-main); padding: 8px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: 0.15s; }
+        .tile-btn.hanzi-tile { font-family: var(--font-kai); font-size: 1.32rem; }
+        .tile-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+        .tile-btn:disabled { opacity: 0.35; cursor: default; }
 
         /* Match Game */
         .match-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
@@ -119,11 +151,13 @@
         .input-box input { flex: 1; padding: 0.85rem 1.1rem; border: 2px solid var(--border-color); border-radius: var(--radius-md); font-size: 1.1rem; outline: none; }
         .input-box input:focus { border-color: var(--primary); }
         .input-box input:disabled { background: #f1f5f9; }
-        .feedback-box { margin-top: 1.1rem; padding: 0.85rem 1rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.96rem; line-height: 1.5; display: none; }
+        .feedback-box { margin-top: 1.1rem; padding: 0.85rem 1rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.93rem; line-height: 1.5; display: none; text-align: left; }
 
         @media (max-width: 640px) {
             .options-grid { grid-template-columns: 1fr; }
-            .card-hanzi, .hanzi-display { font-size: 3.3rem; }
+            .flashcard-wrapper, .flashcard { min-height: 465px; }
+            .sample-hanzi { font-size: 1.75rem; }
+            .vocab-hanzi, .hanzi-display { font-size: 3.3rem; }
             .input-box { flex-direction: column; }
         }
     </style>
@@ -132,25 +166,30 @@
     <header>
         <div class="header-inner">
             <div class="logo">
-                <i class="fa-solid fa-book-open"></i>
-                <span id="headerTitle">Đương Đại Trung Văn 2 · Bài 1: 請問，到師大怎麼走？</span>
+                <i class="fa-solid fa-layer-group"></i>
+                <span id="headerTitle">Đương Đại 2 · Bài 1: 請問，到師大怎麼走？</span>
             </div>
-            <span class="badge-lesson" id="headerCount">0 từ</span>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <div class="mode-switch" role="tablist" aria-label="Chuyển đổi Ngữ pháp và Từ vựng">
+                    <button type="button" class="mode-btn active" id="modeBtnGrammar" onclick="setAppMode('grammar')">
+                        <i class="fa-solid fa-layer-group"></i> Ngữ Pháp
+                    </button>
+                    <button type="button" class="mode-btn" id="modeBtnVocab" onclick="setAppMode('vocab')">
+                        <i class="fa-solid fa-book-open"></i> Từ Vựng
+                    </button>
+                </div>
+                <span class="badge-lesson" id="headerCount">5 điểm</span>
+            </div>
         </div>
     </header>
 
     <div class="lesson-bar" id="lessonBar" role="navigation" aria-label="Chọn bài học"></div>
 
-    <nav class="nav-tabs">
-        <button type="button" class="tab-btn active" onclick="switchTab('flashcard', this)"><i class="fa-solid fa-clone"></i> Thẻ Ghi Nhớ 3D</button>
-        <button type="button" class="tab-btn" onclick="switchTab('quiz', this)"><i class="fa-solid fa-circle-question"></i> Trắc Nghiệm Anki</button>
-        <button type="button" class="tab-btn" onclick="switchTab('match', this)"><i class="fa-solid fa-puzzle-piece"></i> Ghép Cặp</button>
-        <button type="button" class="tab-btn" onclick="switchTab('spell', this)"><i class="fa-solid fa-headphones"></i> Nghe & Viết Anki</button>
-    </nav>
+    <nav class="nav-tabs" id="navTabs"></nav>
 
     <main>
         <div class="toolbar-row">
-            <select id="sectionFilter" class="filter-select" onchange="applySectionFilter(this.value)"></select>
+            <select id="itemFilter" class="filter-select" onchange="applyFilter(this.value)"></select>
             <button type="button" class="voice-check-btn" onclick="toggleVoiceCheck()" title="Kiểm tra giọng đọc tiếng Trung trên thiết bị">
                 <i class="fa-solid fa-microphone-lines"></i> Kiểm tra giọng zh
             </button>
@@ -158,46 +197,100 @@
 
         <div id="voiceStatusBox" class="voice-status-box" aria-live="polite"></div>
 
-        <!-- 1. Flashcards -->
-        <div id="flashcard-view" class="view-panel active">
+        <!-- ==================== GRAMMAR PANELS ==================== -->
+        <div id="g-flashcard-view" class="view-panel active">
             <div class="flashcard-wrapper">
-                <div class="flashcard" id="mainCard" onclick="flipCard()">
+                <div class="flashcard" id="gCard" onclick="flipGrammarCard()">
                     <div class="card-face">
-                        <span class="card-tag" id="cardTag"></span>
-                        <span class="flip-hint">Chạm hoặc Space để lật</span>
-                        <div class="card-hanzi" id="cardHanzi"></div>
-                        <div class="card-pinyin" id="cardPinyin"></div>
-                        <button type="button" class="ctrl-btn" onclick="speakCurrent(event)" title="Phát âm">
+                        <span class="card-tag" id="gFrontTag"></span>
+                        <span class="flip-hint">Chạm hoặc bấm Space để lật</span>
+                        <div class="grammar-title" id="gFrontTitle"></div>
+                        <div class="formula-box" id="gFrontFormula"></div>
+                        <div class="sample-hanzi" id="gSampleZh"></div>
+                        <div class="sample-pinyin" id="gSamplePy"></div>
+                        <div class="sample-vi" id="gSampleVi"></div>
+                        <button type="button" class="ctrl-btn" onclick="speakGrammarSample(event)" title="Nghe câu ví dụ">
                             <i class="fa-solid fa-volume-high"></i>
                         </button>
                     </div>
                     <div class="card-face card-back">
-                        <span class="card-tag">Nghĩa tiếng Việt & Phiên âm</span>
+                        <span class="card-tag">Quy tắc & Ví dụ</span>
                         <span class="flip-hint">Chạm để quay lại</span>
-                        <div class="card-pinyin" id="cardPinyinBack" style="margin-bottom:0.35rem;"></div>
-                        <div class="card-meaning" id="cardMeaning"></div>
-                        <div class="card-lesson-note" id="cardLessonNote"></div>
+                        <p class="rule-text" id="gBackRule"></p>
+                        <div class="example-list" id="gBackExamples"></div>
                     </div>
                 </div>
             </div>
             <div class="controls-bar">
-                <button type="button" class="ctrl-btn" onclick="prevCard()" title="Thẻ trước"><i class="fa-solid fa-arrow-left"></i></button>
-                <span id="cardProgress" style="font-weight: 800; font-size: 1rem;">1 / 1</span>
-                <button type="button" class="ctrl-btn" onclick="nextCard()" title="Thẻ tiếp"><i class="fa-solid fa-arrow-right"></i></button>
+                <button type="button" class="ctrl-btn" onclick="prevGrammarCard()" title="Thẻ trước"><i class="fa-solid fa-arrow-left"></i></button>
+                <span id="gProgress" style="font-weight: 800; font-size: 1rem;">1 / 5</span>
+                <button type="button" class="ctrl-btn" onclick="nextGrammarCard()" title="Thẻ tiếp"><i class="fa-solid fa-arrow-right"></i></button>
             </div>
         </div>
 
-        <!-- 2. Quiz Anki -->
-        <div id="quiz-view" class="view-panel">
+        <div id="g-quiz-view" class="view-panel">
+            <div class="panel-card" id="gQuizBox"></div>
+        </div>
+
+        <div id="g-builder-view" class="view-panel">
+            <div class="panel-card">
+                <div class="builder-top">
+                    <div style="font-weight: 800; color: var(--primary);">
+                        Câu <span id="bIndex">1</span> / <span id="bTotal">1</span> · Thời gian: <span id="bTimer">0.0</span>s
+                    </div>
+                    <button type="button" class="btn-ghost" onclick="resetBuilder()"><i class="fa-solid fa-rotate-right"></i> Chơi lại</button>
+                </div>
+                <div class="q-prompt" id="bTargetVi"></div>
+                <div class="q-sub" id="bHintRule"></div>
+                <div class="answer-slot" id="answerSlot"></div>
+                <div class="bank-slot" id="bankSlot"></div>
+                <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                    <button type="button" class="btn-ghost" onclick="clearAnswerSlot()"><i class="fa-solid fa-eraser"></i> Xóa hết</button>
+                    <button type="button" class="btn-primary" id="btnCheckBuild" onclick="checkBuildSentence()"><i class="fa-solid fa-check"></i> Kiểm tra câu</button>
+                    <button type="button" class="btn-primary" id="btnNextBuild" style="display:none;" onclick="nextBuildSentence()">Câu tiếp theo <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="feedback-box" id="buildFeedback"></div>
+            </div>
+        </div>
+
+        <!-- ==================== VOCABULARY PANELS ==================== -->
+        <div id="v-flashcard-view" class="view-panel">
+            <div class="flashcard-wrapper">
+                <div class="flashcard" id="vCard" onclick="flipVocabCard()">
+                    <div class="card-face">
+                        <span class="card-tag" id="vCardTag"></span>
+                        <span class="flip-hint">Chạm hoặc Space để lật</span>
+                        <div class="vocab-hanzi" id="vCardHanzi"></div>
+                        <div class="vocab-pinyin" id="vCardPinyin"></div>
+                        <button type="button" class="ctrl-btn" onclick="speakVocabCurrent(event)" title="Phát âm">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+                    <div class="card-face card-back vocab-back">
+                        <span class="card-tag">Nghĩa tiếng Việt & Phiên âm</span>
+                        <span class="flip-hint">Chạm để quay lại</span>
+                        <div class="vocab-pinyin" id="vCardPinyinBack" style="margin-bottom:0.35rem;"></div>
+                        <div class="vocab-meaning" id="vCardMeaning"></div>
+                        <div class="vocab-note" id="vCardLessonNote"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="controls-bar">
+                <button type="button" class="ctrl-btn" onclick="prevVocabCard()" title="Thẻ trước"><i class="fa-solid fa-arrow-left"></i></button>
+                <span id="vCardProgress" style="font-weight: 800; font-size: 1rem;">1 / 1</span>
+                <button type="button" class="ctrl-btn" onclick="nextVocabCard()" title="Thẻ tiếp"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <div id="v-quiz-view" class="view-panel">
             <div class="sub-nav">
-                <button type="button" class="sub-btn active" id="btnQuizPinyin" onclick="setQuizMode('pinyin')">Chữ Hán → Pinyin</button>
-                <button type="button" class="sub-btn" id="btnQuizMeaning" onclick="setQuizMode('meaning')">Chữ Hán → Nghĩa tiếng Việt</button>
+                <button type="button" class="sub-btn active" id="btnVQuizPinyin" onclick="setVQuizMode('pinyin')">Chữ Hán → Pinyin</button>
+                <button type="button" class="sub-btn" id="btnVQuizMeaning" onclick="setVQuizMode('meaning')">Chữ Hán → Nghĩa tiếng Việt</button>
             </div>
-            <div class="panel-card" id="quizBox"></div>
+            <div class="panel-card" id="vQuizBox"></div>
         </div>
 
-        <!-- 3. Match Game -->
-        <div id="match-view" class="view-panel">
+        <div id="v-match-view" class="view-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:8px;">
                 <div style="font-weight:800; color:var(--primary); font-size:1.05rem;">Thời gian: <span id="matchTimer">0.0</span>s</div>
                 <button type="button" class="btn-ghost" onclick="startMatch()"><i class="fa-solid fa-rotate-right"></i> Chơi lại</button>
@@ -205,14 +298,182 @@
             <div class="match-grid" id="matchGrid"></div>
         </div>
 
-        <!-- 4. Listen & Spell Anki -->
-        <div id="spell-view" class="view-panel">
-            <div class="panel-card" id="spellBox"></div>
+        <div id="v-spell-view" class="view-panel">
+            <div class="panel-card" id="vSpellBox"></div>
         </div>
     </main>
 
     <script>
-        const ALL_LESSONS = [
+        // ==================== DATA: GRAMMAR (15 LESSONS) ====================
+        const GRAMMAR_LESSONS = [
+            {
+                id: "1", title: "Bài 1: 請問，到師大怎麼走？", vi: "Xin hỏi đi Đại học Sư phạm như thế nào?", color: "#0d9488", hover: "#0f766e",
+                points: [
+                    { id: "1-1", title: "從 (cóng) … 往 (wǎng) …", formula: "從 + Điểm xuất phát + 往 + Hướng + V", zh: "從這裡往前走。", py: "Cóng zhèlǐ wǎng qián zǒu.", vi: "Từ đây đi thẳng về phía trước.", rule: "Chỉ phương hướng di chuyển từ điểm xuất phát đến hướng đích.", ex: [{ zh: "從郵局往右轉。", py: "Cóng yóujú wǎng yòu zhuǎn.", vi: "Từ bưu điện rẽ phải." }], tiles: ["從這裡", "往", "前", "走。"], answer: "從這裡往前走。", hint: "從 + điểm đầu + 往 + hướng + V", wrong: ["往這裡從前走。", "從這裡走往前。", "這裡從往前走。"] },
+                    { id: "1-2", title: "V-起來 (qǐlái): Đưa ra nhận xét chủ quan", formula: "Chủ đề + V-起來 + Vs", zh: "這家麵店聽起來不錯。", py: "Zhè jiā miàndiàn tīng qǐlái búcuò.", vi: "Quán mì này nghe có vẻ ngon.", rule: "Đưa ra đánh giá chủ quan qua giác quan: 聽起來 (nghe có vẻ), 看起來 (trông có vẻ).", ex: [{ zh: "這個地圖看起來很好用。", py: "Zhè ge dìtú kàn qǐlái hěn hǎoyòng.", vi: "Bản đồ này trông rất dễ dùng." }], tiles: ["這家店", "聽起來", "很", "不錯。"], answer: "這家店聽起來不錯。", hint: "聽起來 + Vs", wrong: ["這家店起來聽不錯。", "這家店聽不錯起來。", "聽起來這家店不錯很。"] },
+                    { id: "1-3", title: "V + 著 (zhe): Trạng thái đang tiếp diễn", formula: "S + V + 著 + (O)", zh: "他背著一個背包。", py: "Tā bēi zhe yí ge bēibāo.", vi: "Anh ấy đang đeo một chiếc ba lô.", rule: "Biểu thị hành động hoặc trạng thái đang tiếp diễn, duy trì.", ex: [{ zh: "她穿著紅色的衣服。", py: "Tā chuān zhe hóngsè de yīfu.", vi: "Cô ấy đang mặc áo màu đỏ." }], tiles: ["他", "背著", "一個", "背包。"], answer: "他背著一個背包。", hint: "V + 著 + O", wrong: ["他背一個著背包。", "他著背一個背包。", "一個背包他著背。"] },
+                    { id: "1-4", title: "一邊 (yìbiān) … 一邊 (yìbiān) …", formula: "S + 一邊 + V1，一邊 + V2", zh: "他一邊走一邊看地圖。", py: "Tā yìbiān zǒu yìbiān kàn dìtú.", vi: "Anh ấy vừa đi vừa xem bản đồ.", rule: "Diễn tả hai hành động diễn ra đồng thời.", ex: [{ zh: "我們一邊吃飯一邊聊天。", py: "Wǒmen yìbiān chīfàn yìbiān liáotiān.", vi: "Chúng tôi vừa ăn cơm vừa nói chuyện." }], tiles: ["他", "一邊走", "一邊", "看地圖。"], answer: "他一邊走一邊看地圖。", hint: "一邊 V1 一邊 V2", wrong: ["他走一邊看地圖一邊。", "一邊他走看地圖一邊。", "他一邊看一邊走地圖。"] },
+                    { id: "1-5", title: "離 (lí) …: Khoảng cách giữa hai địa điểm", formula: "A + 離 + B + (很近 / 很遠 / Khoảng cách)", zh: "師大離這裡不遠。", py: "Shīdà lí zhèlǐ bù yuǎn.", vi: "Đại học Sư phạm cách đây không xa.", rule: "Biểu thị khoảng cách giữa hai địa điểm A và B.", ex: [{ zh: "超商離郵局很近。", py: "Chāoshāng lí yóujú hěn jìn.", vi: "Cửa hàng tiện lợi cách bưu điện rất gần." }], tiles: ["師大", "離", "這裡", "不遠。"], answer: "師大離這裡不遠。", hint: "A 離 B + tính từ khoảng cách", wrong: ["師大這裡離不遠。", "離師大這裡不遠。", "師大離不遠這裡。"] }
+                ]
+            },
+            {
+                id: "2", title: "Bài 2: 還是坐捷運吧！", vi: "Hay là đi tàu điện ngầm đi!", color: "#0284c7", hover: "#0369a1",
+                points: [
+                    { id: "2-1", title: "一點也不 (yìdiǎn yě bù) + V/Vs", formula: "S + 一點也不 + V / Vs", zh: "這條路線一點也不複雜。", py: "Zhè tiáo lùxiàn yìdiǎn yě bù fùzá.", vi: "Tuyến đường này một chút cũng không phức tạp.", rule: "Phủ định nhấn mạnh ('một chút cũng không...').", ex: [{ zh: "搭船一點也不累。", py: "Dā chuán yìdiǎn yě bú lèi.", vi: "Đi tàu thủy một chút cũng không mệt." }], tiles: ["這條路線", "一點也", "不", "複雜。"], answer: "這條路線一點也不複雜。", hint: "一點也 + 不 + Vs", wrong: ["這條路線不一點也複雜。", "一點也這條路線不複雜。", "這條路線一點複雜也不。"] },
+                    { id: "2-2", title: "還是 (háishi) … 吧 (ba)!", formula: "S + 還是 + VP + 吧！", zh: "我們還是坐捷運吧！", py: "Wǒmen háishi zuò jiéyùn ba!", vi: "Chúng ta hay là đi MRT đi!", rule: "Đưa ra lời khuyên hoặc lựa chọn tốt nhất trong hoàn cảnh hiện tại.", ex: [{ zh: "時間不夠了，還是搭計程車吧。", py: "Shíjiān bú gòu le, háishi dā jìchéngchē ba.", vi: "Không đủ thời gian rồi, hay là đi taxi đi." }], tiles: ["我們", "還是", "坐捷運", "吧！"], answer: "我們還是坐捷運吧！", hint: "還是 ... 吧！", wrong: ["我們吧還是坐捷運！", "還是吧我們坐捷運！", "我們坐捷運還是嗎！"] },
+                    { id: "2-3", title: "一點 (yìdiǎn) dùng làm trạng ngữ", formula: "一點 + Vs (hoặc V + 一點)", zh: "我們早一點出門吧。", py: "Wǒmen zǎo yìdiǎn chūmén ba.", vi: "Chúng ta ra ngoài sớm hơn một chút đi.", rule: "Biểu thị mức độ nhẹ hơn, thêm một chút.", ex: [{ zh: "你說慢一點。", py: "Nǐ shuō màn yìdiǎn.", vi: "Bạn nói chậm hơn một chút." }], tiles: ["我們", "早一點", "出門", "吧。"], answer: "我們早一點出門吧。", hint: "早 + 一點 + VP", wrong: ["我們一點早出門吧。", "我們出門早吧一點。", "早我們一點出門吧。"] },
+                    { id: "2-4", title: "Lặp lại tính từ hai âm tiết (AABB)", formula: "A + A + B + B + (地) + V", zh: "他好好地準備考試。", py: "Tā hǎohāo de zhǔnbèi kǎoshì.", vi: "Anh ấy chuẩn bị kỳ thi thật tử tế.", rule: "Nhấn mạnh trạng thái, cảm giác sinh động hơn (高高興興, 輕輕鬆鬆).", ex: [{ zh: "我們輕輕鬆鬆地旅行。", py: "Wǒmen qīngqīngsōngsōng de lǚxíng.", vi: "Chúng tôi đi du lịch nhẹ nhàng thoải mái." }], tiles: ["我們", "好好地", "玩", "吧。"], answer: "我們好好地玩吧。", hint: "好好地 + V", wrong: ["我們好地好玩吧。", "好好我們地玩吧。", "我們玩好好地吧。"] },
+                    { id: "2-5", title: "不太 (bú tài): Không... lắm", formula: "S + 不太 + Vs / V", zh: "我不太喜歡搭巴士。", py: "Wǒ bú tài xǐhuan dā bāshì.", vi: "Tôi không thích đi xe buýt lắm.", rule: "Giảm nhẹ sắc thái phủ định ('không... lắm').", ex: [{ zh: "今天交通不太方便。", py: "Jīntiān jiāotōng bú tài fāngbiàn.", vi: "Hôm nay giao thông không thuận tiện lắm." }], tiles: ["我", "不太", "喜歡", "轉機。"], answer: "我不太喜歡轉機。", hint: "不太 + V", wrong: ["我太不喜歡轉機。", "不太我喜歡轉機。", "我喜歡不太轉機。"] },
+                    { id: "2-6", title: "Phương vị từ với 部 (bù) / 邊 (biān)", formula: "Đông/Tây/Nam/Bắc + 部 / 邊", zh: "綠島在臺灣的東南邊。", py: "Lǜdǎo zài Táiwān de dōngnánbiān.", vi: "Đảo Lục ở phía đông nam của Đài Loan.", rule: "部 chỉ khu vực bên trong một nước/vùng; 邊 chỉ phía/bên ngoài.", ex: [{ zh: "東部風景很美。", py: "Dōngbù fēngjǐng hěn měi.", vi: "Phong cảnh miền Đông rất đẹp." }], tiles: ["綠島", "在臺灣的", "東南邊。", "部"], answer: "綠島在臺灣的東南邊。", hint: "Phía bên ngoài dùng 邊", wrong: ["綠島在東南邊臺灣的。", "在臺灣的綠島東南邊。", "綠島的在臺灣東南邊。"] }
+                ]
+            },
+            {
+                id: "3", title: "Bài 3: 你的中文進步了！", vi: "Tiếng Trung của bạn tiến bộ rồi!", color: "#4f46e5", hover: "#4338ca",
+                points: [
+                    { id: "3-1", title: "差不多 (chàbuduō): Xấp xỉ, gần như", formula: "差不多 + Số lượng / V / Vs", zh: "我們差不多快到了。", py: "Wǒmen chàbuduō kuài dào le.", vi: "Chúng ta sắp đến nơi rồi.", rule: "Diễn tả mức độ xấp xỉ, gần bằng hoặc gần như.", ex: [{ zh: "我學了差不多一年了。", py: "Wǒ xué le chàbuduō yì nián le.", vi: "Tôi học được gần một năm rồi." }], tiles: ["我", "差不多", "學了", "一年。"], answer: "我差不多學了一年。", hint: "差不多 đứng trước cụm số lượng", wrong: ["我學了一年差不多。", "差不多我了一年學。", "我學差不多了一年。"] },
+                    { id: "3-2", title: "Trợ từ kinh nghiệm 過 (guo)", formula: "S + V + 過 + (O)  |  Phủ định: 沒(有) + V + 過", zh: "我吃過台灣麵包。", py: "Wǒ chī guo Táiwān miànbāo.", vi: "Tôi đã từng ăn bánh mì Đài Loan.", rule: "Diễn tả đã từng trải nghiệm hành động gì trong quá khứ.", ex: [{ zh: "我沒聽過這個演講。", py: "Wǒ méi tīng guo zhè ge yǎnjiǎng.", vi: "Tôi chưa từng nghe bài diễn thuyết này." }], tiles: ["我", "去過", "活動中心", "了。"], answer: "我去過活動中心了。", hint: "V + 過", wrong: ["我去活動中心過了。", "我過了去活動中心。", "我沒去活動中心過。"] },
+                    { id: "3-3", title: "才 (cái): Chỉ, mới (ít / ngắn)", formula: "S + 才 + Số lượng nhỏ", zh: "他才學了三個月。", py: "Tā cái xué le sān ge yuè.", vi: "Anh ấy mới học được 3 tháng thôi.", rule: "Nhấn mạnh số lượng ít hoặc thời gian ngắn.", ex: [{ zh: "這本書才兩百塊。", py: "Zhè běn shū cái liǎng bǎi kuài.", vi: "Quyển sách này chỉ có 200 đồng." }], tiles: ["他", "才", "學了", "三個月。"], answer: "他才學了三個月。", hint: "才 đứng trước động từ", wrong: ["他學了才三個月。", "才他學了三個月。", "他學了三個月才。"] },
+                    { id: "3-4", title: "想起來 (xiǎng qǐlái): Nhớ ra, nghĩ ra", formula: "S + 想起來 + (O)", zh: "我現在想起來了！", py: "Wǒ xiànzài xiǎng qǐlái le!", vi: "Bây giờ tôi nhớ ra rồi!", rule: "Bổ ngữ kết quả xu hướng chỉ việc hồi tưởng, nhớ lại được.", ex: [{ zh: "我想起來他的名字了。", py: "Wǒ xiǎng qǐlái tā de míngzi le.", vi: "Tôi nhớ ra tên anh ấy rồi." }], tiles: ["我", "現在", "想起來", "了！"], answer: "我現在想起來了！", hint: "想 + 起來", wrong: ["我現在起來想了！", "我想了起來現在！", "起來我想現在了！"] },
+                    { id: "3-5", title: "才 (cái): Lâu hơn / muộn hơn mong đợi", formula: "Thời gian / Điều kiện + 才 + VP", zh: "他半夜十二點才睡覺。", py: "Tā bànyè shí'èr diǎn cái shuìjiào.", vi: "Nửa đêm 12 giờ anh ấy mới đi ngủ.", rule: "Biểu thị sự việc xảy ra muộn hoặc tốn thời gian hơn dự kiến.", ex: [{ zh: "我昨天十一點才回家。", py: "Wǒ zuótiān shíyī diǎn cái huíjiā.", vi: "Hôm qua 11 giờ tôi mới về nhà." }], tiles: ["他", "半夜十二點", "才", "睡覺。"], answer: "他半夜十二點才睡覺。", hint: "Thời điểm muộn + 才 + VP", wrong: ["他才半夜十二點睡覺。", "他半夜十二點睡覺才。", "才他半夜十二點睡覺。"] },
+                    { id: "3-6", title: "Lặp lại động từ 2 âm tiết (ABAB)", formula: "AB + AB (練習練習, 準備準備)", zh: "你要多多練習練習。", py: "Nǐ yào duōduō liànxí liànxí.", vi: "Bạn cần luyện tập thêm một chút.", rule: "Biểu thị hành động thử hoặc thực hiện trong thời gian ngắn, nhẹ nhàng.", ex: [{ zh: "我們周末去爬爬山、聊聊天。", py: "Wǒmen zhōumò qù pápáshān, liáoliáotiān.", vi: "Cuối tuần chúng tôi đi leo núi, tán gẫu." }], tiles: ["你可以", "好好", "練習練習", "聽寫。"], answer: "你可以好好練習練習聽寫。", hint: "Dạng ABAB: 練習練習", wrong: ["你可以好好練練習習聽寫。", "練習你可以好好練習聽寫。", "你可以聽寫練習練習好好。"] }
+                ]
+            },
+            {
+                id: "4", title: "Bài 4: 我打工，我教法文", vi: "Tôi làm thêm, tôi dạy tiếng Pháp", color: "#7c3aed", hover: "#6d28d9",
+                points: [
+                    { id: "4-1", title: "除了 (chúle) …，還 (hái) …", formula: "除了 A (以外)，S + 還 + B", zh: "我除了英文，還會說法文。", py: "Wǒ chúle Yīngwén, hái huì shuō Fǎwén.", vi: "Ngoài tiếng Anh ra, tôi còn biết nói tiếng Pháp.", rule: "Diễn tả ý bổ sung 'ngoài... ra, còn...'.", ex: [{ zh: "除了上課，他還打工。", py: "Chúle shàngkè, tā hái dǎgōng.", vi: "Ngoài đi học ra, anh ấy còn làm thêm." }], tiles: ["我", "除了英文，", "還會說", "法文。"], answer: "我除了英文，還會說法文。", hint: "除了 A，還 B", wrong: ["我還除了英文，會說法文。", "除了我還英文，會說法文。", "我英文除了，說法文還。"] },
+                    { id: "4-2", title: "按照 (ànzhào) …: Dựa theo, căn cứ theo", formula: "按照 + Quy định / Chuẩn + VP", zh: "薪水按照鐘點費算。", py: "Xīnshuǐ ànzhào zhōngdiǎnfèi suàn.", vi: "Lương tính dựa theo lương giờ.", rule: "Giới từ chỉ căn cứ để thực hiện hành động.", ex: [{ zh: "請按照老師的說明做。", py: "Qǐng ànzhào lǎoshī de shuōmíng zuò.", vi: "Hãy làm theo giải thích của giáo viên." }], tiles: ["薪水", "按照", "鐘點費", "算。"], answer: "薪水按照鐘點費算。", hint: "按照 + tiêu chuẩn + V", wrong: ["薪水算按照鐘點費。", "按照薪水算鐘點費。", "薪水鐘點費按照算。"] },
+                    { id: "4-3", title: "Các ý nghĩa của giới từ 跟 (gēn)", formula: "S + 跟 + Người + V (cùng với / nói với)", zh: "我跟主任談話。", py: "Wǒ gēn zhǔrèn tánhuà.", vi: "Tôi nói chuyện với chủ nhiệm.", rule: "Chỉ đối tượng cùng hành động hoặc đối tượng tiếp nhận lời nói.", ex: [{ zh: "我想跟他面談。", py: "Wǒ xiǎng gēn tā miàntán.", vi: "Tôi muốn phỏng vấn với anh ấy." }], tiles: ["我", "跟主任", "談", "打工的事。"], answer: "我跟主任談打工的事。", hint: "S + 跟 + người + V", wrong: ["我談打工的事跟主任。", "跟主任打工的事我談。", "我跟談主任打工的事。"] },
+                    { id: "4-4", title: "Các ý nghĩa của 給 (gěi)", formula: "S + 給 + Người + VP (giúp/cho) | V + 給 + Người", zh: "月底公司發薪水給我。", py: "Yuèdǐ gōngsī fā xīnshuǐ gěi wǒ.", vi: "Cuối tháng công ty phát lương cho tôi.", rule: "Chỉ người nhận hoặc người hưởng lợi từ hành động.", ex: [{ zh: "我寫履歷表給他。", py: "Wǒ xiě lǚlìbiǎo gěi tā.", vi: "Tôi viết CV gửi cho anh ấy." }], tiles: ["月底", "公司", "發薪水", "給我。"], answer: "月底公司發薪水給我。", hint: "發薪水 + 給 + người", wrong: ["月底公司給我發薪水給。", "給我月底公司發薪水。", "月底公司薪水發我給。"] },
+                    { id: "4-5", title: "對 (duì) …: Đối với", formula: "S + 對 + A + Vs / 有興趣", zh: "我對語言學很有興趣。", py: "Wǒ duì yǔyánxué hěn yǒu xìngqù.", vi: "Tôi rất có hứng thú với ngôn ngữ học.", rule: "Chỉ đối tượng mà thái độ, cảm xúc hay tác động hướng tới.", ex: [{ zh: "這份工作對他很適合。", py: "Zhè fèn gōngzuò duì tā hěn shìhé.", vi: "Công việc này rất phù hợp với anh ấy." }], tiles: ["我", "對語言學", "很有", "興趣。"], answer: "我對語言學很有興趣。", hint: "S + 對 + A + VP", wrong: ["我很有興趣對語言學。", "對我語言學很有興趣。", "我語言學對很有興趣。"] }
+                ]
+            },
+            {
+                id: "5", title: "Bài 5: 吃喜酒", vi: "Đi ăn tiệc cưới", color: "#db2777", hover: "#be185d",
+                points: [
+                    { id: "5-1", title: "還 (hái): Vẫn còn", formula: "S + 還 + V / Vs", zh: "婚禮還沒結束。", py: "Hūnlǐ hái méi jiéshù.", vi: "Lễ cưới vẫn chưa kết thúc.", rule: "Biểu thị trạng thái hoặc hành động vẫn đang tiếp tục.", ex: [{ zh: "客人都還在聊天。", py: "Kèrén dōu hái zài liáotiān.", vi: "Khách vẫn còn đang trò chuyện." }], tiles: ["婚禮", "還", "沒", "結束。"], answer: "婚禮還沒結束。", hint: "還 + 沒 + V", wrong: ["婚禮沒還結束。", "還婚禮沒結束。", "婚禮結束還沒。"] },
+                    { id: "5-2", title: "V1 + 著 (zhe) + V2: Phương thức hành động", formula: "S + V1 + 著 + V2", zh: "新人站著敬酒。", py: "Xīnrén zhàn zhe jìngjiǔ.", vi: "Cặp đôi mới cưới đứng mời rượu.", rule: "Động từ thứ nhất kèm 著 chỉ tư thế/trạng thái khi làm hành động chính V2.", ex: [{ zh: "大家笑著祝福他們。", py: "Dàjiā xiào zhe zhùfú tāmen.", vi: "Mọi người cười chúc phúc họ." }], tiles: ["新人", "站著", "敬酒。", "坐"], answer: "新人站著敬酒。", hint: "V1 + 著 + V2", wrong: ["新人敬酒站著。", "新人著站敬酒。", "站著新人敬酒。"] },
+                    { id: "5-3", title: "Nhiều cụm động từ theo trình tự thời gian", formula: "S + VP1 + VP2 (+ VP3)", zh: "我拿紅包送給新娘。", py: "Wǒ ná hóngbāo sòng gěi xīnniáng.", vi: "Tôi cầm bao lì xì tặng cho cô dâu.", rule: "Hành động nào xảy ra trước thì nói trước.", ex: [{ zh: "他穿西裝去參加婚禮。", py: "Tā chuān xīzhuāng qù cānjiā hūnlǐ.", vi: "Anh ấy mặc vest đi dự đám cưới." }], tiles: ["他", "穿西裝", "去參加", "婚禮。"], answer: "他穿西裝去參加婚禮。", hint: "Hành động trước đặt trước", wrong: ["他去參加婚禮穿西裝。", "去參加婚禮他穿西裝。", "他穿去西裝參加婚禮。"] },
+                    { id: "5-4", title: "等 (děng) … 就 (jiù) …", formula: "等 + A (xảy ra)，B + 就 + ...", zh: "等婚禮結束我就回家。", py: "Děng hūnlǐ jiéshù wǒ jiù huíjiā.", vi: "Đợi lễ cưới xong là tôi về nhà.", rule: "Đợi đến khi điều kiện A hoàn thành thì hành động B tiếp nối ngay.", ex: [{ zh: "等客人坐好就開始。", py: "Děng kèrén zuòhǎo jiù kāishǐ.", vi: "Đợi khách ngồi yên vị thì bắt đầu." }], tiles: ["等", "婚禮結束", "我就", "回家。"], answer: "等婚禮結束我就回家。", hint: "等 ... 就 ...", wrong: ["我就等婚禮結束回家。", "婚禮結束等我就回家。", "等我就婚禮結束回家。"] },
+                    { id: "5-5", title: "V 著 V 著，就 … 了", formula: "S + V 著 V 著，就 + VP + 了", zh: "他們說著說著就笑了。", py: "Tāmen shuō zhe shuō zhe jiù xiào le.", vi: "Họ đang nói chuyện thì bất chợt bật cười.", rule: "Đang duy trì hành động A thì B bất ngờ xảy ra.", ex: [{ zh: "小孩吃著吃著就睡著了。", py: "Xiǎohái chī zhe chī zhe jiù shuìzháo le.", vi: "Đứa trẻ đang ăn thì ngủ thiếp đi." }], tiles: ["他們", "說著說著", "就", "笑了。"], answer: "他們說著說著就笑了。", hint: "V著V著 + 就 ... 了", wrong: ["他們說說著著就笑了。", "他們就說著說著笑了。", "說著說著他們就笑。"] }
+                ]
+            },
+            {
+                id: "6", title: "Bài 6: 我打算搬到學校附近", vi: "Tôi định chuyển đến gần trường", color: "#0891b2", hover: "#0e7490",
+                points: [
+                    { id: "6-1", title: "Giới từ chỉ đích đến 到 (dào)", formula: "S + V + 到 + Địa điểm", zh: "我想搬到學校附近。", py: "Wǒ xiǎng bān dào xuéxiào fùjìn.", vi: "Tôi muốn chuyển đến gần trường.", rule: "Đứng sau động từ di chuyển để đánh dấu điểm đến.", ex: [{ zh: "她走到公園去。", py: "Tā zǒu dào gōngyuán qù.", vi: "Cô ấy đi bộ đến công viên." }], tiles: ["我", "想搬到", "學校", "附近。"], answer: "我想搬到學校附近。", hint: "V + 到 + địa điểm", wrong: ["我想到搬學校附近。", "我想搬學校附近到。", "到學校附近我想搬。"] },
+                    { id: "6-2", title: "Giới từ gián tiếp 給 (gěi)", formula: "S + V + O + 給 + Người nhận", zh: "我把資料寄給他。", py: "Wǒ bǎ zīliào jì gěi tā.", vi: "Tôi gửi tài liệu cho anh ấy.", rule: "Đánh dấu người nhận trong câu hai tân ngữ.", ex: [{ zh: "請把隨身碟借給我。", py: "Qǐng bǎ suíshēndié jiè gěi wǒ.", vi: "Làm ơn cho tôi mượn USB." }], tiles: ["請", "把資料", "寄給", "我。"], answer: "請把資料寄給我。", hint: "V + 給 + người nhận", wrong: ["請把資料我寄給。", "請寄給我把資料。", "請資料把寄給我。"] },
+                    { id: "6-3", title: "V + 在 (zài) + Địa điểm", formula: "S + V + 在 + Địa điểm", zh: "桌子放在兩邊。", py: "Zhuōzi fàng zài liǎngbiān.", vi: "Cái bàn được đặt ở hai bên.", rule: "Biểu thị vị trí kết quả sau khi đặt/để vật gì.", ex: [{ zh: "資料存在隨身碟裡。", py: "Zīliào cún zài suíshēndié lǐ.", vi: "Tài liệu lưu trong USB." }], tiles: ["資料", "存在", "隨身碟", "裡。"], answer: "資料存在隨身碟裡。", hint: "V + 在 + nơi chốn", wrong: ["資料在存隨身碟裡。", "存在資料隨身碟裡。", "資料隨身碟存在裡。"] },
+                    { id: "6-4", title: "Câu chữ 把 (bǎ) di chuyển vật", formula: "A + 把 + B + V + 到/在/給 + Nơi chốn/Người", zh: "我把家具搬到新家。", py: "Wǒ bǎ jiājù bān dào xīnjiā.", vi: "Tôi chuyển đồ nội thất sang nhà mới.", rule: "Đưa vật B lên sau 把 để nhấn mạnh việc di chuyển B tới đích.", ex: [{ zh: "她把床放在窗戶旁邊。", py: "Tā bǎ chuáng fàng zài chuānghu pángbiān.", vi: "Cô ấy đặt giường cạnh cửa sổ." }], tiles: ["他", "把床", "放在", "窗戶旁邊。"], answer: "他把床放在窗戶旁邊。", hint: "把 + vật + V + 在 + nơi chốn", wrong: ["他放在把床窗戶旁邊。", "他把放在床窗戶旁邊。", "把床他窗戶旁邊放在。"] },
+                    { id: "6-5", title: "而且 (érqiě): Hơn nữa, và còn", formula: "Vế 1，而且 + Vế 2", zh: "這間光線好，而且很安靜。", py: "Zhè jiān guāngxiàn hǎo, érqiě hěn ānjìng.", vi: "Phòng này ánh sáng tốt, hơn nữa rất yên tĩnh.", rule: "Liên kết hai cụm động từ/tính từ hoặc hai vế câu bổ sung cùng chiều.", ex: [{ zh: "房租低，而且離學校近。", py: "Fángzū dī, érqiě lí xuéxiào jìn.", vi: "Tiền thuê thấp, hơn nữa gần trường." }], tiles: ["生活費", "很低，", "而且", "很方便。"], answer: "生活費很低，而且很方便。", hint: "Dùng 而且 nối ý thứ 2", wrong: ["而且生活費很低，很方便。", "生活費而且很低，很方便。", "生活費很低很方便而且。"] }
+                ]
+            },
+            {
+                id: "7", title: "Bài 7: 垃圾車來了！", vi: "Xe rác đến rồi!", color: "#16a34a", hover: "#15803d",
+                points: [
+                    { id: "7-1", title: "Bổ ngữ xu hướng V1 V2 / V1 V2 V3", formula: "V + (上/下/進/出/回/過/起) + (來/去)", zh: "他從房間走出來。", py: "Tā cóng fángjiān zǒu chūlái.", vi: "Anh ấy từ trong phòng bước ra.", rule: "Chỉ hướng chuyển động so với người nói (來: lại gần, 去: đi xa).", ex: [{ zh: "快跑下去倒垃圾！", py: "Kuài pǎo xiàqù dào lèsè!", vi: "Mau chạy xuống đổ rác!" }], tiles: ["他", "從房間", "走出來", "了。"], answer: "他從房間走出來了。", hint: "走 + 出 + 來", wrong: ["他從房間來走出。", "他走房間從出來。", "從房間他出來走。"] },
+                    { id: "7-2", title: "Câu chữ 把 kết hợp bổ ngữ xu hướng", formula: "S + 把 + O + V + 補語xu hướng", zh: "請把汽水罐拿出去。", py: "Qǐng bǎ qìshuǐguàn ná chūqù.", vi: "Hãy mang lon nước ngọt ra ngoài.", rule: "Kết hợp 把 với động từ có bổ ngữ xu hướng kép (拿出去, 放下).", ex: [{ zh: "他把垃圾丟下去。", py: "Tā bǎ lèsè diū xiàqù.", vi: "Anh ấy ném rác xuống." }], tiles: ["請", "把紙杯", "放下", "吧。"], answer: "請把紙杯放下吧。", hint: "把 + O + V + 下", wrong: ["請放下把紙杯吧。", "請把放下紙杯吧。", "把紙杯請吧放下。"] },
+                    { id: "7-3", title: "Câu hỏi phản vấn với 嗎 (ma)", formula: "你不是...嗎？ / 難道...嗎？", zh: "這裡不可以丟垃圾嗎？", py: "Zhèlǐ bù kěyǐ diū lèsè ma?", vi: "Ở đây không được vứt rác sao?", rule: "Dùng để hỏi lại với sắc thái ngạc nhiên hoặc đối chất.", ex: [{ zh: "你不是說要去倒垃圾嗎？", py: "Nǐ bú shì shuō yào qù dào lèsè ma?", vi: "Không phải bạn bảo đi đổ rác sao?" }], tiles: ["這裡", "不可以", "丟垃圾", "嗎？"], answer: "這裡不可以丟垃圾嗎？", hint: "Thêm 嗎 để hỏi xác nhận/đối chất", wrong: ["嗎這裡不可以丟垃圾？", "這裡嗎不可以丟垃圾？", "不可以這裡丟垃圾嗎？"] },
+                    { id: "7-4", title: "Câu tồn hiện với động từ tư thế", formula: "Địa điểm + V + 著 + N", zh: "桌上放著一個皮包。", py: "Zhuō shàng fàng zhe yí ge píbāo.", vi: "Trên bàn có để một chiếc ví.", rule: "Biểu thị trạng thái tồn tại của người/vật tại địa điểm.", ex: [{ zh: "門口站著一個人。", py: "Ménkǒu zhàn zhe yí ge rén.", vi: "Ở cổng đang có một người đứng." }], tiles: ["桌上", "放著", "一個", "皮包。"], answer: "桌上放著一個皮包。", hint: "Nơi chốn + V著 + N", wrong: ["一個皮包放著桌上。", "桌上著放一個皮包。", "放著桌上一個皮包。"] },
+                    { id: "7-5", title: "為了 (wèile): Vì, để (chỉ mục đích)", formula: "為了 + Mục đích，S + VP", zh: "為了保護環境，我們要分類。", py: "Wèile bǎohù huánjìng, wǒmen yào fēnlèi.", vi: "Để bảo vệ môi trường, chúng ta phải phân loại rác.", rule: "Đặt ở đầu câu nhấn mạnh mục đích hành động.", ex: [{ zh: "為了回收，請用這個袋子。", py: "Wèile huíshōu, qǐng yòng zhè ge dàizi.", vi: "Để tái chế, hãy dùng túi này." }], tiles: ["為了", "保護環境，", "我們要", "分類。"], answer: "為了保護環境，我們要分類。", hint: "為了 + mục đích + VP", wrong: ["我們要分類，為了保護環境。", "保護環境為了，我們要分類。", "為了我們要保護環境分類。"] }
+                ]
+            },
+            {
+                id: "8", title: "Bài 8: 學功夫", vi: "Học công phu", color: "#b91c1c", hover: "#991b1b",
+                points: [
+                    { id: "8-1", title: "Bổ ngữ kết quả tri giác 見 (jiàn)", formula: "看見 / 聽見", zh: "我看見師父在體育館。", py: "Wǒ kànjiàn shīfu zài tǐyùguǎn.", vi: "Tôi nhìn thấy sư phụ ở nhà thi đấu.", rule: "Biểu thị kết quả của hành động nhìn/nghe là có thấy/nghe được.", ex: [{ zh: "你聽見他的聲音了嗎？", py: "Nǐ tīngjiàn tā de shēngyīn le ma?", vi: "Bạn nghe thấy tiếng anh ấy chưa?" }], tiles: ["我", "看見", "師父", "了。"], answer: "我看見師父了。", hint: "看 + 見", wrong: ["我見看師父了。", "看見我師父了。", "我師父看見了。"] },
+                    { id: "8-2", title: "Bổ ngữ kết quả nhận thức 懂 (dǒng)", formula: "V + 懂 (看懂 / 聽懂)", zh: "我聽懂師父的話了。", py: "Wǒ tīngdǒng shīfu de huà le.", vi: "Tôi nghe hiểu lời sư phụ rồi.", rule: "Chỉ kết quả hiểu rõ nội dung nghe/đọc.", ex: [{ zh: "這本書我看懂了。", py: "Zhè běn shū wǒ kàndǒng le.", vi: "Sách này tôi đọc hiểu rồi." }], tiles: ["我", "聽懂", "師父的", "話了。"], answer: "我聽懂師父的話了。", hint: "聽 + 懂", wrong: ["我懂聽師父的話了。", "我聽師父的懂話了。", "聽懂我師父的話了。"] },
+                    { id: "8-3", title: "Bổ ngữ kết quả thành tựu 會 (huì)", formula: "V + 會 (學會)", zh: "我學會太極拳了。", py: "Wǒ xuéhuì tàijíquán le.", vi: "Tôi học được Thái cực quyền rồi.", rule: "Biểu thị đã học thành thạo kỹ năng.", ex: [{ zh: "你學會寫這個字了嗎？", py: "Nǐ xuéhuì xiě zhè ge zì le ma?", vi: "Bạn học viết được chữ này chưa?" }], tiles: ["我", "學會", "太極拳", "了。"], answer: "我學會太極拳了。", hint: "學 + 會", wrong: ["我會學太極拳了。", "我學太極拳會了。", "學會我太極拳了。"] },
+                    { id: "8-4", title: "Bổ ngữ khả năng -得- / -不-", formula: "V + 得 / 不 + Bổ ngữ", zh: "這個動作我做得到。", py: "Zhè ge dòngzuò wǒ zuòdedào.", vi: "Động tác này tôi làm được.", rule: "Diễn tả có khả năng hay không thể thực hiện kết quả đó (聽得懂, 聽不懂).", ex: [{ zh: "我看不見。", py: "Wǒ kànbújiàn.", vi: "Tôi không nhìn thấy được." }], tiles: ["我", "聽得懂", "你的", "話。"], answer: "我聽得懂你的話。", hint: "聽 + 得 + 懂", wrong: ["我得聽懂你的話。", "我聽懂你的得話。", "聽得懂我你的話。"] },
+                    { id: "8-5", title: "Bổ ngữ khả năng 了 (liǎo)", formula: "V + 得 / 不 + 了", zh: "我今天跑不了五百公尺。", py: "Wǒ jīntiān pǎobùliǎo wǔbǎi gōngchǐ.", vi: "Hôm nay tôi không chạy nổi 500 mét.", rule: "Chỉ khả năng hoàn thành hành động hay không (吃得了, 吃不了).", ex: [{ zh: "這個我做得了。", py: "Zhè ge wǒ zuòdeliǎo.", vi: "Việc này tôi làm được." }], tiles: ["我", "學不了", "這麼難的", "動作。"], answer: "我學不了這麼難的動作。", hint: "學 + 不 + 了", wrong: ["我不學了這麼難的動作。", "我學了不這麼難的動作。", "學不了我動作這麼難。"] },
+                    { id: "8-6", title: "Vs + 得 (de) + Bổ ngữ", formula: "Vs + 得 + cụm miêu tả", zh: "他累得不想說話。", py: "Tā lèi de bù xiǎng shuōhuà.", vi: "Anh ấy mệt đến mức không muốn nói chuyện.", rule: "Diễn tả mức độ '...đến mức mà...'.", ex: [{ zh: "師父打得非常輕。", py: "Shīfu dǎ de fēicháng qīng.", vi: "Sư phụ đánh rất nhẹ nhàng." }], tiles: ["他", "累得", "不想", "動了。"], answer: "他累得不想動了。", hint: "Vs + 得 + kết quả", wrong: ["他得累不想動了。", "他累不想得動了。", "累得他動不想了。"] },
+                    { id: "8-7", title: "V + 下去 (xiàqù): Tiếp tục", formula: "S + V + 下去", zh: "我想繼續學下去。", py: "Wǒ xiǎng jìxù xué xiàqù.", vi: "Tôi muốn tiếp tục học mãi.", rule: "Biểu thị hành động tiếp diễn từ hiện tại vào tương lai.", ex: [{ zh: "別說下去了。", py: "Bié shuō xiàqù le.", vi: "Đừng nói tiếp nữa." }], tiles: ["我", "想", "繼續", "學下去。"], answer: "我想繼續學下去。", hint: "V + 下去", wrong: ["我想下去學繼續。", "下去我想繼續學。", "我繼續下去學想。"] },
+                    { id: "8-8", title: "V + 完 (wán): Hoàn thành, làm xong", formula: "S + V + 完 (+ O)", zh: "我跑完一千公尺了。", py: "Wǒ pǎowán yìqiān gōngchǐ le.", vi: "Tôi chạy xong 1000 mét rồi.", rule: "Chỉ hành động đã kết thúc trọn vẹn.", ex: [{ zh: "你做完功課了嗎？", py: "Nǐ zuòwán gōngkè le ma?", vi: "Bạn làm xong bài tập chưa?" }], tiles: ["我", "跑完", "一千公尺", "了。"], answer: "我跑完一千公尺了。", hint: "V + 完", wrong: ["我完跑一千公尺了。", "我跑一千公尺完了。", "跑完我了一千公尺。"] }
+                ]
+            },
+            {
+                id: "9", title: "Bài 9: 那個城市好漂亮", vi: "Thành phố đó đẹp quá", color: "#d97706", hover: "#b45309",
+                points: [
+                    { id: "9-1", title: "Bổ ngữ kết quả 好 (hǎo)", formula: "V + 好 (+ O)", zh: "我們準備好行李了。", py: "Wǒmen zhǔnbèihǎo xínglǐ le.", vi: "Chúng tôi chuẩn bị xong hành lý rồi.", rule: "Biểu thị làm xong xuôi, đạt trạng thái sẵn sàng/đạt yêu cầu.", ex: [{ zh: "飯做好了。", py: "Fàn zuòhǎo le.", vi: "Cơm nấu xong rồi." }], tiles: ["我們", "準備好", "去旅行", "了。"], answer: "我們準備好去旅行了。", hint: "準備 + 好", wrong: ["我們好準備去旅行了。", "準備好我們了去旅行。", "我們去旅行準備好。"] },
+                    { id: "9-2", title: "Bổ ngữ kết quả 到 (dào)", formula: "V + 到 (+ O)", zh: "我買到火車票了。", py: "Wǒ mǎidào huǒchēpiào le.", vi: "Tôi mua được vé tàu rồi.", rule: "Biểu thị đạt được mục tiêu của hành động.", ex: [{ zh: "我在泰國吃到很多美食。", py: "Wǒ zài Tàiguó chīdào hěn duō měishí.", vi: "Tôi ăn được nhiều món ngon ở Thái Lan." }], tiles: ["我", "買到", "機票", "了。"], answer: "我買到機票了。", hint: "買 + 到", wrong: ["我到買機票了。", "我買機票到了。", "買到我了機票。"] },
+                    { id: "9-3", title: "比起來 (bǐ qǐlái): So với...", formula: "A 跟 B 比起來，...", zh: "鄉下跟城市比起來很安靜。", py: "Xiāngxià gēn chéngshì bǐ qǐlái hěn ānjìng.", vi: "So với thành phố, nông thôn rất yên tĩnh.", rule: "Đưa hai đối tượng ra đối chiếu nhận xét.", ex: [{ zh: "這家比起來更貴。", py: "Zhè jiā bǐ qǐlái gèng guì.", vi: "So ra quán này đắt hơn." }], tiles: ["鄉下", "跟城市", "比起來", "很安靜。"], answer: "鄉下跟城市比起來很安靜。", hint: "A 跟 B 比起來", wrong: ["鄉下比起來跟城市很安靜。", "比起來鄉下跟城市很安靜。", "鄉下跟比起來城市安靜。"] },
+                    { id: "9-4", title: "像 (xiàng) … 一樣 (yíyàng)", formula: "A + 像 + B + 一樣 (+ Vs)", zh: "這座廟像教堂一樣漂亮。", py: "Zhè zuò miào xiàng jiàotáng yíyàng piàoliang.", vi: "Ngôi miếu này đẹp giống như nhà thờ.", rule: "Ví von, so sánh tương đồng.", ex: [{ zh: "這條魚像畫的一樣。", py: "Zhè tiáo yú xiàng huà de yíyàng.", vi: "Con cá này giống như vẽ." }], tiles: ["這座廟", "像", "教堂", "一樣美。"], answer: "這座廟像教堂一樣美。", hint: "像 ... 一樣", wrong: ["這座廟一樣像教堂美。", "這座廟像美教堂一樣。", "像教堂這座廟美一樣。"] },
+                    { id: "9-5", title: "Bổ ngữ mức độ 極了 / 得不得了 / 得很", formula: "Vs + 極了 / 得不得了 / 得很", zh: "這個城市漂亮極了！", py: "Zhè ge chéngshì piàoliang jíle!", vi: "Thành phố này đẹp cực kỳ!", rule: "Biểu thị mức độ cực đại, vô cùng.", ex: [{ zh: "那邊熱鬧得不得了。", py: "Nàbiān rènào de bùdéliǎo.", vi: "Bên đó náo nhiệt vô cùng." }], tiles: ["這個城市", "漂亮", "極了！", "很"], answer: "這個城市漂亮極了！", hint: "Vs + 極了", wrong: ["這個城市很漂亮極了！", "這個城市極了漂亮！", "極了這個城市漂亮！"] },
+                    { id: "9-6", title: "Bổ ngữ khả năng 起 (qǐ)", formula: "V + 得 / 不 + 起 (買得起 / 買不起)", zh: "這棟公寓我買不起。", py: "Zhè dòng gōngyù wǒ mǎibuqǐ.", vi: "Căn chung cư này tôi không mua nổi.", rule: "Chỉ đủ khả năng tài chính / thể lực để làm gì.", ex: [{ zh: "我住得起這家旅館。", py: "Wǒ zhùdeqǐ zhè jiā lǚguǎn.", vi: "Tôi đủ tiền ở khách sạn này." }], tiles: ["這棟公寓", "我", "買不起。", "得"], answer: "這棟公寓我買不起。", hint: "買 + 不 + 起", wrong: ["這棟公寓我不起買。", "我買這棟公寓不起。", "這棟公寓買不起我。"] }
+                ]
+            },
+            {
+                id: "10", title: "Bài 10: 歡迎到我家來包餃子", vi: "Chào mừng đến nhà tôi gói sủi cảo", color: "#ea580c", hover: "#c2410c",
+                points: [
+                    { id: "10-1", title: "Bổ ngữ 出來 (chūlái): Nhận ra, làm ra", formula: "V + 出來 (看出來 / 做出來)", zh: "我看不出來是你包的。", py: "Wǒ kànbùchūlái shì nǐ bāo de.", vi: "Tôi không ngờ/nhìn ra là bạn gói đấy.", rule: "Biểu thị nhận diện được, phát hiện ra hoặc hoàn thành sản phẩm.", ex: [{ zh: "你做出來的春捲很好吃。", py: "Nǐ zuò chūlái de chūnjuǎn hěn hǎochī.", vi: "Chả giò bạn làm ra rất ngon." }], tiles: ["我", "看不出來", "是你", "包的。"], answer: "我看不出來是你包的。", hint: "看 + 不 + 出來", wrong: ["我出來看不你是包的。", "看不出來是你我包的。", "我看不出是你來包的。"] },
+                    { id: "10-2", title: "Bổ ngữ 下 (xià): Đủ chỗ / sức chứa", formula: "V + 得 / 不 + 下 (坐得下 / 吃不下)", zh: "我太飽了，吃不下。", py: "Wǒ tài bǎo le, chībùxià.", vi: "Tôi no quá rồi, ăn không nổi nữa.", rule: "Biểu thị không gian hoặc dạ dày đủ chỗ chứa hay không.", ex: [{ zh: "飯廳坐得下十個人。", py: "Fàntīng zuòdexià shí ge rén.", vi: "Phòng ăn đủ chỗ cho 10 người." }], tiles: ["我太飽了，", "真的", "吃不下。", "得"], answer: "我太飽了，真的吃不下。", hint: "吃 + 不 + 下", wrong: ["我太飽了，真的不吃下。", "真的我太飽了吃不下。", "我太飽了吃下不。"] },
+                    { id: "10-3", title: "把 kết hợp lặp lại động từ", formula: "S + 把 + N + V(一)V", zh: "請把餃子拌一拌。", py: "Qǐng bǎ jiǎozi bàn yì bàn.", vi: "Hãy trộn sủi cảo một chút.", rule: "Nhấn mạnh thao tác nhẹ nhàng/nhanh trên đối tượng xác định.", ex: [{ zh: "你把材料洗一洗。", py: "Nǐ bǎ cáiliào xǐ yì xǐ.", vi: "Bạn rửa sơ nguyên liệu đi." }], tiles: ["請", "把材料", "洗一洗。", "把"], answer: "請把材料洗一洗。", hint: "把 + O + V一V", wrong: ["請洗一洗把材料。", "請把洗一洗材料。", "把材料請一洗洗。"] },
+                    { id: "10-4", title: "把 kết hợp bổ ngữ kết quả", formula: "S + 把 + O + V + 破 / 光 / 壞", zh: "他把水餃煮破了。", py: "Tā bǎ shuǐjiǎo zhǔpò le.", vi: "Anh ấy luộc sủi cảo bị rách rồi.", rule: "Nhấn mạnh kết quả tác động trực tiếp lên tân ngữ.", ex: [{ zh: "我們把菜吃光了。", py: "Wǒmen bǎ cài chīguāng le.", vi: "Chúng tôi ăn hết sạch đồ ăn rồi." }], tiles: ["我們", "把菜", "吃光", "了。"], answer: "我們把菜吃光了。", hint: "把 + O + V + 光", wrong: ["我們吃光把菜了。", "我們把吃光菜了。", "把菜了我們吃光。"] },
+                    { id: "10-5", title: "趁 (chèn): Nhân lúc, tranh thủ", formula: "趁 + Cơ hội/Thời điểm，S + VP", zh: "趁熱吃吧！", py: "Chèn rè chī ba!", vi: "Nhân lúc còn nóng ăn đi!", rule: "Tận dụng lúc điều kiện còn thuận lợi để làm gì.", ex: [{ zh: "趁週末我們去買材料。", py: "Chèn zhōumò wǒmen qù mǎi cáiliào.", vi: "Tranh thủ cuối tuần ta đi mua nguyên liệu." }], tiles: ["趁", "熱", "吃", "吧！"], answer: "趁熱吃吧！", hint: "趁 + tính từ/thời điểm + V", wrong: ["熱趁吃吧！", "吃趁熱吧！", "趁吃熱吧！"] }
+                ]
+            },
+            {
+                id: "11", title: "Bài 11: 台灣好玩的地方真多", vi: "Nơi vui chơi ở Đài Loan nhiều thật", color: "#0284c7", hover: "#0369a1",
+                points: [
+                    { id: "11-1", title: "Phân biệt 其他的、別的、另外的", formula: "其他 (phần còn lại) | 別的 (khác) | 另外 (cái khác nữa)", zh: "除了墾丁，還有其他的地方嗎？", py: "Chúle Kěndīng, hái yǒu qítā de dìfang ma?", vi: "Ngoài Khẩn Đinh, còn nơi nào khác không?", rule: "其他的 (những cái còn lại), 別的 (loại khác), 另外的 (một cái khác nữa).", ex: [{ zh: "我還想去另外的地方。", py: "Wǒ hái xiǎng qù lìngwài de dìfang.", vi: "Tôi còn muốn đi nơi khác nữa." }], tiles: ["還有", "其他的", "地方", "嗎？"], answer: "還有其他的地方嗎？", hint: "其他的 + N", wrong: ["還有地方其他的嗎？", "其他的還有嗎地方？", "還有其他地方的嗎？"] },
+                    { id: "11-2", title: "Động lượng từ 下、趟、遍、次", formula: "V + Số + 下 / 趟 / 遍 / 次", zh: "我去過日月潭兩趟。", py: "Wǒ qù guo Rìyuètán liǎng tàng.", vi: "Tôi đã đi Hồ Nhật Nguyệt hai chuyến.", rule: "下 (cái/lần nhẹ), 趟 (chuyến đi về), 遍 (từ đầu đến cuối), 次 (số lần chung).", ex: [{ zh: "請再說一遍。", py: "Qǐng zài shuō yí biàn.", vi: "Vui lòng nói lại một lần từ đầu." }], tiles: ["我", "去過", "台中", "一趟。"], answer: "我去過台中一趟。", hint: "Dùng 趟 cho chuyến đi", wrong: ["我去過一趟台中嗎。", "我去台中過一趟。", "一趟我去過台中。"] },
+                    { id: "11-3", title: "Trình tự: 然後、後來、以後", formula: "然後 (rồi sau đó) | 後來 (sau này quá khứ) | 以後 (sau này tương lai)", zh: "後來我們去泡溫泉了。", py: "Hòulái wǒmen qù pào wēnquán le.", vi: "Sau đó chúng tôi đã đi tắm suối nước nóng.", rule: "然後 nối 2 việc liên tiếp; 後來 kể chuyện đã qua; 以後 nói tương lai.", ex: [{ zh: "我們先看湖，然後去街上。", py: "Wǒmen xiān kàn hú, ránhòu qù jiē shàng.", vi: "Ta xem hồ trước rồi ra phố." }], tiles: ["後來", "我們", "去", "泡溫泉了。"], answer: "後來我們去泡溫泉了。", hint: "後來 dùng kể chuyện đã qua", wrong: ["我們後來溫泉去泡了。", "以後我們去泡溫泉了昨天。", "去泡溫泉了後來我們。"] },
+                    { id: "11-4", title: "才 (cái): Mới (điều kiện/thời điểm muộn)", formula: "Điều kiện / Thời điểm muộn + 才 + VP", zh: "昨天晚上十點才到民宿。", py: "Zuótiān wǎnshang shí diǎn cái dào mínsù.", vi: "10 giờ tối hôm qua mới tới homestay.", rule: "Nhấn mạnh phải đến thời điểm đó sự việc mới xảy ra.", ex: [{ zh: "有票才能進去。", py: "Yǒu piào cái néng jìnqù.", vi: "Có vé mới vào được." }], tiles: ["有票", "才", "能", "進去。"], answer: "有票才能進去。", hint: "Điều kiện + 才 + VP", wrong: ["才沒票能進去。", "有票能才進去。", "有票進去才能。"] },
+                    { id: "11-5", title: "Câu bị động với 被 (bèi)", formula: "Đối tượng chịu tác động + 被 (+ Người gây) + V + Bổ ngữ", zh: "我的錢包被偷了！", py: "Wǒ de qiánbāo bèi tōu le!", vi: "Ví tiền của tôi bị trộm mất rồi!", rule: "Diễn tả sự việc bất lợi/không mong muốn.", ex: [{ zh: "行李被人拿走了。", py: "Xínglǐ bèi rén ná zǒu le.", vi: "Hành lý bị người khác cầm đi rồi." }], tiles: ["我的", "錢包", "被", "偷了！"], answer: "我的錢包被偷了！", hint: "S + 被 + V + 了", wrong: ["我的錢包偷被了！", "被我的錢包偷了！", "錢包我的了被偷！"] },
+                    { id: "11-6", title: "Lặp lại động từ V 了 V", formula: "S + V + 了 + V", zh: "我看了看風景。", py: "Wǒ kàn le kàn fēngjǐng.", vi: "Tôi ngắm cảnh một chút.", rule: "Chỉ hành động ngắn diễn ra trong quá khứ.", ex: [{ zh: "她笑了笑。", py: "Tā xiào le xiào.", vi: "Cô ấy mỉm cười một cái." }], tiles: ["我", "看了看", "沙灘上的", "風景。"], answer: "我看了看沙灘上的風景。", hint: "V + 了 + V", wrong: ["我看看了沙灘上的風景。", "我了看看沙灘上的風景。", "看了看我沙灘上的風景。"] },
+                    { id: "11-7", title: "Bổ ngữ 上 (shàng): Yêu thích / gắn vào", formula: "V + 上 (愛上 / 關上)", zh: "我愛上台灣了！", py: "Wǒ àishàng Táiwān le!", vi: "Tôi phải lòng Đài Loan mất rồi!", rule: "Biểu thị bắt đầu yêu thích hoặc tiếp xúc gắn kết.", ex: [{ zh: "請把門關上。", py: "Qǐng bǎ mén guānshàng.", vi: "Vui lòng đóng cửa lại." }], tiles: ["我", "愛上", "這裡的", "海邊了。"], answer: "我愛上這裡的海邊了。", hint: "愛 + 上", wrong: ["我上愛這裡的海邊了。", "愛上我海邊這裡了。", "我愛這裡的上邊海了。"] }
+                ]
+            },
+            {
+                id: "12", title: "Bài 12: 怎麼吃才健康？", vi: "Ăn thế nào mới khỏe?", color: "#15803d", hover: "#166534",
+                points: [
+                    { id: "12-1", title: "讓 (ràng): Để, khiến, cho phép", formula: "A + 讓 + B + VP / Vs", zh: "漢堡讓他變胖了。", py: "Hànbǎo ràng tā biàn pàng le.", vi: "Hamburger khiến anh ấy béo lên.", rule: "Động từ sai khiến, diễn tả nguyên nhân dẫn đến kết quả.", ex: [{ zh: "多吃青菜讓我很健康。", py: "Duō chī qīngcài ràng wǒ hěn jiànkāng.", vi: "Ăn nhiều rau xanh giúp tôi rất khỏe." }], tiles: ["吃素", "讓", "她", "變瘦了。"], answer: "吃素讓她變瘦了。", hint: "A 讓 B + kết quả", wrong: ["讓吃素她變瘦了。", "吃素她讓變瘦了。", "吃素變瘦讓她了。"] },
+                    { id: "12-2", title: "快一點 (kuài yìdiǎn): Nhanh lên chút", formula: "Vs + 一點 (mệnh lệnh/gợi ý)", zh: "我們快一點進去吧。", py: "Wǒmen kuài yìdiǎn jìnqù ba.", vi: "Chúng ta vào nhanh hơn chút đi.", rule: "Dùng thúc giục hoặc đề nghị điều chỉnh mức độ.", ex: [{ zh: "請你走快一點。", py: "Qǐng nǐ zǒu kuài yìdiǎn.", vi: "Bạn đi nhanh hơn chút nhé." }], tiles: ["請", "走", "快一點", "吧！"], answer: "請走快一點吧！", hint: "V + 快一點", wrong: ["請一點快走吧！", "請快一點吧走！", "快一點請吧走！"] },
+                    { id: "12-3", title: "Bổ ngữ 起 (qǐ): Đề cập tới, nhắc tới", formula: "聊起 / 談起 / 說起 + N", zh: "說起健康，他很注意。", py: "Shuōqǐ jiànkāng, tā hěn zhùyì.", vi: "Nhắc đến sức khỏe, anh ấy rất chú ý.", rule: "Bắt đầu đề cập tới một chủ đề trong câu chuyện.", ex: [{ zh: "我們聊起吃素的事。", py: "Wǒmen liáoqǐ chīsù de shì.", vi: "Chúng tôi nhắc đến chuyện ăn chay." }], tiles: ["說起", "健康，", "我", "很注意。"], answer: "說起健康，我很注意。", hint: "說起 + chủ đề", wrong: ["起說健康，我很注意。", "說健康起，我很注意。", "我很注意說起健康。"] },
+                    { id: "12-4", title: "只要 (zhǐyào) … 就 (jiù) …", formula: "只要 + Điều kiện đủ，(S) + 就 + Kết quả", zh: "只要少吃油膩，就不會胖。", py: "Zhǐyào shǎo chī yóunì, jiù bú huì pàng.", vi: "Chỉ cần ăn ít dầu mỡ thì sẽ không béo.", rule: "Biểu thị điều kiện đủ ('chỉ cần... thì...').", ex: [{ zh: "只要多運動就健康。", py: "Zhǐyào duō yùndòng jiù jiànkāng.", vi: "Chỉ cần tập thể dục nhiều thì khỏe." }], tiles: ["只要", "多吃青菜，", "就", "很健康。"], answer: "只要多吃青菜，就很健康。", hint: "只要 ... 就 ...", wrong: ["就多吃青菜，只要很健康。", "只要就多吃青菜很健康。", "多吃青菜只要健康就。"] },
+                    { id: "12-5", title: "越 (yuè) … 越 (yuè) …", formula: "S + 越 + A + 越 + B", zh: "沙拉越吃越好吃。", py: "Shālā yuè chī yuè hǎochī.", vi: "Salad càng ăn càng ngon.", rule: "Diễn tả mức độ tăng tiến song song.", ex: [{ zh: "他越瘦越漂亮。", py: "Tā yuè shòu yuè piàoliang.", vi: "Cô ấy càng gầy càng xinh." }], tiles: ["素菜", "越吃", "越", "好吃。"], answer: "素菜越吃越好吃。", hint: "越 A 越 B", wrong: ["素菜吃越好吃越。", "越素菜吃越好吃。", "素菜越越吃好吃。"] },
+                    { id: "12-6", title: "Chủ đề tương phản (Topic as Contrastive)", formula: "Chủ đề 1 + VP1，Chủ đề 2 + VP2", zh: "速食他不喜歡，素食他很喜歡。", py: "Sùshí tā bù xǐhuan, sùshí tā hěn xǐhuan.", vi: "Đồ ăn nhanh anh ấy không thích, đồ chay anh ấy rất thích.", rule: "Đưa hai đối tượng lên đầu mỗi vế để đối chiếu rõ ràng.", ex: [{ zh: "炸的太油，烤的比較好。", py: "Zhá de tài yóu, kǎo de bǐjiào hǎo.", vi: "Đồ chiên ngấy quá, đồ nướng tốt hơn." }], tiles: ["炸的", "太油，", "烤的", "比較好。"], answer: "炸的太油，烤的比較好。", hint: "Đối chiếu 2 vế song song", wrong: ["太油炸的，比較好烤的。", "炸的烤的太油比較好。", "比較好炸的太油烤的。"] }
+                ]
+            },
+            {
+                id: "13", title: "Bài 13: 我的手機掉了", vi: "Điện thoại của tôi bị mất rồi", color: "#334155", hover: "#1e293b",
+                points: [
+                    { id: "13-1", title: "V + 過 (guo): Hoàn tất hành động", formula: "S + V + 過 + O (了)", zh: "我檢查過電子郵件了。", py: "Wǒ jiǎnchá guo diànzǐ yóujiàn le.", vi: "Tôi đã kiểm tra xong email rồi.", rule: "Biểu thị việc đã hoàn tất/thực hiện rồi (khác nghĩa trải nghiệm ở Bài 3).", ex: [{ zh: "我吃過飯了。", py: "Wǒ chī guo fàn le.", vi: "Tôi ăn cơm rồi." }], tiles: ["我", "檢查過", "郵件", "了。"], answer: "我檢查過郵件了。", hint: "V + 過 + O + 了", wrong: ["我過檢查郵件了。", "我檢查郵件過了。", "檢查過我郵件了。"] },
+                    { id: "13-2", title: "Bổ ngữ 走 (zǒu): Rời đi / mang đi", formula: "V + 走 (拿走)", zh: "我的手機被人拿走了。", py: "Wǒ de shǒujī bèi rén ná zǒu le.", vi: "Điện thoại tôi bị người ta cầm đi rồi.", rule: "Chỉ sự vật hoặc người di chuyển xa khỏi vị trí ban đầu.", ex: [{ zh: "他已經走了。", py: "Tā yǐjīng zǒu le.", vi: "Anh ấy đi rồi." }], tiles: ["手機", "被別人", "拿走", "了。"], answer: "手機被別人拿走了。", hint: "拿 + 走", wrong: ["手機被別人走拿了。", "拿走手機被別人了。", "手機別人被拿走了。"] },
+                    { id: "13-3", title: "Câu cầu khiến với 叫 (jiào)", formula: "A + 叫 + B + VP", zh: "老師叫我充電。", py: "Lǎoshī jiào wǒ chōngdiàn.", vi: "Thầy giáo bảo tôi sạc pin.", rule: "Yêu cầu, bảo ai đó làm gì.", ex: [{ zh: "他叫我立刻查班機。", py: "Tā jiào wǒ lìkè chá bānjī.", vi: "Anh ấy bảo tôi tra chuyến bay ngay." }], tiles: ["他", "叫我", "立刻", "查班機。"], answer: "他叫我立刻查班機。", hint: "A 叫 B + VP", wrong: ["他我叫立刻查班機。", "叫我他立刻查班機。", "他查班機立刻叫我。"] },
+                    { id: "13-4", title: "別再 (bié zài) … 了 (le): Đừng... nữa", formula: "別再 + VP + 了", zh: "別再低頭看手機了！", py: "Bié zài dītóu kàn shǒujī le!", vi: "Đừng cúi đầu nhìn điện thoại nữa!", rule: "Khuyên răn chấm dứt hành động lặp lại.", ex: [{ zh: "別再生氣了。", py: "Bié zài shēngqì le.", vi: "Đừng giận nữa." }], tiles: ["別再", "低頭", "看手機", "了！"], answer: "別再低頭看手機了！", hint: "別再 ... 了", wrong: ["再別低頭看手機了！", "別低頭再看手機了！", "別再看手機了低頭！"] },
+                    { id: "13-5", title: "會 (huì) … 的 (de): Khẳng định chắc chắn", formula: "S + 會 + VP + 的", zh: "手機會找到的。", py: "Shǒujī huì zhǎodào de.", vi: "Điện thoại nhất định sẽ tìm thấy thôi.", rule: "Thể hiện sự cam đoan, tin chắc điều gì sẽ xảy ra.", ex: [{ zh: "一切都會正常的。", py: "Yíqiè dōu huì zhèngcháng de.", vi: "Mọi thứ đều sẽ bình thường thôi." }], tiles: ["手機", "一定會", "找到", "的。"], answer: "手機一定會找到的。", hint: "會 ... 的", wrong: ["手機的會找到一定。", "會找到的手機一定。", "一定會手機找到的。"] },
+                    { id: "13-6", title: "透過 (tòuguò) …: Thông qua, bằng cách", formula: "透過 + Phương tiện/Cách thức + VP", zh: "我透過網路看新聞。", py: "Wǒ tòuguò wǎnglù kàn xīnwén.", vi: "Tôi xem tin tức thông qua mạng internet.", rule: "Chỉ phương tiện trung gian thực hiện hành động.", ex: [{ zh: "透過簡訊聯絡很方便。", py: "Tòuguò jiǎnxùn liánluò hěn fāngbiàn.", vi: "Liên lạc qua tin nhắn rất tiện." }], tiles: ["我", "透過網路", "看", "消息。"], answer: "我透過網路看消息。", hint: "透過 + công cụ + VP", wrong: ["我看消息透過網路。", "透過我網路看消息。", "網路透過我看消息。"] },
+                    { id: "13-7", title: "才 (cái) … 就 (jiù) …: Mới... mà đã...", formula: "S + 才 + A，就 + B", zh: "手機才充電十分鐘就沒電了。", py: "Shǒujī cái chōngdiàn shí fēnzhōng jiù méi diàn le.", vi: "Điện thoại mới sạc 10 phút mà đã hết pin rồi.", rule: "Biểu thị sự ngạc nhiên, tiếc nuối vì điều gì diễn ra quá sớm.", ex: [{ zh: "才早上七點他就起床了。", py: "Cái zǎoshang qī diǎn tā jiù qǐchuáng le.", vi: "Mới 7 giờ sáng anh ấy đã dậy rồi." }], tiles: ["他", "才買", "一天", "就掉了。"], answer: "他才買一天就掉了。", hint: "才 A 就 B", wrong: ["他就買一天才掉了。", "才就他買一天掉了。", "他一天才就買掉了。"] },
+                    { id: "13-8", title: "Tần suất với 每 (měi) + Thời gian", formula: "每 + Thời gian (+ 都) + VP", zh: "我每天早上都查郵件。", py: "Wǒ měi tiān zǎoshang dōu chá yóujiàn.", vi: "Sáng nào tôi cũng kiểm tra email.", rule: "Diễn tả hành động lặp đi lặp lại đều đặn.", ex: [{ zh: "他每個禮拜去健身房。", py: "Tā měi ge lǐbài qù jiànshēnfáng.", vi: "Mỗi tuần anh ấy đều đi phòng gym." }], tiles: ["我", "每天", "都", "充電。"], answer: "我每天都充電。", hint: "每天 + 都 + V", wrong: ["我都每天充電。", "每天我充電都。", "我充電每天都。"] },
+                    { id: "13-9", title: "只有 (zhǐyǒu) …，才 (cái) …", formula: "只有 + Điều kiện duy nhất，才 + Kết quả", zh: "只有他才做得到。", py: "Zhǐyǒu tā cái zuòdedào.", vi: "Chỉ có anh ấy mới làm được.", rule: "Nhấn mạnh điều kiện duy nhất cần thiết.", ex: [{ zh: "只有認真練習才會進步。", py: "Zhǐyǒu rènzhēn liànxí cái huì jìnbù.", vi: "Chỉ có chăm luyện tập mới tiến bộ." }], tiles: ["只有", "認真，", "才", "會成功。"], answer: "只有認真，才會成功。", hint: "只有 ... 才 ...", wrong: ["才認真，只有會成功。", "只有會成功，才認真。", "認真只有會成功才。"] }
+                ]
+            },
+            {
+                id: "14", title: "Bài 14: 我要開始找工作了", vi: "Tôi sắp bắt đầu tìm việc rồi", color: "#2563eb", hover: "#1d4ed8",
+                points: [
+                    { id: "14-1", title: "就要 (jiùyào) … 了 (le)", formula: "S + 就要 + VP + 了", zh: "我就要畢業了。", py: "Wǒ jiùyào bìyè le.", vi: "Tôi sắp tốt nghiệp rồi.", rule: "Diễn tả sự việc sắp sửa xảy ra trong tương lai gần.", ex: [{ zh: "學期就要結束了。", py: "Xuéqī jiùyào jiéshù le.", vi: "Học kỳ sắp kết thúc rồi." }], tiles: ["我", "就要", "畢業", "了。"], answer: "我就要畢業了。", hint: "就要 ... 了", wrong: ["我要就畢業了。", "我畢業就要了。", "就要我了畢業。"] },
+                    { id: "14-2", title: "說到 (shuōdào) / 談到 (tándào) …", formula: "說到 / 談到 + Chủ đề，...", zh: "說到將來，我很有想法。", py: "Shuōdào jiānglái, wǒ hěn yǒu xiǎngfǎ.", vi: "Nhắc đến tương lai, tôi có rất nhiều ý tưởng.", rule: "Mở đầu câu bằng việc nhắc đến chủ đề.", ex: [{ zh: "談到企業管理，她很懂。", py: "Tándào qǐyè guǎnlǐ, tā hěn dǒng.", vi: "Nói về quản trị doanh nghiệp, cô ấy rất rành." }], tiles: ["說到", "將來，", "我很有", "想法。"], answer: "說到將來，我很有想法。", hint: "說到 + chủ đề", wrong: ["到說將來，我很有想法。", "將來說到，很有我想法。", "我很有說到將來想法。"] },
+                    { id: "14-3", title: "對 (duì) A 有 (yǒu) B", formula: "S + 對 + A + 有 + (興趣/幫助/信心)", zh: "他對管理系有興趣。", py: "Tā duì guǎnlǐxì yǒu xìngqù.", vi: "Anh ấy có hứng thú với khoa quản trị.", rule: "Biểu thị thái độ/tác động hướng tới đối tượng A.", ex: [{ zh: "這對發音很有幫助。", py: "Zhè duì fāyīn hěn yǒu bāngzhù.", vi: "Điều này rất có ích cho phát âm." }], tiles: ["這", "對發音", "很有", "幫助。"], answer: "這對發音很有幫助。", hint: "對 + A + 有 + B", wrong: ["這很有幫助對發音。", "對這發音很有幫助。", "這發音對有很幫助。"] },
+                    { id: "14-4", title: "連 (lián) … 都 (dōu) …", formula: "S + 連 + N/VP + 都/也 + ...", zh: "他連聲調都念很準。", py: "Tā lián shēngdiào dōu niàn hěn zhǔn.", vi: "Ngay cả thanh điệu anh ấy cũng đọc rất chuẩn.", rule: "Nhấn mạnh cực điểm ('ngay cả... cũng...').", ex: [{ zh: "我連這句話都懂了。", py: "Wǒ lián zhè jù huà dōu dǒng le.", vi: "Ngay cả câu này tôi cũng hiểu rồi." }], tiles: ["他", "連聲調", "都", "念很準。"], answer: "他連聲調都念很準。", hint: "連 ... 都 ...", wrong: ["他都連聲調念很準。", "連他聲調都念很準。", "他聲調連念都準很。"] },
+                    { id: "14-5", title: "不但 (búdàn) …，而且 (érqiě) …", formula: "不但 + Vế 1，而且 + Vế 2", zh: "他不但會英文，而且會中文。", py: "Tā búdàn huì Yīngwén, érqiě huì Zhōngwén.", vi: "Anh ấy không những biết tiếng Anh mà còn biết tiếng Trung.", rule: "Liên kết hai ý tăng tiến ('không những... mà còn...').", ex: [{ zh: "這家公司不但大，而且福利好。", py: "Zhè jiā gōngsī búdàn dà, érqiě fúlì hǎo.", vi: "Công ty này không những lớn mà phúc lợi còn tốt." }], tiles: ["他不但", "會中文，", "而且", "會法文。"], answer: "他不但會中文，而且會法文。", hint: "不但 ... 而且 ...", wrong: ["他而且會中文，不但會法文。", "不但他而且會中文會法文。", "會中文他不但會法文而且。"] },
+                    { id: "14-6", title: "Câu chữ 把 chỉ sự việc không chủ ý", formula: "S + 把 + O + V + 壞 / 忘 / 丟", zh: "我把機會弄丟了。", py: "Wǒ bǎ jīhuì nòng diū le.", vi: "Tôi vô tình làm mất cơ hội rồi.", rule: "Dùng 把 mô tả hành động vô ý gây ra kết quả không mong muốn.", ex: [{ zh: "她把發音念錯了。", py: "Tā bǎ fāyīn niàn cuò le.", vi: "Cô ấy đọc nhầm phát âm rồi." }], tiles: ["她", "把發音", "念錯", "了。"], answer: "她把發音念錯了。", hint: "把 + O + V + 錯 + 了", wrong: ["她念錯把發音了。", "把發音了她念錯。", "她把念錯發音了。"] }
+                ]
+            },
+            {
+                id: "15", title: "Bài 15: 過春節", vi: "Đón Tết Nguyên Đán", color: "#dc2626", hover: "#b91c1c",
+                points: [
+                    { id: "15-1", title: "Giới từ sau động từ 到 (dào)", formula: "S + V + 到 + Thời điểm", zh: "除夕夜我們守歲到天亮。", py: "Chúxìyè wǒmen shǒusuì dào tiānliàng.", vi: "Đêm Giao thừa chúng tôi thức đón năm mới đến sáng.", rule: "Chỉ hành động kéo dài liên tục cho đến một thời điểm.", ex: [{ zh: "他睡到中午才起床。", py: "Tā shuì dào zhōngwǔ cái qǐchuáng.", vi: "Anh ấy ngủ đến trưa mới dậy." }], tiles: ["我們", "守歲", "到", "半夜。"], answer: "我們守歲到半夜。", hint: "V + 到 + thời điểm", wrong: ["我們到守歲半夜。", "到半夜我們守歲。", "我們守歲半夜到。"] },
+                    { id: "15-2", title: "Cách thức 一 M 一 M", formula: "一 + M + 一 + M (lần lượt từng cái)", zh: "孩子一個一個領壓歲錢。", py: "Háizi yí ge yí ge lǐng yāsuìqián.", vi: "Lũ trẻ lần lượt từng đứa một nhận tiền lì xì.", rule: "Diễn tả hành động diễn ra tuần tự từng đơn vị.", ex: [{ zh: "請一個一個進去。", py: "Qǐng yí ge yí ge jìnqù.", vi: "Xin mời vào từng người một." }], tiles: ["孩子", "一個一個", "領", "壓歲錢。"], answer: "孩子一個一個領壓歲錢。", hint: "一個一個 + V", wrong: ["孩子領壓歲錢一個一個。", "一個一個領孩子壓歲錢。", "孩子一一個個領壓歲錢。"] },
+                    { id: "15-3", title: "Tăng tiến với 一 M 比 一 M", formula: "一 + M + 比 + 一 + M + Vs", zh: "祝福大家一年比一年好。", py: "Zhùfú dàjiā yì nián bǐ yì nián hǎo.", vi: "Chúc mọi người năm sau tốt hơn năm trước.", rule: "Biểu thị trạng thái thay đổi càng ngày càng tăng.", ex: [{ zh: "天氣一天比一天冷。", py: "Tiānqì yì tiān bǐ yì tiān lěng.", vi: "Thời tiết ngày càng lạnh hơn." }], tiles: ["祝你", "一年", "比一年", "好。"], answer: "祝你一年比一年好。", hint: "一年比一年 + Vs", wrong: ["祝你比一年一年好。", "一年好祝你比一年。", "祝你一年好比一年。"] },
+                    { id: "15-4", title: "Nghĩa khởi phát với 起來 (qǐlái)", formula: "S + V / Vs + 起來 (了)", zh: "街上熱鬧起來了！", py: "Jiē shàng rènào qǐlái le!", vi: "Ngoài phố bắt đầu náo nhiệt lên rồi!", rule: "Biểu thị một trạng thái hoặc hành động bắt đầu diễn ra.", ex: [{ zh: "快過年了，大家都忙起來。", py: "Kuài guònián le, dàjiā dōu máng qǐlái.", vi: "Sắp Tết rồi, ai nấy đều bắt đầu bận rộn." }], tiles: ["街上", "熱鬧", "起來", "了！"], answer: "街上熱鬧起來了！", hint: "Vs + 起來 + 了", wrong: ["街上起來熱鬧了！", "起來街上熱鬧了！", "街上熱鬧了起來！"] },
+                    { id: "15-5", title: "Thành ngữ bốn chữ 四字格", formula: "恭喜發財 / 平安健康 / 百年好合", zh: "過年大家常說「恭喜發財」。", py: "Guònián dàjiā cháng shuō 'gōngxǐ fācái'.", vi: "Ngày Tết mọi người thường chúc 'Cung hỷ phát tài'.", rule: "Các cụm từ cố định 4 chữ mang sắc thái trang trọng, súc tích.", ex: [{ zh: "祝你平安健康！", py: "Zhù nǐ píng'ān jiànkāng!", vi: "Chúc bạn bình an khỏe mạnh!" }], tiles: ["祝", "大家", "恭喜", "發財！"], answer: "祝大家恭喜發財！", hint: "Thành ngữ 4 chữ: 恭喜發財", wrong: ["祝大家發財恭喜！", "大家恭喜祝發財！", "恭喜發財大家祝！"] }
+                ]
+            }
+        ];
+
+        // ==================== DATA: VOCABULARY (15 LESSONS) ====================
+        const VOCAB_LESSONS = [
             {
                 id: "1", title: "Bài 1: 請問，到師大怎麼走？", color: "#0d9488", hover: "#0f766e",
                 s1: [["走","đi đến","zǒu"],["路人","người đi đường","lùrén"],["幫忙","giúp đỡ","bāngmáng"],["迷路","lạc đường","mílù"],["下","tiếp theo","xià"],["路口","ngã tư/giao lộ","lùkǒu"],["段","đoạn đường","duàn"],["過","đi qua/băng qua","guò"],["第","thứ - chỉ số thứ tự","dì"],["紅綠燈","đèn giao thông","hónglǜdēng"],["告訴","nói cho biết","gàosu"],["提款機","máy ATM","tíkuǎnjī"],["超商","cửa hàng tiện lợi","chāoshāng"],["應該","nên","yīnggāi"],["郵局","bưu điện","yóujú"],["提","rút tiền","tí"],["那邊","đằng kia","nàbiān"],["師大（師範大學）","Đại học Sư phạm","Shīdà (Shīfàn Dàxué)"],["和平東路","Đường Hòa Bình Đông","Hépíng Dōnglù"],["往前","đi thẳng về trước","wǎng qián"],["右轉","rẽ phải","yòu zhuǎn"],["聽起來","nghe có vẻ","tīng qǐlái"],["看見","nhìn thấy","kànjiàn"]],
@@ -290,18 +551,21 @@
             }
         ];
 
-        const allItems = [];
-        ALL_LESSONS.forEach(l => {
-            l.s1.forEach(([word, meaning, pinyin]) => allItems.push({ word, meaning, pinyin, section: 'S1', sectionLabel: '生詞一', lessonId: l.id, lessonTitle: l.title }));
-            l.s2.forEach(([word, meaning, pinyin]) => allItems.push({ word, meaning, pinyin, section: 'S2', sectionLabel: '生詞二', lessonId: l.id, lessonTitle: l.title }));
+        const allVocabItems = [];
+        VOCAB_LESSONS.forEach(l => {
+            l.s1.forEach(([word, meaning, pinyin]) => allVocabItems.push({ word, meaning, pinyin, section: 'S1', sectionLabel: '生詞一', lessonId: l.id, lessonTitle: l.title }));
+            l.s2.forEach(([word, meaning, pinyin]) => allVocabItems.push({ word, meaning, pinyin, section: 'S2', sectionLabel: '生詞二', lessonId: l.id, lessonTitle: l.title }));
         });
 
+        // ==================== APP STATE ====================
+        let appMode = "grammar"; // "grammar" | "vocab"
+        let currentTab = "flashcard";
         let currentLessonId = "1";
-        let currentPool = [];
-        let dataset = [];
-        let idx = 0;
 
-        // ===== TTS OPTIMIZED FOR IPHONE / SAFARI =====
+        let gCurrentPoints = [], gActivePoints = [], gIdx = 0;
+        let vCurrentPool = [], vDataset = [], vIdx = 0;
+
+        // ==================== TTS OPTIMIZED FOR IPHONE / SAFARI ====================
         const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
         let voices = [], ttsUnlocked = false, voiceBoxVisible = false;
 
@@ -341,7 +605,7 @@
             try {
                 if (!synth || !text) return;
                 loadVoices();
-                const clean = String(text).replace(/[（）()]/g, '').trim();
+                const clean = String(text).replace(/[（）()]/g, '').split('／')[0].split('——')[0].trim();
                 if (!clean) return;
                 const utt = new SpeechSynthesisUtterance(clean);
                 const chosen = pickChineseVoice();
@@ -363,7 +627,7 @@
             const zh = getChineseVoices();
             const active = pickChineseVoice();
             if (!zh.length) {
-                box.innerHTML = `<div class="voice-status-header"><span><i class="fa-solid fa-circle-exclamation" style="color:var(--warning)"></i> Chưa tìm thấy giọng zh*</span><button class="voice-test-link" onclick="toggleVoiceCheck()">Đóng</button></div><div style="color:var(--text-muted)">Tổng giọng: ${voices.length}. Trên iPhone vào <strong>Cài đặt → Trợ năng → Nội dung được đọc nói → Giọng nói → Chinese</strong> để kiểm tra.</div>`;
+                box.innerHTML = `<div class="voice-status-header"><span><i class="fa-solid fa-circle-exclamation" style="color:var(--warning)"></i> Chưa thấy giọng tiếng Trung (zh*)</span><button class="voice-test-link" onclick="toggleVoiceCheck()">Đóng</button></div><div style="color:var(--text-muted)">Tổng giọng: ${voices.length}. Trên iPhone vào <strong>Cài đặt → Trợ năng → Nội dung được đọc nói → Giọng nói → Chinese</strong> để kiểm tra.</div>`;
                 return;
             }
             box.innerHTML = `<div class="voice-status-header"><span><i class="fa-solid fa-circle-check" style="color:var(--success)"></i> Có ${zh.length} giọng zh — Đang chọn: <strong>${active ? `${active.name} [${active.lang}]` : 'zh-TW'}</strong></span><span style="display:flex;gap:10px;"><button class="voice-test-link" onclick="speakZh('請問，到師大怎麼走？')">Nghe thử</button><button class="voice-test-link" onclick="toggleVoiceCheck()">Đóng</button></span></div><div class="voice-chip-list">${zh.map(v => `<span class="voice-chip ${active && v.voiceURI === active.voiceURI ? 'active-voice' : ''}">${v.name} (${v.lang})</span>`).join('')}</div>`;
@@ -375,103 +639,319 @@
             else box.classList.remove('visible');
         }
 
-        // ===== LESSON & FILTER =====
+        // ==================== MODE, LESSON & TAB MANAGEMENT ====================
+        function setAppMode(mode) {
+            appMode = mode;
+            document.getElementById('modeBtnGrammar').classList.toggle('active', mode === 'grammar');
+            document.getElementById('modeBtnVocab').classList.toggle('active', mode === 'vocab');
+            currentTab = 'flashcard';
+            renderNavTabs();
+            selectLesson(currentLessonId);
+        }
+
+        function renderNavTabs() {
+            const nav = document.getElementById('navTabs');
+            if (appMode === 'grammar') {
+                nav.innerHTML = `
+                    <button type="button" class="tab-btn ${currentTab === 'flashcard' ? 'active' : ''}" onclick="switchTab('flashcard')"><i class="fa-solid fa-clone"></i> Thẻ Ngữ Pháp 3D</button>
+                    <button type="button" class="tab-btn ${currentTab === 'quiz' ? 'active' : ''}" onclick="switchTab('quiz')"><i class="fa-solid fa-circle-question"></i> Trắc Nghiệm Anki</button>
+                    <button type="button" class="tab-btn ${currentTab === 'builder' ? 'active' : ''}" onclick="switchTab('builder')"><i class="fa-solid fa-puzzle-piece"></i> Game Sắp Xếp Câu</button>
+                `;
+            } else {
+                nav.innerHTML = `
+                    <button type="button" class="tab-btn ${currentTab === 'flashcard' ? 'active' : ''}" onclick="switchTab('flashcard')"><i class="fa-solid fa-clone"></i> Thẻ Ghi Nhớ 3D</button>
+                    <button type="button" class="tab-btn ${currentTab === 'quiz' ? 'active' : ''}" onclick="switchTab('quiz')"><i class="fa-solid fa-circle-question"></i> Trắc Nghiệm Anki</button>
+                    <button type="button" class="tab-btn ${currentTab === 'match' ? 'active' : ''}" onclick="switchTab('match')"><i class="fa-solid fa-puzzle-piece"></i> Ghép Cặp</button>
+                    <button type="button" class="tab-btn ${currentTab === 'spell' ? 'active' : ''}" onclick="switchTab('spell')"><i class="fa-solid fa-headphones"></i> Nghe & Viết Anki</button>
+                `;
+            }
+        }
+
         function renderLessonBar() {
-            document.getElementById('lessonBar').innerHTML = ALL_LESSONS.map(l => `
+            const totalCount = appMode === 'grammar'
+                ? GRAMMAR_LESSONS.reduce((s, l) => s + l.points.length, 0)
+                : allVocabItems.length;
+            const list = appMode === 'grammar' ? GRAMMAR_LESSONS : VOCAB_LESSONS;
+            document.getElementById('lessonBar').innerHTML = list.map(l => `
                 <button type="button" class="lesson-pill ${currentLessonId === l.id ? 'active' : ''}" onclick="selectLesson('${l.id}')">Bài ${l.id}</button>
-            `).join('') + `<button type="button" class="lesson-pill ${currentLessonId === 'ALL' ? 'active' : ''}" onclick="selectLesson('ALL')">Tất cả 15 bài (${allItems.length})</button>`;
+            `).join('') + `<button type="button" class="lesson-pill ${currentLessonId === 'ALL' ? 'active' : ''}" onclick="selectLesson('ALL')">Tất cả 15 bài (${totalCount})</button>`;
         }
 
         function selectLesson(lessonId) {
             currentLessonId = lessonId;
             renderLessonBar();
-            const sel = document.getElementById('sectionFilter');
-            if (lessonId === 'ALL') {
-                document.documentElement.style.setProperty('--primary', '#0d9488');
-                document.documentElement.style.setProperty('--primary-hover', '#0f766e');
-                currentPool = [...allItems];
-                document.getElementById('headerTitle').innerText = 'Đương Đại Trung Văn 2 · Tất cả 15 bài';
-                document.getElementById('headerCount').innerText = `${currentPool.length} từ`;
-                sel.innerHTML = `<option value="ALL">Tất cả 15 bài (${currentPool.length} từ)</option><option value="S1">Chỉ 生詞一</option><option value="S2">Chỉ 生詞二</option>`;
+            const sel = document.getElementById('itemFilter');
+
+            if (appMode === 'grammar') {
+                if (lessonId === 'ALL') {
+                    document.documentElement.style.setProperty('--primary', '#0d9488');
+                    document.documentElement.style.setProperty('--primary-hover', '#0f766e');
+                    gCurrentPoints = GRAMMAR_LESSONS.flatMap(l => l.points.map((p, idx) => ({ ...p, tag: `${l.title} · Điểm ${idx + 1}`, lessonId: l.id })));
+                    document.getElementById('headerTitle').innerText = 'Ngữ Pháp Đương Đại Trung Văn 2 (Bài 1 - 15)';
+                    document.getElementById('headerCount').innerText = `${gCurrentPoints.length} điểm`;
+                    sel.innerHTML = `<option value="ALL">Tất cả 15 bài (${gCurrentPoints.length} điểm ngữ pháp)</option>` +
+                        GRAMMAR_LESSONS.map(l => `<option value="L_${l.id}">${l.title} (${l.points.length})</option>`).join('');
+                } else {
+                    const l = GRAMMAR_LESSONS.find(x => x.id === lessonId) || GRAMMAR_LESSONS[0];
+                    document.documentElement.style.setProperty('--primary', l.color);
+                    document.documentElement.style.setProperty('--primary-hover', l.hover);
+                    gCurrentPoints = l.points.map((p, idx) => ({ ...p, tag: `Điểm ngữ pháp ${idx + 1} · Bài ${l.id}`, lessonId: l.id }));
+                    document.getElementById('headerTitle').innerText = `Ngữ Pháp · ${l.title}`;
+                    document.getElementById('headerCount').innerText = `${gCurrentPoints.length} điểm`;
+                    sel.innerHTML = `<option value="ALL">Tất cả ngữ pháp Bài ${l.id} (${gCurrentPoints.length} điểm)</option>` +
+                        gCurrentPoints.map((p, idx) => `<option value="${p.id}">${idx + 1}. ${p.title}</option>`).join('');
+                }
+                gActivePoints = [...gCurrentPoints];
+                gIdx = 0;
             } else {
-                const l = ALL_LESSONS.find(x => x.id === lessonId) || ALL_LESSONS[0];
-                document.documentElement.style.setProperty('--primary', l.color);
-                document.documentElement.style.setProperty('--primary-hover', l.hover);
-                currentPool = allItems.filter(it => it.lessonId === l.id);
-                document.getElementById('headerTitle').innerText = `Đương Đại Trung Văn 2 · ${l.title}`;
-                document.getElementById('headerCount').innerText = `${currentPool.length} từ`;
-                sel.innerHTML = `<option value="ALL">Tất cả Bài ${l.id} (${currentPool.length} từ)</option><option value="S1">生詞一 (${l.s1.length} từ)</option><option value="S2">生詞二 (${l.s2.length} từ)</option>`;
+                if (lessonId === 'ALL') {
+                    document.documentElement.style.setProperty('--primary', '#0d9488');
+                    document.documentElement.style.setProperty('--primary-hover', '#0f766e');
+                    vCurrentPool = [...allVocabItems];
+                    document.getElementById('headerTitle').innerText = 'Từ Vựng Đương Đại Trung Văn 2 · Tất cả 15 bài';
+                    document.getElementById('headerCount').innerText = `${vCurrentPool.length} từ`;
+                    sel.innerHTML = `<option value="ALL">Tất cả 15 bài (${vCurrentPool.length} từ)</option><option value="S1">Chỉ 生詞一</option><option value="S2">Chỉ 生詞二</option>`;
+                } else {
+                    const l = VOCAB_LESSONS.find(x => x.id === lessonId) || VOCAB_LESSONS[0];
+                    document.documentElement.style.setProperty('--primary', l.color);
+                    document.documentElement.style.setProperty('--primary-hover', l.hover);
+                    vCurrentPool = allVocabItems.filter(it => it.lessonId === l.id);
+                    document.getElementById('headerTitle').innerText = `Từ Vựng · ${l.title}`;
+                    document.getElementById('headerCount').innerText = `${vCurrentPool.length} từ`;
+                    sel.innerHTML = `<option value="ALL">Tất cả Bài ${l.id} (${vCurrentPool.length} từ)</option><option value="S1">生詞一 (${l.s1.length} từ)</option><option value="S2">生詞二 (${l.s2.length} từ)</option>`;
+                }
+                vDataset = [...vCurrentPool];
+                vIdx = 0;
             }
-            dataset = [...currentPool];
-            idx = 0;
-            renderCard();
-            if (document.getElementById('quiz-view').classList.contains('active')) startQuiz();
-            if (document.getElementById('match-view').classList.contains('active')) startMatch();
-            if (document.getElementById('spell-view').classList.contains('active')) startSpell();
+            activateCurrentPanel();
         }
 
-        function applySectionFilter(val) {
-            dataset = val === 'ALL' ? [...currentPool] : currentPool.filter(it => it.section === val);
-            idx = 0;
-            renderCard();
-            if (document.getElementById('quiz-view').classList.contains('active')) startQuiz();
-            if (document.getElementById('match-view').classList.contains('active')) startMatch();
-            if (document.getElementById('spell-view').classList.contains('active')) startSpell();
+        function applyFilter(val) {
+            if (appMode === 'grammar') {
+                if (val === 'ALL') gActivePoints = [...gCurrentPoints];
+                else if (val.startsWith('L_')) gActivePoints = gCurrentPoints.filter(p => p.lessonId === val.replace('L_', ''));
+                else gActivePoints = gCurrentPoints.filter(p => p.id === val);
+                gIdx = 0;
+            } else {
+                vDataset = val === 'ALL' ? [...vCurrentPool] : vCurrentPool.filter(it => it.section === val);
+                vIdx = 0;
+            }
+            activateCurrentPanel();
         }
 
-        function switchTab(tab, btn) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        function switchTab(tab) {
+            currentTab = tab;
+            renderNavTabs();
+            activateCurrentPanel();
+        }
+
+        function activateCurrentPanel() {
+            clearInterval(matchInt);
+            clearInterval(bTimerId);
             document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
-            btn.classList.add('active');
-            document.getElementById(`${tab}-view`).classList.add('active');
-            if (tab === 'quiz') startQuiz();
-            if (tab === 'match') startMatch();
-            if (tab === 'spell') startSpell();
+            const prefix = appMode === 'grammar' ? 'g' : 'v';
+            const panel = document.getElementById(`${prefix}-${currentTab}-view`);
+            if (panel) panel.classList.add('active');
+
+            if (appMode === 'grammar') {
+                if (currentTab === 'flashcard') renderGrammarCard();
+                if (currentTab === 'quiz') startGrammarQuiz();
+                if (currentTab === 'builder') resetBuilder();
+            } else {
+                if (currentTab === 'flashcard') renderVocabCard();
+                if (currentTab === 'quiz') startVocabQuiz();
+                if (currentTab === 'match') startMatch();
+                if (currentTab === 'spell') startSpell();
+            }
         }
 
-        // ===== 1. FLASHCARD =====
-        function renderCard() {
-            document.getElementById('mainCard').classList.remove('flipped');
-            const item = dataset[idx];
+        // ==================== GRAMMAR 1: 3D FLASHCARD ====================
+        function renderGrammarCard() {
+            document.getElementById('gCard').classList.remove('flipped');
+            const item = gActivePoints[gIdx];
             if (!item) return;
-            document.getElementById('cardTag').innerText = `${item.lessonTitle} · ${item.sectionLabel}`;
-            document.getElementById('cardHanzi').innerText = item.word;
-            document.getElementById('cardPinyin').innerText = item.pinyin || '';
-            document.getElementById('cardPinyinBack').innerText = item.pinyin || '';
-            document.getElementById('cardMeaning').innerText = item.meaning;
-            document.getElementById('cardLessonNote').innerText = `${item.lessonTitle} (${item.sectionLabel})`;
-            document.getElementById('cardProgress').innerText = `${idx + 1} / ${dataset.length}`;
+            document.getElementById('gFrontTag').innerText = item.tag;
+            document.getElementById('gFrontTitle').innerText = item.title;
+            document.getElementById('gFrontFormula').innerText = item.formula;
+            document.getElementById('gSampleZh').innerText = item.zh;
+            document.getElementById('gSamplePy').innerText = item.py;
+            document.getElementById('gSampleVi').innerText = item.vi;
+            document.getElementById('gBackRule').innerText = item.rule;
+            document.getElementById('gBackExamples').innerHTML = (item.ex || []).map(ex => `
+                <div class="example-item"><div class="zh">${ex.zh}</div><div class="py">${ex.py}</div><div class="vi">${ex.vi}</div></div>
+            `).join('');
+            document.getElementById('gProgress').innerText = `${gIdx + 1} / ${gActivePoints.length}`;
         }
-        function flipCard() { document.getElementById('mainCard').classList.toggle('flipped'); }
-        function nextCard() { if (idx < dataset.length - 1) { idx++; renderCard(); } }
-        function prevCard() { if (idx > 0) { idx--; renderCard(); } }
-        function speakCurrent(e) { if (e) e.stopPropagation(); if (dataset[idx]) speakZh(dataset[idx].word); }
+        function flipGrammarCard() { document.getElementById('gCard').classList.toggle('flipped'); }
+        function nextGrammarCard() { if (gIdx < gActivePoints.length - 1) { gIdx++; renderGrammarCard(); } }
+        function prevGrammarCard() { if (gIdx > 0) { gIdx--; renderGrammarCard(); } }
+        function speakGrammarSample(e) { if (e) e.stopPropagation(); if (gActivePoints[gIdx]) speakZh(gActivePoints[gIdx].zh); }
 
-        // ===== 2. QUIZ ANKI =====
-        let qQueue = [], qMastered = 0, qTotal = 0, qLocked = false, qMode = 'pinyin';
-        function setQuizMode(mode) {
-            qMode = mode;
-            document.getElementById('btnQuizPinyin').classList.toggle('active', mode === 'pinyin');
-            document.getElementById('btnQuizMeaning').classList.toggle('active', mode === 'meaning');
-            startQuiz();
+        // ==================== GRAMMAR 2: ANKI QUIZ ====================
+        let gqQueue = [], gqMastered = 0, gqTotal = 0, gqLocked = false;
+        function startGrammarQuiz() {
+            gqQueue = gActivePoints.map(p => {
+                const opts = [p.answer, ...p.wrong].sort(() => Math.random() - 0.5);
+                return {
+                    tag: p.tag,
+                    prompt: `Chọn câu ĐÚNG cho điểm ngữ pháp "${p.title}":`,
+                    sub: `Nghĩa mục tiêu: ${p.vi}`,
+                    options: opts,
+                    answer: p.answer,
+                    explain: p.rule,
+                    isReview: false
+                };
+            });
+            gqMastered = 0; gqTotal = gqQueue.length; gqLocked = false;
+            renderGrammarQuiz();
         }
-        function startQuiz() {
-            qQueue = dataset.map(it => ({ ...it, isReview: false }));
-            qMastered = 0; qTotal = qQueue.length; qLocked = false;
-            renderQuiz();
-        }
-        function renderQuiz() {
-            const box = document.getElementById('quizBox');
-            if (!qQueue.length) {
+        function renderGrammarQuiz() {
+            const box = document.getElementById('gQuizBox');
+            if (!gqQueue.length) {
                 if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
-                box.innerHTML = `<h2 style="color:var(--primary);margin-bottom:0.5rem;">🎉 Hoàn thành Trắc Nghiệm Anki!</h2><p style="color:var(--text-muted);margin-bottom:1.2rem;">Đã thuộc <strong>${qMastered} / ${qTotal}</strong> từ.</p><button type="button" class="btn-primary" onclick="startQuiz()">Làm lại</button>`;
+                box.innerHTML = `<div style="padding:1rem 0;"><h2 style="color:var(--primary);margin-bottom:0.5rem;">🎉 Hoàn thành Trắc Nghiệm Anki!</h2><p style="color:var(--text-muted);margin-bottom:1.2rem;">Đã hoàn thành <strong>${gqMastered} / ${gqTotal}</strong> câu.</p><button type="button" class="btn-primary" onclick="startGrammarQuiz()">Làm lại</button></div>`;
                 return;
             }
-            qLocked = false;
-            const q = qQueue[0];
-            const isPinyin = qMode === 'pinyin';
+            gqLocked = false;
+            const q = gqQueue[0];
+            box.innerHTML = `
+                <div class="anki-bar">
+                    <span class="stat-pill stat-mastered"><i class="fa-solid fa-check"></i> Đã thuộc: ${gqMastered} / ${gqTotal}</span>
+                    <span class="stat-pill stat-left"><i class="fa-solid fa-rotate"></i> Còn lại: ${gqQueue.length}</span>
+                </div>
+                <div><span class="badge-lesson">${q.tag}</span>${q.isReview ? '<span class="review-badge">Ôn lại</span>' : ''}</div>
+                <div class="q-prompt">${q.prompt}</div>
+                <div class="q-sub">${q.sub}</div>
+                <div class="options-grid">${q.options.map((opt, idx) => `<button type="button" class="option-btn" onclick="submitGrammarQuiz(this, ${idx})">${opt}</button>`).join('')}</div>
+                <div class="feedback-box" id="gQuizFeedback"></div>`;
+        }
+        function submitGrammarQuiz(btn, chosenIdx) {
+            if (gqLocked) return;
+            gqLocked = true;
+            const q = gqQueue.shift();
+            const isRight = q.options[chosenIdx] === q.answer;
+            const fb = document.getElementById('gQuizFeedback');
+            fb.style.display = 'block';
+            document.querySelectorAll('#gQuizBox .option-btn').forEach(b => {
+                b.disabled = true;
+                if (b.innerText === q.answer) { b.style.borderColor = 'var(--success)'; b.style.background = 'rgba(22,163,74,0.12)'; }
+            });
+            if (isRight) {
+                gqMastered++;
+                fb.style.background = 'rgba(22,163,74,0.12)'; fb.style.color = '#15803d';
+                fb.innerHTML = `<i class="fa-solid fa-circle-check"></i> Chính xác! ${q.explain}`;
+                setTimeout(renderGrammarQuiz, 900);
+            } else {
+                btn.style.borderColor = 'var(--danger)'; btn.style.background = 'rgba(220,38,38,0.12)';
+                fb.style.background = 'rgba(220,38,38,0.12)'; fb.style.color = '#b91c1c';
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Chưa đúng (${q.answer}). ${q.explain} — <em>Sẽ ôn lại!</em>`;
+                q.isReview = true;
+                gqQueue.splice(Math.min(2, gqQueue.length), 0, q);
+                setTimeout(renderGrammarQuiz, 1700);
+            }
+        }
+
+        // ==================== GRAMMAR 3: SENTENCE BUILDER GAME ====================
+        let bList = [], bIdx = 0, chosenTiles = [], bTimerId = null, bSec = 0, bChecked = false;
+        function resetBuilder() {
+            clearInterval(bTimerId);
+            bSec = 0; bChecked = false;
+            document.getElementById('bTimer').innerText = '0.0';
+            bList = gActivePoints.map(p => ({ vi: p.vi, hint: p.hint, tiles: [...p.tiles].sort(() => Math.random() - 0.5), answer: p.answer }));
+            bIdx = 0;
+            bTimerId = setInterval(() => { bSec += 0.1; document.getElementById('bTimer').innerText = bSec.toFixed(1); }, 100);
+            renderBuilderQuestion();
+        }
+        function renderBuilderQuestion() {
+            bChecked = false; chosenTiles = [];
+            const item = bList[bIdx];
+            if (!item) return;
+            document.getElementById('bIndex').innerText = bIdx + 1;
+            document.getElementById('bTotal').innerText = bList.length;
+            document.getElementById('bTargetVi').innerText = item.vi;
+            document.getElementById('bHintRule').innerText = item.hint;
+            document.getElementById('buildFeedback').style.display = 'none';
+            document.getElementById('btnCheckBuild').disabled = false;
+            document.getElementById('btnNextBuild').style.display = 'none';
+            renderSlots();
+        }
+        function renderSlots() {
+            const item = bList[bIdx];
+            document.getElementById('answerSlot').innerHTML = chosenTiles.map((t, i) => `<button type="button" class="tile-btn hanzi-tile" onclick="removeTile(${i})" ${bChecked ? 'disabled' : ''}>${t}</button>`).join('');
+            const remaining = [...item.tiles];
+            chosenTiles.forEach(u => { const pos = remaining.indexOf(u); if (pos !== -1) remaining.splice(pos, 1); });
+            document.getElementById('bankSlot').innerHTML = item.tiles.map((t, idx) => {
+                const isUsed = !remaining.includes(t) && chosenTiles.filter(x => x === t).length >= item.tiles.filter(x => x === t).length;
+                return `<button type="button" class="tile-btn hanzi-tile" onclick="addTile(${idx})" ${isUsed || bChecked ? 'disabled' : ''}>${t}</button>`;
+            }).join('');
+        }
+        function addTile(tileIdx) { if (bChecked) return; chosenTiles.push(bList[bIdx].tiles[tileIdx]); renderSlots(); }
+        function removeTile(i) { if (bChecked) return; chosenTiles.splice(i, 1); renderSlots(); }
+        function clearAnswerSlot() { if (bChecked) return; chosenTiles = []; renderSlots(); }
+        function checkBuildSentence() {
+            if (bChecked) return;
+            const item = bList[bIdx];
+            const built = chosenTiles.join('');
+            const fb = document.getElementById('buildFeedback');
+            fb.style.display = 'block'; bChecked = true;
+            document.getElementById('btnCheckBuild').disabled = true;
+            renderSlots();
+            if (built === item.answer) {
+                fb.style.background = 'rgba(22,163,74,0.12)'; fb.style.color = '#15803d';
+                fb.innerHTML = `<i class="fa-solid fa-circle-check"></i> Chính xác! <strong>${item.answer}</strong>`;
+                speakZh(item.answer);
+            } else {
+                fb.style.background = 'rgba(220,38,38,0.12)'; fb.style.color = '#b91c1c';
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Câu của bạn: <em>${built || '(trống)'}</em> — Đáp án đúng: <strong>${item.answer}</strong>`;
+            }
+            if (bIdx < bList.length - 1) document.getElementById('btnNextBuild').style.display = 'inline-flex';
+            else { clearInterval(bTimerId); if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } }); }
+        }
+        function nextBuildSentence() { if (bIdx < bList.length - 1) { bIdx++; renderBuilderQuestion(); } }
+
+        // ==================== VOCABULARY 1: 3D FLASHCARD ====================
+        function renderVocabCard() {
+            document.getElementById('vCard').classList.remove('flipped');
+            const item = vDataset[vIdx];
+            if (!item) return;
+            document.getElementById('vCardTag').innerText = `${item.lessonTitle} · ${item.sectionLabel}`;
+            document.getElementById('vCardHanzi').innerText = item.word;
+            document.getElementById('vCardPinyin').innerText = item.pinyin || '';
+            document.getElementById('vCardPinyinBack').innerText = item.pinyin || '';
+            document.getElementById('vCardMeaning').innerText = item.meaning;
+            document.getElementById('vCardLessonNote').innerText = `${item.lessonTitle} (${item.sectionLabel})`;
+            document.getElementById('vCardProgress').innerText = `${vIdx + 1} / ${vDataset.length}`;
+        }
+        function flipVocabCard() { document.getElementById('vCard').classList.toggle('flipped'); }
+        function nextVocabCard() { if (vIdx < vDataset.length - 1) { vIdx++; renderVocabCard(); } }
+        function prevVocabCard() { if (vIdx > 0) { vIdx--; renderVocabCard(); } }
+        function speakVocabCurrent(e) { if (e) e.stopPropagation(); if (vDataset[vIdx]) speakZh(vDataset[vIdx].word); }
+
+        // ==================== VOCABULARY 2: QUIZ ANKI ====================
+        let vqQueue = [], vqMastered = 0, vqTotal = 0, vqLocked = false, vqMode = 'pinyin';
+        function setVQuizMode(mode) {
+            vqMode = mode;
+            document.getElementById('btnVQuizPinyin').classList.toggle('active', mode === 'pinyin');
+            document.getElementById('btnVQuizMeaning').classList.toggle('active', mode === 'meaning');
+            startVocabQuiz();
+        }
+        function startVocabQuiz() {
+            vqQueue = vDataset.map(it => ({ ...it, isReview: false }));
+            vqMastered = 0; vqTotal = vqQueue.length; vqLocked = false;
+            renderVocabQuiz();
+        }
+        function renderVocabQuiz() {
+            const box = document.getElementById('vQuizBox');
+            if (!vqQueue.length) {
+                if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+                box.innerHTML = `<h2 style="color:var(--primary);margin-bottom:0.5rem;">🎉 Hoàn thành Trắc Nghiệm Anki!</h2><p style="color:var(--text-muted);margin-bottom:1.2rem;">Đã thuộc <strong>${vqMastered} / ${vqTotal}</strong> từ.</p><button type="button" class="btn-primary" onclick="startVocabQuiz()">Làm lại</button>`;
+                return;
+            }
+            vqLocked = false;
+            const q = vqQueue[0];
+            const isPinyin = vqMode === 'pinyin';
             const correctVal = isPinyin ? q.pinyin : q.meaning;
-            const pool = (currentPool.length >= 4 ? currentPool : allItems)
+            const pool = (vCurrentPool.length >= 4 ? vCurrentPool : allVocabItems)
                 .map(x => isPinyin ? x.pinyin : x.meaning)
                 .filter(v => v && v !== correctVal);
             const opts = [correctVal];
@@ -483,46 +963,46 @@
             q._opts = opts;
             q._correct = correctVal;
             box.innerHTML = `
-                <div class="anki-bar"><span class="stat-pill stat-mastered"><i class="fa-solid fa-check"></i> Đã thuộc: ${qMastered} / ${qTotal}</span><span class="stat-pill stat-left"><i class="fa-solid fa-rotate"></i> Còn lại: ${qQueue.length}</span></div>
+                <div class="anki-bar"><span class="stat-pill stat-mastered"><i class="fa-solid fa-check"></i> Đã thuộc: ${vqMastered} / ${vqTotal}</span><span class="stat-pill stat-left"><i class="fa-solid fa-rotate"></i> Còn lại: ${vqQueue.length}</span></div>
                 <div><span class="badge-lesson">${q.sectionLabel}</span>${q.isReview ? '<span class="review-badge">Ôn lại</span>' : ''}</div>
                 <div class="hanzi-display">${q.word}</div>
                 <button type="button" class="ctrl-btn" style="margin-bottom:0.8rem;" onclick="speakZh('${q.word.replace(/'/g, "\\'")}')" title="Phát âm"><i class="fa-solid fa-volume-high"></i></button>
-                <div class="options-grid">${opts.map((o, i) => `<button type="button" class="option-btn" onclick="submitQuiz(this, ${i})">${o}</button>`).join('')}</div>
-                <div class="feedback-box" id="quizFeedback"></div>`;
+                <div class="options-grid">${opts.map((o, i) => `<button type="button" class="option-btn centered" onclick="submitVocabQuiz(this, ${i})">${o}</button>`).join('')}</div>
+                <div class="feedback-box" id="vQuizFeedback"></div>`;
         }
-        function submitQuiz(btn, i) {
-            if (qLocked) return;
-            qLocked = true;
-            const q = qQueue.shift();
+        function submitVocabQuiz(btn, i) {
+            if (vqLocked) return;
+            vqLocked = true;
+            const q = vqQueue.shift();
             const isRight = q._opts[i] === q._correct;
-            const fb = document.getElementById('quizFeedback');
+            const fb = document.getElementById('vQuizFeedback');
             fb.style.display = 'block';
-            document.querySelectorAll('#quizBox .option-btn').forEach(b => {
+            document.querySelectorAll('#vQuizBox .option-btn').forEach(b => {
                 b.disabled = true;
                 if (b.innerText === q._correct) { b.style.borderColor = 'var(--success)'; b.style.background = 'rgba(22,163,74,0.12)'; }
             });
             if (isRight) {
-                qMastered++;
+                vqMastered++;
                 fb.style.background = 'rgba(22,163,74,0.12)'; fb.style.color = '#15803d';
                 fb.innerHTML = `<i class="fa-solid fa-circle-check"></i> Chính xác! <strong>${q.pinyin}</strong> — ${q.meaning}`;
-                setTimeout(renderQuiz, 650);
+                setTimeout(renderVocabQuiz, 650);
             } else {
                 btn.style.borderColor = 'var(--danger)'; btn.style.background = 'rgba(220,38,38,0.12)';
                 fb.style.background = 'rgba(220,38,38,0.12)'; fb.style.color = '#b91c1c';
-                fb.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Đáp án đúng: <strong>${q._correct}</strong> (${qMode === 'pinyin' ? q.meaning : q.pinyin}) — <em>Sẽ ôn lại!</em>`;
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Đáp án đúng: <strong>${q._correct}</strong> (${vqMode === 'pinyin' ? q.meaning : q.pinyin}) — <em>Sẽ ôn lại!</em>`;
                 q.isReview = true;
-                qQueue.splice(Math.min(3, qQueue.length), 0, q);
-                setTimeout(renderQuiz, 1200);
+                vqQueue.splice(Math.min(3, vqQueue.length), 0, q);
+                setTimeout(renderVocabQuiz, 1200);
             }
         }
 
-        // ===== 3. MATCH GAME =====
+        // ==================== VOCABULARY 3: MATCH GAME ====================
         let selMatch = [], matchInt = null, matchSec = 0;
         function startMatch() {
             clearInterval(matchInt); matchSec = 0; selMatch = [];
             document.getElementById('matchTimer').innerText = '0.0';
             matchInt = setInterval(() => { matchSec += 0.1; document.getElementById('matchTimer').innerText = matchSec.toFixed(1); }, 100);
-            const items = [...dataset].sort(() => Math.random() - 0.5).slice(0, 6);
+            const items = [...vDataset].sort(() => Math.random() - 0.5).slice(0, 6);
             const cards = [];
             items.forEach((it, i) => {
                 cards.push({ id: i, text: it.word, isHanzi: true });
@@ -558,15 +1038,15 @@
             });
         }
 
-        // ===== 4. LISTEN & SPELL ANKI =====
+        // ==================== VOCABULARY 4: LISTEN & SPELL ANKI ====================
         let sQueue = [], sMastered = 0, sTotal = 0, sLocked = false;
         function startSpell() {
-            sQueue = dataset.map(it => ({ ...it, isReview: false }));
+            sQueue = vDataset.map(it => ({ ...it, isReview: false }));
             sMastered = 0; sTotal = sQueue.length; sLocked = false;
             renderSpell();
         }
         function renderSpell() {
-            const box = document.getElementById('spellBox');
+            const box = document.getElementById('vSpellBox');
             if (!sQueue.length) {
                 if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
                 box.innerHTML = `<h2 style="color:var(--primary);margin-bottom:0.5rem;">🎉 Hoàn thành Nghe & Viết!</h2><p style="color:var(--text-muted);margin-bottom:1.2rem;">Đã hoàn thành <strong>${sMastered} / ${sTotal}</strong> từ.</p><button type="button" class="btn-primary" onclick="startSpell()">Làm lại</button>`;
@@ -629,14 +1109,23 @@
             document.getElementById('btnNextSpell').style.display = 'inline-flex';
         }
 
+        // ==================== KEYBOARD SHORTCUTS ====================
         document.addEventListener('keydown', (e) => {
-            if (!document.getElementById('flashcard-view').classList.contains('active')) return;
-            if (e.code === 'Space') { e.preventDefault(); flipCard(); }
-            if (e.code === 'ArrowRight') nextCard();
-            if (e.code === 'ArrowLeft') prevCard();
+            if (appMode === 'grammar' && document.getElementById('g-flashcard-view').classList.contains('active')) {
+                if (e.code === 'Space') { e.preventDefault(); flipGrammarCard(); }
+                if (e.code === 'ArrowRight') nextGrammarCard();
+                if (e.code === 'ArrowLeft') prevGrammarCard();
+            } else if (appMode === 'vocab' && document.getElementById('v-flashcard-view').classList.contains('active')) {
+                if (e.code === 'Space') { e.preventDefault(); flipVocabCard(); }
+                if (e.code === 'ArrowRight') nextVocabCard();
+                if (e.code === 'ArrowLeft') prevVocabCard();
+            }
         });
 
-        window.onload = () => selectLesson('1');
+        window.onload = () => {
+            renderNavTabs();
+            selectLesson('1');
+        };
     </script>
 </body>
 </html>
