@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Tập Tiếng Anh Lớp 10 - Cuối Học Kỳ I</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5ff;
+    }
+    .tab-active {
+      background-color: #ffffff;
+      color: #3730a3;
+      box-shadow: 0 4px 6px -1px rgba(49, 46, 129, 0.14), 0 2px 4px -2px rgba(49, 46, 129, 0.08);
+    }
+    .tab-inactive {
+      color: #e0e7ff;
+    }
+    .tab-inactive:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+    .option-btn {
+      transition: all 0.15s ease-in-out;
+    }
+    .option-btn:not(:disabled):hover {
+      border-color: #6366f1;
+      background-color: #eef2ff;
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .badge-correct {
+      background-color: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+    .badge-wrong {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col pb-24">
+
+  <!-- Header & Navigation Tabs -->
+  <header class="bg-gradient-to-r from-brand-800 via-brand-600 to-sky-600 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+        <div>
+          <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full mb-1.5 backdrop-blur-sm">
+            Tiếng Anh 10 • Đề Cương Ôn Tập Học Kỳ I
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+            Ôn Tập Tiếng Anh Lớp 10 - Cuối Học Kỳ I
+          </h1>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 bg-white/15 px-3.5 py-2 rounded-xl text-sm backdrop-blur-sm">
+          <span>Chọn là chấm ngay • Có giải thích chi tiết</span>
+        </div>
+      </div>
+
+      <!-- 2 Main Tabs -->
+      <nav class="grid grid-cols-2 gap-2 bg-brand-900/25 p-1.5 rounded-2xl" role="tablist">
+        <button id="btn-tab-theory" type="button" onclick="switchTab('theory')" role="tab" aria-selected="true"
+          class="tab-active flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base transition-all cursor-pointer">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+          <span>Lý thuyết cần nhớ</span>
+        </button>
+        <button id="btn-tab-practice" type="button" onclick="switchTab('practice')" role="tab" aria-selected="false"
+          class="tab-inactive flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base transition-all cursor-pointer">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+          </svg>
+          <span>Làm bài tập &amp; Trắc nghiệm</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: LÝ THUYẾT CẦN NHỚ ==================== -->
+    <section id="tab-theory" class="space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-brand-800">Tổng hợp kiến thức trọng tâm</h2>
+          <p class="text-slate-600 text-sm mt-1">Xem nhanh 8 mục lý thuyết &amp; bài mẫu bên dưới, sau đó chuyển sang tab <strong>Làm bài tập &amp; Trắc nghiệm</strong> để luyện tập.</p>
+        </div>
+        <button type="button" onclick="switchTab('practice')" class="shrink-0 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow-sm transition cursor-pointer">
+          Bắt đầu làm bài &rarr;
+        </button>
+      </div>
+
+      <!-- 1. Tính từ -ing / -ed -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-100">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-brand-100 text-brand-700 font-bold flex items-center justify-center text-sm">1</span>
+          <h3 class="text-lg font-bold text-slate-900">Tính từ đuôi -ing / -ed</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-brand-50 rounded-xl p-4 border border-brand-200">
+            <h4 class="font-bold text-brand-800 mb-2">Tính từ đuôi <code class="bg-white px-1.5 py-0.5 rounded text-brand-700">-ing</code></h4>
+            <p class="text-sm text-slate-700 mb-2">Miêu tả <strong>tính chất của sự vật, hiện tượng, trải nghiệm</strong>.</p>
+            <ul class="text-sm text-slate-700 space-y-1 list-disc list-inside">
+              <li><strong>amazing</strong>: đáng kinh ngạc (<em>the pace of change is amazing</em>)</li>
+              <li><strong>rewarding</strong>: bổ ích, đáng giá (<em>rewarding ways</em>)</li>
+            </ul>
+          </div>
+          <div class="bg-sky-50 rounded-xl p-4 border border-sky-200">
+            <h4 class="font-bold text-sky-800 mb-2">Tính từ đuôi <code class="bg-white px-1.5 py-0.5 rounded text-sky-700">-ed</code></h4>
+            <p class="text-sm text-slate-700 mb-2">Miêu tả <strong>cảm xúc của con người</strong> (cảm thấy thế nào).</p>
+            <ul class="text-sm text-slate-700 space-y-1 list-disc list-inside">
+              <li><strong>amazed</strong>: cảm thấy kinh ngạc</li>
+              <li><strong>rewarded</strong>: cảm thấy được đền đáp</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Giới từ & cụm từ cố định -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-100">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-brand-100 text-brand-700 font-bold flex items-center justify-center text-sm">2</span>
+          <h3 class="text-lg font-bold text-slate-900">Giới từ &amp; cụm từ cố định</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <div class="p-3.5 rounded-xl bg-brand-50/70 border border-brand-100">
+            <span class="font-bold text-brand-800">receive letters / advice from</span>
+            <p class="text-slate-600 mt-1">nhận thư / lời khuyên từ ai hoặc nơi nào</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-brand-50/70 border border-brand-100">
+            <span class="font-bold text-brand-800">in need</span>
+            <p class="text-slate-600 mt-1">đang gặp khó khăn / túng thiếu, cần giúp đỡ</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-brand-50/70 border border-brand-100">
+            <span class="font-bold text-brand-800">interested in + V-ing</span>
+            <p class="text-slate-600 mt-1">hứng thú, quan tâm đến việc làm gì</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Thì & Dạng động từ -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-100">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-brand-100 text-brand-700 font-bold flex items-center justify-center text-sm">3</span>
+          <h3 class="text-lg font-bold text-slate-900">Thì &amp; Dạng động từ</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-brand-50 text-brand-900 border-b border-brand-200">
+                <th class="p-3 rounded-tl-xl font-bold">Cấu trúc / Thì</th>
+                <th class="p-3 font-bold">Cách dùng chính</th>
+                <th class="p-3 rounded-tr-xl font-bold">Dấu hiệu / Ví dụ</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-3 font-semibold text-brand-700 whitespace-nowrap">Quá khứ đơn (V2/ed)</td>
+                <td class="p-3 text-slate-700">Hành động đã xảy ra và kết thúc trong quá khứ.</td>
+                <td class="p-3 text-slate-600">Mốc năm: <em>in 1876, in 1877</em></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-brand-700 whitespace-nowrap">Hiện tại đơn (V / Vs / es)</td>
+                <td class="p-3 text-slate-700">Diễn tả sự thật chung, thông tin đúng ở hiện tại.</td>
+                <td class="p-3 text-slate-600"><em>A regular donation is a special gift.</em></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-brand-700 whitespace-nowrap">Hiện tại tiếp diễn (am/is/are + V-ing)</td>
+                <td class="p-3 text-slate-700">Hành động đang diễn ra ngay lúc nói.</td>
+                <td class="p-3 text-slate-600"><em>Right now, at the moment...</em></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-brand-700 whitespace-nowrap">allow sb + to V</td>
+                <td class="p-3 text-slate-700">Cho phép ai làm gì.</td>
+                <td class="p-3 text-slate-600"><em>allow students to look up words</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. Từ nối -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-100">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-brand-100 text-brand-700 font-bold flex items-center justify-center text-sm">4</span>
+          <h3 class="text-lg font-bold text-slate-900">Từ nối (Linking Words)</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-brand-700">Moreover</div>
+            <div class="text-slate-600 mt-1">Hơn nữa (bổ sung ý cùng chiều).</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-brand-700">But</div>
+            <div class="text-slate-600 mt-1">Nhưng (đối lập / rẽ hướng ý).</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-brand-700">Or</div>
+            <div class="text-slate-600 mt-1">Hoặc là (nêu lựa chọn khác).</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-brand-700">However</div>
+            <div class="text-slate-600 mt-1">Tuy nhiên (ý tương phản / lưu ý).</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-brand-700">First / Second</div>
+            <div class="text-slate-600 mt-1">Thứ nhất / Thứ hai (liệt kê ý).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. This is the first time -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-100 space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-brand-100 text-brand-700 font-bold flex items-center justify-center text-sm">5</span>
+          <h3 class="text-lg font-bold text-slate-900">Viết lại câu: This is the first time &harr; Hiện tại hoàn thành</h3>
+        </div>
+        <div class="bg-brand-50 border border-brand-200 rounded-xl p-4 space-y-2 text-sm">
+          <p class="font-mono text-xs sm:text-sm bg-white p-2.5 rounded-lg border border-brand-100 text-brand-800">
+            This is the first time + S + have/has + V3/ed + ...
+          </p>
+          <p class="font-mono text-xs sm:text-sm bg-white p-2.5 rounded-lg border border-brand-100 text-brand-800">
+            &harr; S + have/has + never + V3/ed + ... + before.
+          </p>
+          <p class="font-mono text-xs sm:text-sm bg-white p-2.5 rounded-lg border border-brand-100 text-brand-800">
+            &harr; S + have/has + V3/ed + ... + for the first time.
+          </p>
+        </div>
+      </div>
+
+      <!-- 6. It is + adj + to V <-> V-ing -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-100 space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-brand-100 text-brand-700 font-bold flex items-center justify-center text-sm">6</span>
+          <h3 class="text-lg font-bold text-slate-900">Viết lại câu: It is/was + adj (+ for sb) + to V &harr; V-ing</h3>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 space-y-2 text-sm">
+          <p class="font-mono text-xs sm:text-sm bg-white p-2.5 rounded-lg border border-sky-100 text-sky-800">
+            It is/was + adj (+ for sb) + to V + ...
+          </p>
+          <p class="font-mono text-xs sm:text-sm bg-white p-2.5 rounded-lg border border-sky-100 text-sky-800">
+            &harr; V-ing + ... + is/was + adj (+ for sb).
+          </p>
+        </div>
+      </div>
+
+      <!-- 7. Ghép câu When / While -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-100">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-brand-100 text-brand-700 font-bold flex items-center justify-center text-sm">7</span>
+          <h3 class="text-lg font-bold text-slate-900">Ghép câu When / While (Past simple &amp; Past continuous)</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-brand-50 border border-brand-200">
+            <h4 class="font-bold text-brand-800 mb-2">Hành động đang diễn ra bị hành động khác xen vào</h4>
+            <ul class="space-y-2 text-slate-700">
+              <li><code class="bg-white px-1.5 py-0.5 rounded font-semibold text-brand-700">When + QKĐ, QKTD</code> (hoặc ngược lại)</li>
+              <li><code class="bg-white px-1.5 py-0.5 rounded font-semibold text-brand-700">While + QKTD, QKĐ</code> (hoặc ngược lại)</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
+            <h4 class="font-bold text-sky-800 mb-2">Hai hành động diễn ra song song cùng lúc</h4>
+            <ul class="space-y-2 text-slate-700">
+              <li><code class="bg-white px-1.5 py-0.5 rounded font-semibold text-sky-700">While + QKTD, QKTD</code></li>
+              <li>Cả hai vế đều chia <em>was/were + V-ing</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Bài mẫu thư xin việc -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-100">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-brand-100 text-brand-700 font-bold flex items-center justify-center text-sm">8</span>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Bài mẫu thư xin việc tình nguyện (120–150 từ)</h3>
+            <p class="text-xs text-slate-500">Độ dài bài mẫu: khoảng 134 từ</p>
+          </div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 sm:p-6 text-sm sm:text-base leading-relaxed text-slate-800 font-serif space-y-3">
+          <div class="text-right font-sans text-sm text-slate-600">
+            <p>Suoi Nho High School</p>
+            <p>31st December, 2025</p>
+          </div>
+          <div class="font-sans text-sm text-slate-700">
+            <p class="font-semibold">The Local Food Bank</p>
+            <p>Xuan Bac Commune</p>
+          </div>
+          <p>Dear Sir or Madam,</p>
+          <p>I am writing to apply for a volunteer position at The Local Food Bank, which was advertised recently. I have a couple of hours to spare in the afternoon and would love to help give free food to the needy in our community.</p>
+          <p>I am interested in community service and supporting disadvantaged people. As a high school student, I am energetic, careful, and friendly. I am also good at working in a team and following instructions to prepare and hand out food parcels smoothly.</p>
+          <p>I am available for an interview on weekday afternoons after school. If my application is successful, I can start next week.</p>
+          <p>I look forward to hearing from you.</p>
+          <p class="pt-2">Yours faithfully,<br><strong class="font-sans">Nguyen Minh Anh</strong></p>
+        </div>
+      </div>
+
+      <div class="text-center pt-2">
+        <button type="button" onclick="switchTab('practice')" class="bg-brand-600 hover:bg-brand-700 text-white font-bold px-8 py-3.5 rounded-2xl shadow-md transition cursor-pointer">
+          Chuyển sang tab Làm bài tập &amp; Trắc nghiệm &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LÀM BÀI TẬP & TRẮC NGHIỆM ==================== -->
+    <section id="tab-practice" class="hidden space-y-8">
+
+      <!-- Intro Banner -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-brand-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-brand-800">Thực hành &amp; Kiểm tra tức thì từng câu</h2>
+          <p class="text-sm text-slate-600">Bấm trực tiếp vào đáp án <strong>A, B, C, D</strong> ở Phần 1 &amp; 2 để chấm ngay và xem giải thích. Ở Phần 3, nhập câu rồi bấm <strong>Kiểm tra &amp; Xem giải thích</strong> (hoặc nhấn Enter).</p>
+        </div>
+        <button type="button" onclick="resetAll()" class="shrink-0 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2 rounded-xl text-sm transition cursor-pointer">
+          Làm lại tất cả
+        </button>
+      </div>
+
+      <!-- ===== PHẦN 1: TỪ VỰNG & ĐỌC ĐIỀN ===== -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-100 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Phần 1 • Từ vựng &amp; Đọc điền y chang đề</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">Câu 9 – Câu 18 (10 câu)</h3>
+          </div>
+          <span id="score-part1" class="text-sm font-bold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-xl border border-brand-200 self-start">
+            Đúng: 0 / 0 (Tổng: 10)
+          </span>
+        </div>
+
+        <!-- Passage 1 -->
+        <div class="space-y-4">
+          <div class="bg-brand-50/70 rounded-xl p-4 sm:p-5 border border-brand-100">
+            <h4 class="font-extrabold text-brand-900 text-base mb-2 uppercase tracking-wide">
+              Bài 1: THE PACE OF CHANGE IN THE WORLD OF TECHNOLOGY
+            </h4>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              The pace of change in the world of technology is <strong class="text-brand-700">(9) ________</strong>. It wasn't long ago that the postal service was our only way to communicate over any distance. It took days and sometimes weeks to receive letters <strong class="text-brand-700">(10) ________</strong> within the same country. As a result, the news in the letters was already out of date when people received them. In the workplace, this meant that business was mostly conducted locally over relatively short distances.
+            </p>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mt-3">
+              When Alexander Graham Bell <strong class="text-brand-700">(11) ________</strong> the telephone in 1876, it laid the foundation for the communication systems we have today. The telephone <strong class="text-brand-700">(12) ________</strong> two people to communicate instantly across a great distance. Eventually computers replaced typewriters and dramatically increased the speed of our daily work life. Nowadays the Internet is an essential part of every business.
+            </p>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mt-3">
+              <strong class="text-brand-700">(13) ________</strong>, it is not just communications that have changed. Only 50 years ago most people didn't own a car. People walked to work or rode bicycles. Changes in travel as well as the increased speed of communications have led to the global business world that we have today. <em class="text-slate-500 text-xs">(Adapted from "Cambridge Grammar for IELTS")</em>
+            </p>
+          </div>
+          <div id="part1-passage1-questions" class="space-y-3"></div>
+        </div>
+
+        <hr class="border-slate-200">
+
+        <!-- Passage 2 -->
+        <div class="space-y-4">
+          <div class="bg-sky-50/70 rounded-xl p-4 sm:p-5 border border-sky-100">
+            <h4 class="font-extrabold text-sky-900 text-base mb-1">
+              Bài 2: The best ways to donate to charity this Christmas
+            </h4>
+            <p class="text-sm italic text-slate-600 mb-2">Wondering what you can do for charity this Christmas?</p>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              We've got <strong class="text-sky-700">(14) ________</strong> ways you can make a difference in 2026 with a charity donation this festive season.
+            </p>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mt-2">
+              If you want to give back this Christmas and beyond, you can set up a monthly donation online. A regular donation <strong class="text-sky-700">(15) ________</strong> a special gift that will help create real, lasting change for those living in ongoing crises, whether at home or overseas. It provides stability for a charity like the British Red Cross allowing us to plan ahead and help those most <strong class="text-sky-700">(16) ________</strong> need. Each month your donation could be providing essentials like food, clean water, and medical aid in emergencies or supporting refugees with friendly advice, financial help, and emotional support.
+            </p>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mt-2">
+              To give a special, one-off Christmas gift that makes a difference, make a single donation online today. You can donate to our general charity appeal, where your money will go towards supporting people wherever the need is greatest. <strong class="text-sky-700">(17) ________</strong>, if you have a specific cause close to your heart, you can choose one of our current appeals.
+            </p>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mt-2">
+              If you want to donate on behalf of someone else as a Christmas charity gift, try our virtual giving range. Donate to your chosen cause and we will send a greeting card or e-card explaining your <strong class="text-sky-700">(18) ________</strong> donation, with space inside for your message. <em class="text-slate-500 text-xs">(Adapted from "https://www.redcross.org.uk/stories/our-movement/our-people")</em>
+            </p>
+          </div>
+          <div id="part1-passage2-questions" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- ===== PHẦN 2: TRẮC NGHIỆM CĂN BẢN TƯƠNG TỰ ===== -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-100 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Phần 2 • Trắc nghiệm căn bản tương tự</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">10 câu từ vựng/ngữ pháp + 2 câu sắp xếp câu</h3>
+          </div>
+          <span id="score-part2" class="text-sm font-bold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-xl border border-brand-200 self-start">
+            Đúng: 0 / 0 (Tổng: 12)
+          </span>
+        </div>
+
+        <div id="part2-questions" class="space-y-4"></div>
+      </div>
+
+      <!-- ===== PHẦN 3: PHẦN VIẾT (12 CÂU) ===== -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-100 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Phần 3 • Phần viết (Tự luận)</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">Viết lại câu &amp; Ghép câu (12 câu)</h3>
+          </div>
+          <span class="text-xs text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl font-medium self-start">
+            Nhấn Enter hoặc bấm "Kiểm tra &amp; Xem giải thích"
+          </span>
+        </div>
+
+        <div id="part3-container" class="space-y-6"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Score Bar (Shown on Practice Tab) -->
+  <div id="sticky-score-bar" class="hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-brand-200 shadow-lg z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="min-w-[3.25rem] h-10 px-2.5 rounded-xl bg-brand-600 text-white font-extrabold flex items-center justify-center text-sm" id="total-badge">
+          0/22
+        </div>
+        <div>
+          <div class="text-sm sm:text-base font-bold text-slate-900" id="total-score-text">
+            Đúng: 0 / 0 câu đã làm (Tổng: 22 câu trắc nghiệm)
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="resetAll()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+          Làm lại tất cả
+        </button>
+        <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-semibold px-3 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+          &uarr; Đầu trang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATA ====================
+    const part1Passage1 = [
+      {
+        id: 'p1q9',
+        label: 'Question 9',
+        options: { A: 'amaze', B: 'amazing', C: 'amazed', D: 'amazement' },
+        answer: 'B',
+        explain: 'Sau động từ to be "is" cần một tính từ. "amazing" (đáng kinh ngạc/tuyệt vời) dùng để miêu tả sự vật, hiện tượng (the pace of change), khác với "amazed" (cảm thấy kinh ngạc – dùng cho người).'
+      },
+      {
+        id: 'p1q10',
+        label: 'Question 10',
+        options: { A: 'for', B: 'with', C: 'from', D: 'to' },
+        answer: 'C',
+        explain: 'Cấu trúc "receive letters from + nơi chốn/người gửi" (nhận thư từ đâu/từ ai).'
+      },
+      {
+        id: 'p1q11',
+        label: 'Question 11',
+        options: { A: 'invented', B: 'invent', C: 'has invented', D: 'inventing' },
+        answer: 'A',
+        explain: 'Có mốc thời gian quá khứ rõ ràng "in 1876" nên chia thì Quá khứ đơn (invented – phát minh).'
+      },
+      {
+        id: 'p1q12',
+        label: 'Question 12',
+        options: { A: 'inspired', B: 'wanted', C: 'forced', D: 'allowed' },
+        answer: 'D',
+        explain: 'Cấu trúc "allow + tân ngữ + to V" (cho phép ai làm gì), phù hợp ngữ cảnh điện thoại giúp hai người liên lạc tức thì.'
+      },
+      {
+        id: 'p1q13',
+        label: 'Question 13',
+        options: { A: 'Moreover', B: 'However', C: 'Additionally', D: 'Therefore' },
+        answer: 'A',
+        explain: 'Câu trước nói về sự thay đổi của truyền thông, câu sau mở rộng thêm sự thay đổi của phương tiện đi lại (not just communications...). "Moreover" (Hơn nữa) dùng để bổ sung ý cùng chiều.'
+      }
+    ];
+
+    const part1Passage2 = [
+      {
+        id: 'p1q14',
+        label: 'Question 14',
+        options: { A: 'rewarding', B: 'reward', C: 'rewarded', D: 'to reward' },
+        answer: 'A',
+        explain: 'Trước danh từ "ways" cần tính từ mang nghĩa "đáng làm, bổ ích, đem lại cảm giác hài lòng/ý nghĩa" (rewarding – bổ ích, đáng giá).'
+      },
+      {
+        id: 'p1q15',
+        label: 'Question 15',
+        options: { A: 'will be', B: 'was', C: 'is', D: 'have been' },
+        answer: 'C',
+        explain: 'Chủ ngữ "A regular donation" là danh từ số ít, đoạn văn đang trình bày sự thật/thông tin chung ở hiện tại nên dùng Hiện tại đơn "is".'
+      },
+      {
+        id: 'p1q16',
+        label: 'Question 16',
+        options: { A: 'at', B: 'in', C: 'on', D: 'of' },
+        answer: 'B',
+        explain: 'Cụm từ cố định "in need" (đang gặp khó khăn/túng thiếu, cần được giúp đỡ).'
+      },
+      {
+        id: 'p1q17',
+        label: 'Question 17',
+        options: { A: 'But', B: 'Or', C: 'And', D: 'So' },
+        answer: 'A',
+        explain: 'Câu trước gợi ý quyên góp chung (general charity appeal), câu sau nêu lựa chọn ngược lại/riêng biệt (if you have a specific cause...). "But" (Nhưng) diễn đạt sự đối lập/rẽ hướng ý hợp lý nhất.'
+      },
+      {
+        id: 'p1q18',
+        label: 'Question 18',
+        options: { A: 'convenient', B: 'disadvantaged', C: 'suitable', D: 'generous' },
+        answer: 'D',
+        explain: '"generous donation" (khoản quyên góp hào phóng/rộng lượng), phù hợp ngữ cảnh tặng quà từ thiện nhân dịp Giáng sinh.'
+      }
+    ];
+
+    const part2Questions = [
+      {
+        id: 'p2q1',
+        label: 'Câu 1',
+        text: 'Volunteering at the local shelter is a very ________ experience for teenagers.',
+        options: { A: 'amaze', B: 'amazed', C: 'amazing', D: 'amazement' },
+        answer: 'C',
+        explain: 'Bổ nghĩa cho danh từ chỉ sự vật "experience" → dùng tính từ đuôi -ing: "amazing" (trải nghiệm tuyệt vời/đáng kinh ngạc).'
+      },
+      {
+        id: 'p2q2',
+        label: 'Câu 2',
+        text: 'Students can receive helpful advice ________ experienced mentors in the community club.',
+        options: { A: 'from', B: 'with', C: 'to', D: 'for' },
+        answer: 'A',
+        explain: 'Cấu trúc "receive advice from sb" (nhận lời khuyên từ ai).'
+      },
+      {
+        id: 'p2q3',
+        label: 'Câu 3',
+        text: 'Thomas Edison ________ the phonograph in 1877, which changed how people recorded sound.',
+        options: { A: 'invent', B: 'invented', C: 'has invented', D: 'inventing' },
+        answer: 'B',
+        explain: 'Có mốc thời gian quá khứ "in 1877" → dùng thì Quá khứ đơn "invented".'
+      },
+      {
+        id: 'p2q4',
+        label: 'Câu 4',
+        text: 'Smartphones ________ students to look up new words and practise listening anywhere.',
+        options: { A: 'force', B: 'allow', C: 'want', D: 'prevent' },
+        answer: 'B',
+        explain: 'Cấu trúc "allow sb to V" (cho phép ai làm gì).'
+      },
+      {
+        id: 'p2q5',
+        label: 'Câu 5',
+        text: 'The charity provides blankets and warm clothes for families ________ need during winter.',
+        options: { A: 'on', B: 'at', C: 'of', D: 'in' },
+        answer: 'D',
+        explain: 'Cụm từ cố định "in need" (đang gặp khó khăn/cần giúp đỡ).'
+      },
+      {
+        id: 'p2q6',
+        label: 'Câu 6',
+        text: 'You can join the tree-planting event this Saturday. ________, you can help clean up the park on Sunday.',
+        options: { A: 'However', B: 'Moreover', C: 'Or', D: 'Therefore' },
+        answer: 'C',
+        explain: '"Or" dùng để nêu thêm một lựa chọn khác ("Hoặc là...").'
+      },
+      {
+        id: 'p2q7',
+        label: 'Câu 7',
+        text: "Thank you so much for your ________ donation to our school's library fund.",
+        options: { A: 'generous', B: 'disadvantaged', C: 'convenient', D: 'noisy' },
+        answer: 'A',
+        explain: '"generous donation" (sự quyên góp hào phóng).'
+      },
+      {
+        id: 'p2q8',
+        label: 'Câu 8',
+        text: 'Right now, the volunteers ________ food parcels for people in flooded areas.',
+        options: { A: 'prepare', B: 'prepared', C: 'are preparing', D: 'have prepared' },
+        answer: 'C',
+        explain: 'Dấu hiệu "Right now" + hành động đang diễn ra → dùng Hiện tại tiếp diễn "are preparing".'
+      },
+      {
+        id: 'p2q9',
+        label: 'Câu 9',
+        text: 'My younger brother is interested in ________ old toys to poor children.',
+        options: { A: 'give', B: 'giving', C: 'to give', D: 'given' },
+        answer: 'B',
+        explain: 'Sau giới từ "in" dùng danh động từ (V-ing): "giving".'
+      },
+      {
+        id: 'p2q10',
+        label: 'Câu 10',
+        text: 'This invention is ________ because it saves time and helps people work more effectively.',
+        options: { A: 'benefit', B: 'beneficial', C: 'beneficially', D: 'benefits' },
+        answer: 'B',
+        explain: 'Sau động từ to be "is" cần tính từ: "beneficial" (có ích).'
+      },
+      {
+        id: 'p2q11',
+        label: 'Câu 11 (Sắp xếp hội thoại)',
+        text: 'a. Lan: We usually pick up litter and plant trees around the neighbourhood.<br>b. Minh: Hi Lan, what do you do at the weekend?<br>c. Lan: I often join volunteer activities at our local community centre.<br>d. Minh: That sounds great! What activities do you do there?',
+        options: { A: 'b – c – d – a', B: 'b – d – c – a', C: 'c – b – d – a', D: 'd – a – b – c' },
+        answer: 'A',
+        explain: 'Thứ tự hợp lý: Chào hỏi & hỏi hoạt động cuối tuần (b) → Trả lời tham gia tình nguyện (c) → Hỏi cụ thể làm gì (d) → Liệt kê hoạt động (a).'
+      },
+      {
+        id: 'p2q12',
+        label: 'Câu 12 (Sắp xếp đoạn văn)',
+        text: 'a. First, it helps students search for information quickly for their school projects.<br>b. Smartphones bring many benefits to high school students in their daily study.<br>c. However, students should not spend too much time playing games on them.<br>d. Second, learners can use educational apps to practice English every day.',
+        options: { A: 'a – b – d – c', B: 'b – a – d – c', C: 'b – d – a – c', D: 'c – b – a – d' },
+        answer: 'B',
+        explain: 'Thứ tự hợp lý: Câu chủ đề nêu lợi ích của smartphone (b) → Ý thứ nhất "First" (a) → Ý thứ hai "Second" (d) → Ý lưu ý/tương phản "However" (c).'
+      }
+    ];
+
+    const part3Groups = [
+      {
+        title: 'Nhóm 1: "This is the first time" ↔ Hiện tại hoàn thành',
+        items: [
+          {
+            id: 'w1',
+            prompt: 'I have never visited a science museum before.',
+            prefix: 'This is the first time',
+            accepted: [
+              'this is the first time i have visited a science museum',
+              'i have visited a science museum'
+            ],
+            sample: 'This is the first time I have visited a science museum.',
+            explain: 'Bỏ "never" và "before", giữ nguyên thì Hiện tại hoàn thành "have visited".'
+          },
+          {
+            id: 'w2',
+            prompt: 'This is the first time Nam has joined a charity run.',
+            prefix: 'Nam has',
+            accepted: [
+              'nam has joined a charity run for the first time',
+              'joined a charity run for the first time'
+            ],
+            sample: 'Nam has joined a charity run for the first time.',
+            explain: 'Chuyển "This is the first time" thành cụm trạng ngữ "for the first time" ở cuối câu.'
+          },
+          {
+            id: 'w3',
+            prompt: 'They have never cooked a meal for elderly people before.',
+            prefix: 'This is the first time',
+            accepted: [
+              'this is the first time they have cooked a meal for elderly people',
+              'they have cooked a meal for elderly people'
+            ],
+            sample: 'This is the first time they have cooked a meal for elderly people.',
+            explain: 'Bỏ "never" và "before", giữ nguyên "have cooked".'
+          },
+          {
+            id: 'w4',
+            prompt: 'This is the first time we have used AI tools to learn English.',
+            prefix: 'We have',
+            accepted: [
+              'we have used ai tools to learn english for the first time',
+              'used ai tools to learn english for the first time'
+            ],
+            sample: 'We have used AI tools to learn English for the first time.',
+            explain: 'Đưa "for the first time" về cuối câu.'
+          }
+        ]
+      },
+      {
+        title: 'Nhóm 2: It is + adj + to V ↔ Danh động từ (V-ing)',
+        items: [
+          {
+            id: 'w5',
+            prompt: 'Helping people in poor areas is very meaningful for students.',
+            prefix: 'It is',
+            accepted: [
+              'it is very meaningful for students to help people in poor areas',
+              'very meaningful for students to help people in poor areas'
+            ],
+            sample: 'It is very meaningful for students to help people in poor areas.',
+            explain: '"Helping" (V-ing) đổi thành "to help" (to V), giữ nguyên tính từ và "for students".'
+          },
+          {
+            id: 'w6',
+            prompt: 'It is easy for young learners to use this learning app.',
+            prefix: 'Using',
+            accepted: [
+              'using this learning app is easy for young learners',
+              'this learning app is easy for young learners'
+            ],
+            sample: 'Using this learning app is easy for young learners.',
+            explain: 'Đưa "Using + ..." lên làm chủ ngữ, dùng động từ số ít "is".'
+          },
+          {
+            id: 'w7',
+            prompt: 'Planting trees around the school is good for the environment.',
+            prefix: 'It is',
+            accepted: [
+              'it is good for the environment to plant trees around the school',
+              'good for the environment to plant trees around the school'
+            ],
+            sample: 'It is good for the environment to plant trees around the school.',
+            explain: '"Planting" đổi thành "to plant".'
+          },
+          {
+            id: 'w8',
+            prompt: 'It is difficult for old people to read small text on screens.',
+            prefix: 'Reading',
+            accepted: [
+              'reading small text on screens is difficult for old people',
+              'small text on screens is difficult for old people'
+            ],
+            sample: 'Reading small text on screens is difficult for old people.',
+            explain: 'Đưa "Reading + ..." lên làm chủ ngữ số ít.'
+          }
+        ]
+      },
+      {
+        title: 'Nhóm 3: Ghép câu dùng When / While (Quá khứ đơn & Quá khứ tiếp diễn)',
+        items: [
+          {
+            id: 'w9',
+            prompt: 'We were cleaning the classroom. The teacher walked in. (When)',
+            prefix: '',
+            accepted: [
+              'when the teacher walked in, we were cleaning the classroom',
+              'when the teacher walked in we were cleaning the classroom',
+              'we were cleaning the classroom when the teacher walked in'
+            ],
+            sample: 'When the teacher walked in, we were cleaning the classroom. (Hoặc: We were cleaning the classroom when the teacher walked in.)',
+            explain: '"walked in" là hành động xen ngang nên dùng Quá khứ đơn đi sau "When".'
+          },
+          {
+            id: 'w10',
+            prompt: 'Lan was watering the flowers. Her brother was sweeping the yard. (While)',
+            prefix: '',
+            accepted: [
+              'while lan was watering the flowers, her brother was sweeping the yard',
+              'while lan was watering the flowers her brother was sweeping the yard',
+              'lan was watering the flowers while her brother was sweeping the yard',
+              'while her brother was sweeping the yard, lan was watering the flowers',
+              'while her brother was sweeping the yard lan was watering the flowers'
+            ],
+            sample: 'While Lan was watering the flowers, her brother was sweeping the yard.',
+            explain: 'Hai hành động song song cùng lúc → cả hai đều dùng Quá khứ tiếp diễn.'
+          },
+          {
+            id: 'w11',
+            prompt: 'They were walking to school. It started to rain. (While)',
+            prefix: '',
+            accepted: [
+              'while they were walking to school, it started to rain',
+              'while they were walking to school it started to rain',
+              'it started to rain while they were walking to school'
+            ],
+            sample: 'While they were walking to school, it started to rain.',
+            explain: '"While" đi với hành động đang diễn ra (were walking), "started" là hành động xen vào.'
+          },
+          {
+            id: 'w12',
+            prompt: 'Minh was doing his homework. The internet went down. (When)',
+            prefix: '',
+            accepted: [
+              'when the internet went down, minh was doing his homework',
+              'when the internet went down minh was doing his homework',
+              'minh was doing his homework when the internet went down'
+            ],
+            sample: 'When the internet went down, Minh was doing his homework. (Hoặc: Minh was doing his homework when the internet went down.)',
+            explain: '"went down" là hành động xen ngang nên dùng Quá khứ đơn đi sau "When".'
+          }
+        ]
+      }
+    ];
+
+    // ==================== STATE ====================
+    const mcqState = {}; // { [qId]: { correct: boolean, part: 1|2 } }
+
+    // ==================== HELPERS ====================
+    function findMCQQuestion(qId, partNum) {
+      const list = partNum === 1 ? [...part1Passage1, ...part1Passage2] : part2Questions;
+      return list.find(q => q.id === qId) || null;
+    }
+
+    function findWritingItem(id) {
+      for (const g of part3Groups) {
+        const found = g.items.find(i => i.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function normalizeText(str) {
+      return str.toLowerCase().trim().replace(/[.?!]+$/, '').replace(/\s+/g, ' ');
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderMCQList(questions, containerId, partNum) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = questions.map(q => `
+        <div id="card-${q.id}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 transition-colors">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed">
+              <span class="text-brand-700 font-bold">${q.label}:</span> ${q.text ? q.text : ''}
+            </div>
+            <span id="badge-${q.id}" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-lg border whitespace-nowrap"></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+            ${Object.entries(q.options).map(([key, val]) => `
+              <button type="button" id="opt-${q.id}-${key}" onclick="selectMCQOption('${q.id}', '${key}', ${partNum})"
+                class="option-btn text-left flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 bg-white text-sm cursor-pointer">
+                <span class="w-6 h-6 rounded-md bg-brand-50 text-brand-700 font-bold text-xs flex items-center justify-center shrink-0">${key}</span>
+                <span class="leading-snug">${val}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="actions-${q.id}" class="hidden mt-3 flex items-center gap-2">
+            <button type="button" onclick="resetSingleMCQ('${q.id}', ${partNum})"
+              class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-lg transition cursor-pointer">
+              Làm lại câu này
+            </button>
+          </div>
+          <div id="explain-${q.id}" class="hidden mt-3 p-3 rounded-lg bg-brand-50 border border-brand-200 text-xs sm:text-sm text-brand-900 leading-relaxed">
+            <strong>Giải thích:</strong> ${q.explain}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPart3() {
+      const container = document.getElementById('part3-container');
+      container.innerHTML = part3Groups.map(group => `
+        <div class="space-y-3">
+          <h4 class="font-bold text-brand-800 bg-brand-50 px-4 py-2.5 rounded-xl border border-brand-100 text-sm sm:text-base">
+            ${group.title}
+          </h4>
+          <div class="space-y-3">
+            ${group.items.map((item, idx) => `
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2.5">
+                <p class="text-sm sm:text-base font-medium text-slate-800">
+                  <strong class="text-brand-700">Câu ${idx + 1}:</strong> ${item.prompt}
+                </p>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                  ${item.prefix
+                    ? `<span class="text-sm font-semibold text-slate-700 shrink-0">&rarr; ${item.prefix}</span>`
+                    : `<span class="text-sm font-semibold text-slate-700 shrink-0">&rarr;</span>`}
+                  <input type="text" id="input-${item.id}" placeholder="Gõ câu trả lời rồi nhấn Enter..."
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();checkWriting('${item.id}');}"
+                    class="flex-1 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="checkWriting('${item.id}')"
+                      class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+                      Kiểm tra &amp; Xem giải thích
+                    </button>
+                    <button type="button" onclick="resetWriting('${item.id}')"
+                      class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg transition cursor-pointer">
+                      Làm lại câu này
+                    </button>
+                  </div>
+                </div>
+                <div id="wfeedback-${item.id}" class="hidden text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg inline-block border"></div>
+                <div id="wans-${item.id}" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900 space-y-1 leading-relaxed">
+                  <div><strong>Đáp án mẫu:</strong> ${item.sample}</div>
+                  <div><strong>Giải thích:</strong> ${item.explain}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== TAB SWITCHING ====================
+    function switchTab(tab) {
+      const theorySec = document.getElementById('tab-theory');
+      const practiceSec = document.getElementById('tab-practice');
+      const btnTheory = document.getElementById('btn-tab-theory');
+      const btnPractice = document.getElementById('btn-tab-practice');
+      const scoreBar = document.getElementById('sticky-score-bar');
+
+      if (tab === 'theory') {
+        theorySec.classList.remove('hidden');
+        practiceSec.classList.add('hidden');
+        scoreBar.classList.add('hidden');
+        btnTheory.classList.add('tab-active');
+        btnTheory.classList.remove('tab-inactive');
+        btnPractice.classList.add('tab-inactive');
+        btnPractice.classList.remove('tab-active');
+        btnTheory.setAttribute('aria-selected', 'true');
+        btnPractice.setAttribute('aria-selected', 'false');
+      } else {
+        theorySec.classList.add('hidden');
+        practiceSec.classList.remove('hidden');
+        scoreBar.classList.remove('hidden');
+        btnPractice.classList.add('tab-active');
+        btnPractice.classList.remove('tab-inactive');
+        btnTheory.classList.add('tab-inactive');
+        btnTheory.classList.remove('tab-active');
+        btnPractice.setAttribute('aria-selected', 'true');
+        btnTheory.setAttribute('aria-selected', 'false');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== INSTANT MCQ GRADING ====================
+    function selectMCQOption(qId, chosenKey, partNum) {
+      if (mcqState[qId]) return; // Already graded until reset
+      const q = findMCQQuestion(qId, partNum);
+      if (!q) return;
+
+      const isCorrect = chosenKey === q.answer;
+      const card = document.getElementById(`card-${q.id}`);
+      const badge = document.getElementById(`badge-${q.id}`);
+      const explain = document.getElementById(`explain-${q.id}`);
+      const actions = document.getElementById(`actions-${q.id}`);
+
+      // Disable all buttons and style them
+      Object.keys(q.options).forEach(k => {
+        const btn = document.getElementById(`opt-${q.id}-${k}`);
+        btn.disabled = true;
+        if (k === q.answer) {
+          btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-semibold');
+        } else if (k === chosenKey && !isCorrect) {
+          btn.classList.add('border-red-400', 'bg-red-50', 'text-red-900', 'font-semibold');
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      badge.classList.remove('hidden', 'badge-correct', 'badge-wrong');
+      if (isCorrect) {
+        card.classList.add('border-emerald-300', 'bg-emerald-50/30');
+        badge.classList.add('badge-correct');
+        badge.textContent = 'Chính xác!';
+      } else {
+        card.classList.add('border-red-300', 'bg-red-50/30');
+        badge.classList.add('badge-wrong');
+        badge.textContent = `Chưa đúng - Đáp án đúng là ${q.answer}`;
+      }
+
+      explain.classList.remove('hidden');
+      actions.classList.remove('hidden');
+
+      mcqState[q.id] = { correct: isCorrect, part: partNum };
+      updateScoreBar();
+    }
+
+    function resetSingleMCQ(qId, partNum) {
+      const q = findMCQQuestion(qId, partNum);
+      if (!q) return;
+
+      const card = document.getElementById(`card-${q.id}`);
+      const badge = document.getElementById(`badge-${q.id}`);
+      const explain = document.getElementById(`explain-${q.id}`);
+      const actions = document.getElementById(`actions-${q.id}`);
+
+      card.classList.remove('border-emerald-300', 'bg-emerald-50/30', 'border-red-300', 'bg-red-50/30');
+      badge.classList.add('hidden');
+      explain.classList.add('hidden');
+      actions.classList.add('hidden');
+
+      Object.keys(q.options).forEach(k => {
+        const btn = document.getElementById(`opt-${q.id}-${k}`);
+        btn.disabled = false;
+        btn.classList.remove(
+          'border-emerald-500', 'bg-emerald-50', 'text-emerald-900',
+          'border-red-400', 'bg-red-50', 'text-red-900',
+          'font-semibold', 'opacity-60'
+        );
+      });
+
+      delete mcqState[q.id];
+      updateScoreBar();
+    }
+
+    function updateScoreBar() {
+      const p1States = Object.values(mcqState).filter(s => s.part === 1);
+      const p2States = Object.values(mcqState).filter(s => s.part === 2);
+      const p1Correct = p1States.filter(s => s.correct).length;
+      const p2Correct = p2States.filter(s => s.correct).length;
+
+      document.getElementById('score-part1').textContent = `Đúng: ${p1Correct} / ${p1States.length} (Tổng: 10)`;
+      document.getElementById('score-part2').textContent = `Đúng: ${p2Correct} / ${p2States.length} (Tổng: 12)`;
+
+      const totalAttempted = p1States.length + p2States.length;
+      const totalCorrect = p1Correct + p2Correct;
+      document.getElementById('total-badge').textContent = `${totalCorrect}/22`;
+      document.getElementById('total-score-text').textContent = `Đúng: ${totalCorrect} / ${totalAttempted} câu đã làm (Tổng: 22 câu trắc nghiệm)`;
+    }
+
+    // ==================== WRITING CHECK LOGIC ====================
+    function checkWriting(id) {
+      const item = findWritingItem(id);
+      if (!item) return;
+
+      const input = document.getElementById(`input-${id}`);
+      const val = normalizeText(input.value);
+      const fb = document.getElementById(`wfeedback-${id}`);
+      const ans = document.getElementById(`wans-${id}`);
+
+      fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'border-emerald-300', 'bg-amber-100', 'text-amber-800', 'border-amber-300');
+      ans.classList.remove('hidden');
+
+      if (!val) {
+        fb.classList.add('bg-amber-100', 'text-amber-800', 'border-amber-300');
+        fb.textContent = 'Bạn chưa nhập câu trả lời — hãy xem đáp án mẫu và giải thích bên dưới!';
+        return;
+      }
+
+      if (item.accepted.includes(val)) {
+        fb.classList.add('bg-emerald-100', 'text-emerald-800', 'border-emerald-300');
+        fb.textContent = 'Chính xác! Làm tốt lắm!';
+      } else {
+        fb.classList.add('bg-amber-100', 'text-amber-800', 'border-amber-300');
+        fb.textContent = 'Chưa khớp hoàn toàn — đối chiếu đáp án mẫu và giải thích bên dưới nhé!';
+      }
+    }
+
+    function resetWriting(id) {
+      const input = document.getElementById(`input-${id}`);
+      const fb = document.getElementById(`wfeedback-${id}`);
+      const ans = document.getElementById(`wans-${id}`);
+      if (input) input.value = '';
+      if (fb) fb.classList.add('hidden');
+      if (ans) ans.classList.add('hidden');
+    }
+
+    // ==================== RESET ALL ====================
+    function resetAll() {
+      [...part1Passage1, ...part1Passage2].forEach(q => resetSingleMCQ(q.id, 1));
+      part2Questions.forEach(q => resetSingleMCQ(q.id, 2));
+      part3Groups.forEach(g => g.items.forEach(item => resetWriting(item.id)));
+      updateScoreBar();
+    }
+
+    // ==================== INIT ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMCQList(part1Passage1, 'part1-passage1-questions', 1);
+      renderMCQList(part1Passage2, 'part1-passage2-questions', 1);
+      renderMCQList(part2Questions, 'part2-questions', 2);
+      renderPart3();
+      updateScoreBar();
+    });
+  </script>
+</body>
+</html>
